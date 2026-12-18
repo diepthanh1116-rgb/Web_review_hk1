@@ -1,0 +1,1603 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ôn Tập Cuối Học Kỳ 1 Lớp 7 - Kết Nối Tri Thức</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Font: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+        .fade-in {
+            animation: fadeIn 0.25s ease-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .timer-warning {
+            animation: pulseRed 1.2s infinite;
+        }
+        @keyframes pulseRed {
+            0%, 100% { background-color: #fee2e2; color: #b91c1c; }
+            50% { background-color: #fecaca; color: #7f1d1d; }
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col">
+
+    <!-- Header & 4 Subject Tabs -->
+    <header class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-sm">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between py-3 gap-2">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-600 to-blue-500 text-white flex items-center justify-center font-extrabold text-lg shadow-sm shrink-0">
+                        7
+                    </div>
+                    <div>
+                        <h1 class="text-base sm:text-lg font-extrabold text-slate-900 leading-tight">Ôn Tập Cuối Học Kỳ 1 — Lớp 7</h1>
+                        <p class="text-xs text-slate-500 font-medium">Bộ sách Kết nối tri thức với cuộc sống</p>
+                    </div>
+                </div>
+
+                <!-- Live Timer Pill -->
+                <div id="header-timer-container" class="hidden items-center gap-2 self-start sm:self-auto">
+                    <div id="timer-badge" class="flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-indigo-50 text-indigo-700 font-bold text-sm border border-indigo-100 tabular-nums">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <circle cx="12" cy="12" r="9"></circle>
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 7v5l3 2"></path>
+                        </svg>
+                        <span id="timer-display">45:00</span>
+                    </div>
+                    <button id="pause-btn" type="button" onclick="togglePause()" class="px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 transition">
+                        Tạm dừng
+                    </button>
+                </div>
+            </div>
+
+            <!-- 4 Separate Subject Tabs -->
+            <nav class="flex gap-1.5 overflow-x-auto pb-2.5 pt-1" aria-label="Chọn môn học">
+                <button type="button" onclick="selectSubject('cong-nghe')" id="tab-cong-nghe" class="subject-tab shrink-0 px-4 py-2 rounded-xl text-sm font-semibold transition flex items-center gap-2 border">
+                    <span>🌱</span>
+                    <span>Công nghệ</span>
+                    <span class="text-[11px] px-1.5 py-0.5 rounded-md bg-white/70 font-bold">45'</span>
+                </button>
+                <button type="button" onclick="selectSubject('su-dia')" id="tab-su-dia" class="subject-tab shrink-0 px-4 py-2 rounded-xl text-sm font-semibold transition flex items-center gap-2 border">
+                    <span>🌍</span>
+                    <span>Lịch sử - Địa lí</span>
+                    <span class="text-[11px] px-1.5 py-0.5 rounded-md bg-white/70 font-bold">60'</span>
+                </button>
+                <button type="button" onclick="selectSubject('khtn')" id="tab-khtn" class="subject-tab shrink-0 px-4 py-2 rounded-xl text-sm font-semibold transition flex items-center gap-2 border">
+                    <span>🔬</span>
+                    <span>Khoa học tự nhiên</span>
+                    <span class="text-[11px] px-1.5 py-0.5 rounded-md bg-white/70 font-bold">60'</span>
+                </button>
+                <button type="button" onclick="selectSubject('gdcd')" id="tab-gdcd" class="subject-tab shrink-0 px-4 py-2 rounded-xl text-sm font-semibold transition flex items-center gap-2 border">
+                    <span>⚖️</span>
+                    <span>Giáo dục công dân</span>
+                    <span class="text-[11px] px-1.5 py-0.5 rounded-md bg-white/70 font-bold">45'</span>
+                </button>
+                <button type="button" onclick="selectSubject('tieng-anh')" id="tab-tieng-anh" class="subject-tab shrink-0 px-4 py-2 rounded-xl text-sm font-semibold transition flex items-center gap-2 border">
+                    <span>🇬🇧</span>
+                    <span>Tiếng Anh 7 (Word Form)</span>
+                    <span class="text-[11px] px-1.5 py-0.5 rounded-md bg-white/70 font-bold">20 câu</span>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="flex-1 max-w-4xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
+        <section id="intro-view" class="fade-in"></section>
+        <section id="exam-view" class="hidden fade-in"></section>
+        <section id="result-view" class="hidden fade-in"></section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-slate-200 py-4 text-center text-xs text-slate-500">
+        Hệ thống ôn tập cuối Học kỳ 1 — Lớp 7 (Kết nối tri thức với cuộc sống) • Tự động xáo trộn mỗi lần bắt đầu
+    </footer>
+
+    <!-- Custom Modal -->
+    <div id="custom-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 backdrop-blur-sm p-4">
+        <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl fade-in">
+            <h3 id="modal-title" class="text-lg font-bold text-slate-900 mb-2">Xác nhận</h3>
+            <p id="modal-message" class="text-sm text-slate-600 mb-6 leading-relaxed"></p>
+            <div class="flex justify-end gap-2.5">
+                <button type="button" onclick="closeModal()" class="px-4 py-2 rounded-xl text-sm font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 transition">
+                    Hủy
+                </button>
+                <button id="modal-confirm" type="button" class="px-4 py-2 rounded-xl text-sm font-semibold bg-indigo-600 hover:bg-indigo-700 text-white transition shadow-sm">
+                    Đồng ý
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ============================================================
+        // SVG ĐỒ THỊ QUÃNG ĐƯỜNG - THỜI GIAN CHO PHÂN MÔN VẬT LÍ
+        // ============================================================
+        const SVG_STOPPED = `
+            <svg viewBox="0 0 260 150" class="w-full max-w-xs h-auto my-2 rounded-xl border border-slate-200 bg-slate-50 p-2">
+                <line x1="35" y1="125" x2="235" y2="125" stroke="#334155" stroke-width="2"/>
+                <line x1="35" y1="125" x2="35" y2="18" stroke="#334155" stroke-width="2"/>
+                <polygon points="235,125 227,121 227,129" fill="#334155"/>
+                <polygon points="35,18 31,26 39,26" fill="#334155"/>
+                <line x1="35" y1="72" x2="220" y2="72" stroke="#e11d48" stroke-width="3"/>
+                <text x="18" y="130" font-size="11" font-weight="bold" fill="#334155">O</text>
+                <text x="12" y="75" font-size="11" font-weight="bold" fill="#334155">s</text>
+                <text x="192" y="142" font-size="11" font-weight="bold" fill="#334155">t (s)</text>
+            </svg>
+        `;
+
+        const SVG_TWO_CARS = `
+            <svg viewBox="0 0 280 160" class="w-full max-w-xs h-auto my-2 rounded-xl border border-slate-200 bg-slate-50 p-2">
+                <line x1="38" y1="132" x2="250" y2="132" stroke="#334155" stroke-width="2"/>
+                <line x1="38" y1="132" x2="38" y2="18" stroke="#334155" stroke-width="2"/>
+                <line x1="38" y1="132" x2="170" y2="28" stroke="#e11d48" stroke-width="2.5"/>
+                <line x1="38" y1="132" x2="225" y2="62" stroke="#2563eb" stroke-width="2.5"/>
+                <text x="174" y="26" font-size="11" font-weight="bold" fill="#e11d48">Xe đỏ</text>
+                <text x="228" y="64" font-size="11" font-weight="bold" fill="#2563eb">Xe xanh</text>
+                <text x="12" y="25" font-size="11" font-weight="bold" fill="#334155">s (km)</text>
+                <text x="222" y="147" font-size="11" font-weight="bold" fill="#334155">t (h)</text>
+            </svg>
+        `;
+
+        const SVG_SEGMENT_BC = `
+            <svg viewBox="0 0 290 165" class="w-full max-w-xs h-auto my-2 rounded-xl border border-slate-200 bg-slate-50 p-2">
+                <line x1="42" y1="135" x2="260" y2="135" stroke="#334155" stroke-width="2"/>
+                <line x1="42" y1="135" x2="42" y2="18" stroke="#334155" stroke-width="2"/>
+                <polyline points="42,135 110,75 150,75 230,25" fill="none" stroke="#ea580c" stroke-width="2.8"/>
+                <circle cx="110" cy="75" r="3.5" fill="#ea580c"/><text x="105" y="67" font-size="10" font-weight="bold">A</text>
+                <circle cx="150" cy="75" r="3.5" fill="#ea580c"/><text x="146" y="67" font-size="10" font-weight="bold">B</text>
+                <circle cx="230" cy="25" r="3.5" fill="#ea580c"/><text x="234" y="27" font-size="10" font-weight="bold">C</text>
+                <line x1="150" y1="75" x2="150" y2="135" stroke="#94a3b8" stroke-dasharray="3,3"/>
+                <line x1="230" y1="25" x2="230" y2="135" stroke="#94a3b8" stroke-dasharray="3,3"/>
+                <line x1="42" y1="75" x2="150" y2="75" stroke="#94a3b8" stroke-dasharray="3,3"/>
+                <line x1="42" y1="25" x2="230" y2="25" stroke="#94a3b8" stroke-dasharray="3,3"/>
+                <text x="16" y="78" font-size="10" font-weight="bold">15</text>
+                <text x="16" y="28" font-size="10" font-weight="bold">25</text>
+                <text x="142" y="148" font-size="10" font-weight="bold">1,5</text>
+                <text x="224" y="148" font-size="10" font-weight="bold">2,5</text>
+                <text x="242" y="158" font-size="10" font-weight="bold">t (h)</text>
+                <text x="10" y="16" font-size="10" font-weight="bold">s (km)</text>
+            </svg>
+        `;
+
+        // ============================================================
+        // 1. DỮ LIỆU ĐỀ THI ĐẦY ĐỦ 4 MÔN
+        // ============================================================
+        const SUBJECTS = {
+            'cong-nghe': {
+                id: 'cong-nghe',
+                name: 'Công nghệ 7',
+                durationMinutes: 45,
+                emoji: '🌱',
+                color: 'emerald',
+                subtitle: 'Chương I (Trồng trọt) & Chương II (Lâm nghiệp) — Thang điểm 10',
+                structureSummary: [
+                    'Trắc nghiệm (7,0 điểm): 21 câu (13 câu Chương I, 8 câu Chương II) — xáo trộn tự động.',
+                    'Tự luận (3,0 điểm): 3 câu (mỗi câu 1,0 điểm: 1 câu Chương I + 2 câu Chương II), chấm linh hoạt theo ý chính.'
+                ],
+                mcqPointsTotal: 7.0,
+                mcq: [
+                    // Chương I (13 câu)
+                    { tag: 'Chương I', q: 'Nhóm cây trồng nào sau đây thuộc nhóm cây công nghiệp?', options: ['Cà phê, chè, cao su.', 'Bông cải, cải xanh.', 'Hoa hồng, hoa lan, hoa cúc.', 'Ngô, khoai lang, khoai tây.'], answer: 0, whyRight: 'Cà phê, chè, cao su là các cây công nghiệp cung cấp nguyên liệu cho chế biến và xuất khẩu.', whyWrong: 'Bông cải/cải xanh là cây rau; hoa hồng/lan/cúc là cây hoa - cảnh; ngô/khoai là cây lương thực.' },
+                    { tag: 'Chương I', q: 'Đâu KHÔNG phải là trồng trọt công nghệ cao?', options: ['Trồng cây trên đất truyền thống.', 'Trồng cây trên giá thể.', 'Thủy canh.', 'Dùng thiết bị bay không người lái phun thuốc trừ sâu.'], answer: 0, whyRight: 'Trồng trực tiếp trên đất thông thường là phương thức truyền thống.', whyWrong: 'Trồng trên giá thể, thủy canh và ứng dụng thiết bị tự động là trồng trọt công nghệ cao.' },
+                    { tag: 'Chương I', q: 'Nghề nào sau đây thuộc ngành trồng trọt?', options: ['Kĩ sư xây dựng.', 'Kĩ sư địa chất.', 'Kĩ sư bảo vệ thực vật.', 'Kĩ sư chế tạo máy.'], answer: 2, whyRight: 'Kĩ sư bảo vệ thực vật nghiên cứu phòng trừ sâu bệnh cho cây trồng — thuộc ngành trồng trọt.', whyWrong: 'Xây dựng, địa chất, chế tạo máy không thuộc lĩnh vực trồng trọt.' },
+                    { tag: 'Chương I', q: 'Các cây trồng thuộc nhóm cây lương thực là:', options: ['Lúa, ngô, khoai, rau xanh.', 'Lúa, ngô, khoai, táo.', 'Lúa, ngô, khoai, sắn.', 'Lúa, ngô, khoai, đậu các loại.'], answer: 2, whyRight: 'Lúa, ngô, khoai, sắn giàu tinh bột, là nhóm cây lương thực chính.', whyWrong: 'Rau xanh thuộc cây rau; táo thuộc cây ăn quả.' },
+                    { tag: 'Chương I', q: 'Đâu KHÔNG phải vai trò của ngành trồng trọt?', options: ['Tạo việc làm cho người lao động.', 'Tăng thu nhập cho người lao động.', 'Tạo môi trường sống trong lành.', 'Gây ô nhiễm môi trường do lạm dụng thuốc trừ sâu và phân hóa học.'], answer: 3, whyRight: 'Ô nhiễm môi trường là tác hại khi lạm dụng hóa chất, không phải vai trò tích cực của trồng trọt.', whyWrong: 'Tạo việc làm, tăng thu nhập và tạo không gian xanh đều là vai trò của trồng trọt.' },
+                    { tag: 'Chương I', q: 'Bón lót là bón phân vào thời điểm nào?', options: ['Trước khi gieo trồng.', 'Trước khi thu hoạch.', 'Sau khi cây ra hoa.', 'Sau khi cây đậu quả.'], answer: 0, whyRight: 'Bón lót bón trước khi gieo trồng để cung cấp dinh dưỡng ban đầu cho cây.', whyWrong: 'Bón khi cây đang sinh trưởng, ra hoa, đậu quả gọi là bón thúc.' },
+                    { tag: 'Chương I', q: 'Thứ tự đúng các bước trong quy trình giâm cành là:', options: ['Chọn cành giâm → Cắt cành giâm → Xử lí cành giâm → Cắm và chăm sóc cành giâm.', 'Cắt cành giâm → Chọn cành giâm → Xử lí cành giâm → Cắm và chăm sóc.', 'Chọn cành giâm → Xử lí cành giâm → Cắt cành giâm → Chăm sóc.', 'Chăm sóc cành giâm → Chọn cành giâm → Cắm và chăm sóc.'], answer: 0, whyRight: 'Quy trình chuẩn: chọn cành bánh tẻ khỏe → cắt cành → xử lí (tỉa lá, nhúng kích rễ) → cắm và chăm sóc.', whyWrong: 'Không thể xử lí hoặc cắt trước khi chọn cành phù hợp.' },
+                    { tag: 'Chương I', q: 'Thành phần rắn của đất trồng có vai trò:', options: ['Cung cấp dinh dưỡng cho cây.', 'Cung cấp nước cho cây.', 'Cung cấp oxygen cho cây.', 'Cung cấp carbon dioxide cho cây.'], answer: 0, whyRight: 'Thành phần rắn cung cấp chất dinh dưỡng và giúp cây đứng vững.', whyWrong: 'Nước là thành phần lỏng; oxygen và carbon dioxide là thành phần khí.' },
+                    { tag: 'Chương I', q: 'Vụ gieo trồng nào lớn nhất trong năm ở nước ta?', options: ['Vụ hè thu.', 'Vụ đông xuân.', 'Vụ mùa.', 'Vụ đông.'], answer: 1, whyRight: 'Vụ đông xuân có diện tích gieo trồng lớn và năng suất cao nhất năm ở Việt Nam.', whyWrong: 'Đừng nhầm với vụ hè thu hoặc vụ mùa.' },
+                    { tag: 'Chương I', q: 'Khi nào cần tỉa cây?', options: ['Cây mọc quá thưa.', 'Cây bị thiếu nước.', 'Cây mọc không đều.', 'Cây mọc quá dày.'], answer: 3, whyRight: 'Cây mọc quá dày sẽ cạnh tranh ánh sáng và dinh dưỡng nên cần tỉa bớt.', whyWrong: 'Cây mọc quá thưa hoặc bị chết chỗ thì cần dặm cây (trồng bổ sung).' },
+                    { tag: 'Chương I', q: 'Bộ phận cây dùng làm nguyên liệu giâm cành thường là:', options: ['Rễ.', 'Cành già.', 'Cành bánh tẻ.', 'Cành non.'], answer: 2, whyRight: 'Cành bánh tẻ (không già, không non) có đủ chất dự trữ, dễ ra rễ và tỉ lệ sống cao.', whyWrong: 'Cành non dễ héo thối; cành già khó ra rễ hơn.' },
+                    { tag: 'Chương I', q: 'Trong giâm cành, cần cắt bớt lá của cành giâm để:', options: ['Tăng khả năng quang hợp.', 'Kích thích cành giâm ra rễ.', 'Kích thích cành giâm ra lá.', 'Giảm thoát nước qua lá.'], answer: 3, whyRight: 'Cành mới giâm chưa có rễ hút nước nên cắt bớt lá giúp giảm thoát hơi nước, tránh héo.', whyWrong: 'Cắt bớt lá làm giảm quang hợp chứ không tăng quang hợp.' },
+                    { tag: 'Chương I', q: 'Biện pháp phòng trừ sâu bệnh hại nào sau đây sử dụng vợt, bẫy đèn để bắt sâu?', options: ['Biện pháp hóa học.', 'Biện pháp sinh học.', 'Biện pháp thủ công.', 'Biện pháp canh tác.'], answer: 2, whyRight: 'Dùng tay, vợt, bẫy đèn bắt sâu trực tiếp là biện pháp thủ công.', whyWrong: 'Sinh học dùng thiên địch/chế phẩm sinh học; hóa học dùng thuốc bảo vệ thực vật.' },
+                    // Chương II (8 câu)
+                    { tag: 'Chương II', q: 'Cần phát quang khi chăm sóc cây rừng mới trồng để:', options: ['Cung cấp đủ ánh sáng cho cây con.', 'Cung cấp đủ dinh dưỡng cho cây con.', 'Cung cấp đủ nước cho cây con.', 'Giảm cạnh tranh nước, ánh sáng, dinh dưỡng giữa cây hoang dại và cây trồng.'], answer: 3, whyRight: 'Phát quang giúp giảm sự cạnh tranh về ánh sáng, nước và dinh dưỡng với dây leo, cây dại.', whyWrong: 'Đáp án D bao quát đầy đủ cả 3 yếu tố cạnh tranh.' },
+                    { tag: 'Chương II', q: 'Mùa trồng rừng thích hợp ở miền Bắc nước ta là:', options: ['Xuân - Thu.', 'Hạ - Thu.', 'Thu - Đông.', 'Đông - Xuân.'], answer: 0, whyRight: 'Miền Bắc thích hợp trồng rừng vào mùa Xuân và mùa Thu nhờ thời tiết ấm áp, độ ẩm thuận lợi.', whyWrong: 'Mùa hè nắng nóng gay gắt và mùa đông quá lạnh không phù hợp.' },
+                    { tag: 'Chương II', q: 'Mùa trồng rừng thích hợp ở miền Trung và miền Nam là:', options: ['Mùa mưa.', 'Mùa khô.', 'Mùa nắng.', 'Quanh năm.'], answer: 0, whyRight: 'Mùa mưa cung cấp đủ độ ẩm giúp cây con dễ sống và bén rễ tốt.', whyWrong: 'Mùa khô thiếu nước khiến cây dễ chết khô.' },
+                    { tag: 'Chương II', q: 'Vai trò chính của rừng đặc dụng là:', options: ['Khai thác gỗ.', 'Bảo tồn nguồn gen sinh vật quý hiếm.', 'Bảo vệ nguồn nước, đất; chống xói mòn.', 'Hạn chế lũ lụt.'], answer: 1, whyRight: 'Rừng đặc dụng phục vụ bảo tồn thiên nhiên, nguồn gen quý hiếm, nghiên cứu khoa học và di tích.', whyWrong: 'Khai thác gỗ là rừng sản xuất; chống xói mòn, lũ lụt là rừng phòng hộ.' },
+                    { tag: 'Chương II', q: 'Vai trò chính của rừng sản xuất là:', options: ['Khai thác gỗ và các lâm sản khác.', 'Bảo tồn nguồn gen sinh vật rừng.', 'Bảo vệ nguồn nước, đất; chống xói mòn.', 'Bảo vệ di tích lịch sử.'], answer: 0, whyRight: 'Rừng sản xuất chủ yếu cung cấp gỗ và các lâm sản phục vụ đời sống, sản xuất.', whyWrong: 'Phân biệt rõ 3 loại rừng để tránh chọn nhầm.' },
+                    { tag: 'Chương II', q: 'Vai trò chính của rừng phòng hộ là:', options: ['Khai thác gỗ.', 'Bảo tồn nguồn gen sinh vật rừng.', 'Bảo vệ nguồn nước, đất; chống xói mòn; hạn chế lũ lụt.', 'Nghiên cứu khoa học.'], answer: 2, whyRight: 'Rừng phòng hộ bảo vệ đất, giữ nước, chống xói mòn, hạn chế lũ lụt và chắn gió cát.', whyWrong: 'Không dùng rừng phòng hộ để khai thác gỗ thương mại tràn lan.' },
+                    { tag: 'Chương II', q: 'Cách trồng rừng có nhiều ưu điểm nhất hiện nay là:', options: ['Bằng cây con có bầu đất.', 'Bằng cây con rễ trần.', 'Bằng hạt.', 'Cả B và C đều đúng.'], answer: 0, whyRight: 'Cây có bầu đất có sẵn dinh dưỡng trong bầu, rễ ít tổn thương, tỉ lệ sống cao.', whyWrong: 'Cây rễ trần chỉ hợp đất tốt, ẩm; gieo hạt tỉ lệ sống thấp hơn.' },
+                    { tag: 'Chương II', q: 'Quy trình trồng rừng bằng cây con có bầu đất khác cây con rễ trần ở bước:', options: ['Tạo lỗ trong hố.', 'Rạch bỏ vỏ bầu.', 'Đặt cây con vào hố.', 'Vun gốc.'], answer: 1, whyRight: 'Cây con có bầu đất cần rạch bỏ vỏ bầu để rễ vươn ra ngoài hấp thụ chất dinh dưỡng.', whyWrong: 'Các bước đào lỗ, đặt cây và vun gốc đều có ở cả hai cách.' }
+                ],
+                essays: [
+                    {
+                        tag: 'Chương I (1,0đ)',
+                        points: 1.0,
+                        q: 'Hãy kể tên 3 sản phẩm trồng trọt gia đình em thường sử dụng và cho biết mỗi sản phẩm thể hiện vai trò nào của trồng trọt (lương thực, thực phẩm, làm cảnh, nguyên liệu công nghiệp...).',
+                        concepts: [
+                            { label: 'Kể được tên 3 sản phẩm trồng trọt (gạo/lúa, rau, trái cây, cà phê, hoa...)', points: 0.4, synonyms: ['gao', 'lua', 'ngo', 'khoai', 'san', 'rau', 'cu', 'qua', 'trai cay', 'ca phe', 'che', 'cao su', 'hoa', 'cay canh', 'dau', 'ca chua', 'bap cai'] },
+                            { label: 'Nêu đúng vai trò lương thực / thực phẩm', points: 0.3, synonyms: ['luong thuc', 'thuc pham', 'an uong', 'bua an', 'cung cap thuc an', 'tinh bot', 'dinh duong'] },
+                            { label: 'Nêu đúng vai trò nguyên liệu công nghiệp hoặc làm cảnh / xuất khẩu', points: 0.3, synonyms: ['nguyen lieu', 'cong nghiep', 'che bien', 'lam canh', 'trang tri', 'xuat khau', 'thu nhap', 'bong mat', 'trong lanh'] }
+                        ],
+                        reference: '• Ví dụ 3 sản phẩm:\n  1. Gạo (lúa): cung cấp lương thực cho bữa ăn hằng ngày.\n  2. Rau xanh / cà chua: cung cấp thực phẩm (vitamin, chất xơ).\n  3. Cà phê / chè / hoa hồng: cung cấp nguyên liệu công nghiệp chế biến hoặc làm cảnh, trang trí.'
+                    },
+                    {
+                        tag: 'Chương II (1,0đ)',
+                        points: 1.0,
+                        q: 'Nêu vai trò của rừng đối với đời sống và sản xuất, đồng thời kể tên các loại rừng phổ biến ở Việt Nam kèm mục đích sử dụng.',
+                        concepts: [
+                            { label: 'Vai trò của rừng (cung cấp gỗ/lâm sản, điều hòa khí hậu, bảo vệ đất/nước...)', points: 0.25, synonyms: ['dieu hoa khi hau', 'chong xoi mon', 'lu lut', 'cung cap go', 'lam san', 'oxygen', 'oxi', 'trong lanh', 'da dang sinh hoc', 'du lich'] },
+                            { label: 'Rừng sản xuất: khai thác gỗ, lâm sản', points: 0.25, synonyms: ['san xuat', 'khai thac go', 'lam san', 'ban go', 'lay go', 'rung keo', 'cay keo', 'bach dan'] },
+                            { label: 'Rừng đặc dụng: bảo tồn nguồn gen, nghiên cứu, du lịch, di tích', points: 0.25, synonyms: ['dac dung', 'bao ton', 'nguon gen', 'quy hiem', 'nghien cuu', 'du lich', 'di tich', 'cuc phuong', 'vuon quoc gia'] },
+                            { label: 'Rừng phòng hộ: bảo vệ đất/nước, chống xói mòn, lũ lụt, chắn gió cát', points: 0.25, synonyms: ['phong ho', 'chong xoi mon', 'lu lut', 'chan gio', 'chan cat', 'bao ve dat', 'nguon nuoc', 'phi lao', 'dau nguon'] }
+                        ],
+                        reference: '• Vai trò: Cung cấp gỗ/lâm sản, điều hòa khí hậu, chống xói mòn/lũ lụt, bảo vệ đa dạng sinh học.\n• 3 loại rừng phổ biến:\n  - Rừng sản xuất: Khai thác gỗ và lâm sản.\n  - Rừng đặc dụng: Bảo tồn nguồn gen quý hiếm, nghiên cứu, du lịch, di tích.\n  - Rừng phòng hộ: Bảo vệ đất, nguồn nước, chống xói mòn, hạn chế lũ lụt.'
+                    },
+                    {
+                        tag: 'Chương II (1,0đ)',
+                        points: 1.0,
+                        q: 'Em hãy nêu tác dụng của ít nhất 3 công việc chăm sóc rừng sau khi trồng (làm rào bảo vệ, phát quang, làm cỏ, xới đất vun gốc, bón phân thúc, tỉa và dặm cây).',
+                        concepts: [
+                            { label: 'Làm rào bảo vệ (tránh thú rừng/gia súc phá hại)', points: 0.25, synonyms: ['lam rao', 'rao bao ve', 'thu rung', 'pha hai', 'gia suc', 'dong vat'] },
+                            { label: 'Phát quang, làm cỏ (giảm cạnh tranh ánh sáng, nước, dinh dưỡng)', points: 0.25, synonyms: ['phat quang', 'lam co', 'canh tranh', 'chen ep', 'day leo', 'co dai', 'cay dai', 'anh sang'] },
+                            { label: 'Xới đất, vun gốc & bón phân thúc (giữ cây vững, thoát nước, bổ sung dinh dưỡng)', points: 0.25, synonyms: ['xoi dat', 'vun goc', 'giu vung', 'thoat nuoc', 'ngap ung', 'bon phan', 'phan thuc', 'bo sung dinh duong', 'dinh duong'] },
+                            { label: 'Tỉa và dặm cây (đảm bảo mật độ hợp lí)', points: 0.25, synonyms: ['tia', 'dam cay', 'mat do', 'khoang cach', 'trong bu', 'cay chet'] }
+                        ],
+                        reference: '• Làm rào bảo vệ: Ngăn thú phá hại.\n• Phát quang & Làm cỏ: Giảm cạnh tranh ánh sáng, nước, dinh dưỡng.\n• Xới đất, vun gốc: Giữ cây vững, dễ thoát nước, tránh ngập úng.\n• Bón phân thúc: Bổ sung dinh dưỡng kịp thời.\n• Tỉa, dặm cây: Đảm bảo mật độ hợp lí.'
+                    }
+                ]
+            },
+
+            'su-dia': {
+                id: 'su-dia',
+                name: 'Lịch sử - Địa lí 7',
+                durationMinutes: 60,
+                emoji: '🌍',
+                color: 'amber',
+                subtitle: 'Lịch sử (5,0đ: 6 TN + 2 Đ/S [8 ý] + Điền từ [1,0đ] + TL [0,5đ]) & Địa lí (5,0đ: 6 TN + 4 ý Đ/S + TLN [1,0đ] + TL [1,5đ])',
+                structureSummary: [
+                    'Phân môn Lịch sử (5,0đ): 6 câu TN (1,5đ) + 2 câu Đ/S gồm 8 ý (2,0đ) + Điền từ có hộp 8 từ gợi ý (1,0đ) + Tự luận (0,5đ).',
+                    'Phân môn Địa lí (5,0đ): 6 câu TN (1,5đ) + 4 ý Đ/S (1,0đ) + Trả lời ngắn 2 câu (1,0đ) + Tự luận châu Âu (1,5đ).'
+                ],
+                mcqPointsTotal: 3.0,
+                mcq: [
+                    // Lịch sử (6 câu * 0.25 = 1.5đ)
+                    { tag: 'Lịch sử', q: 'Từ nửa sau thế kỉ X đến nửa đầu thế kỉ XVI, lịch sử Đông Nam Á nổi bật với đặc điểm:', options: ['Hình thành các vương quốc cổ.', 'Thời kì phát triển của chế độ phong kiến.', 'Bị thực dân phương Tây xâm chiếm.', 'Chế độ phong kiến bắt đầu suy thoái.'], answer: 1, whyRight: 'Đây là giai đoạn phát triển thịnh đạt của các quốc gia phong kiến Đông Nam Á.', whyWrong: 'Thực dân phương Tây xâm chiếm mạnh từ sau thế kỉ XVI.' },
+                    { tag: 'Lịch sử', q: 'Vương quốc Su-khô-thay là tiền thân của quốc gia nào hiện nay?', options: ['Ma-lai-xi-a.', 'Mi-an-ma.', 'In-đô-nê-xi-a.', 'Thái Lan.'], answer: 3, whyRight: 'Su-khô-thay là tiền thân của nhà nước Thái Lan ngày nay.', whyWrong: 'Cần phân biệt với Mô-giô-pa-hít (In-đô-nê-xi-a) hay Pa-gan (Mi-an-ma).' },
+                    { tag: 'Lịch sử', q: 'Năm 1353, Pha Ngừm thống nhất các bộ tộc Lào và đặt tên nước là:', options: ['Chân Lạp.', 'Pa-gan.', 'Champa.', 'Lan Xang.'], answer: 3, whyRight: 'Pha Ngừm lập nên vương quốc Lan Xang năm 1353.', whyWrong: 'Chân Lạp thuộc người Khơ-me.' },
+                    { tag: 'Lịch sử', q: 'Đinh Bộ Lĩnh có công lao lớn nào?', options: ['Đánh tan giặc Mông - Nguyên.', 'Khôi phục nền độc lập từ nhà Hán.', 'Dời đô về Thăng Long.', 'Dẹp yên 12 sứ quân, thống nhất đất nước.'], answer: 3, whyRight: 'Đinh Bộ Lĩnh dẹp loạn 12 sứ quân, thống nhất đất nước năm 968.', whyWrong: 'Dời đô về Thăng Long là Lý Công Uẩn (1010).' },
+                    { tag: 'Lịch sử', q: 'Năm 968, Đinh Bộ Lĩnh lên ngôi đặt tên nước là gì?', options: ['Đại Việt.', 'Đại Cồ Việt.', 'Đại Nam.', 'Đại Ngu.'], answer: 1, whyRight: 'Tên nước năm 968 là Đại Cồ Việt.', whyWrong: 'Tên Đại Việt được đổi sang năm 1054 thời nhà Lý.' },
+                    { tag: 'Lịch sử', q: 'Luật pháp thời Lý nghiêm cấm giết mổ trâu, bò nhằm mục đích:', options: ['Đề cao đạo Phật cấm sát sinh.', 'Trâu bò là động vật quý hiếm.', 'Bảo vệ sản xuất nông nghiệp.', 'Trâu bò là động vật linh thiêng.'], answer: 2, whyRight: 'Bảo vệ sức kéo chủ yếu cho sản xuất nông nghiệp lúa nước.', whyWrong: 'Đây là chính sách bảo vệ kinh tế nông nghiệp.' },
+                    // Địa lí (6 câu * 0.25 = 1.5đ)
+                    { tag: 'Địa lí', q: 'Liên minh châu Âu (EU) thành lập chính thức vào năm nào?', options: ['Năm 1992.', 'Năm 1993.', 'Năm 1994.', 'Năm 1995.'], answer: 1, whyRight: 'EU chính thức thành lập năm 1993.', whyWrong: 'Không nhầm sang năm 1992.' },
+                    { tag: 'Địa lí', q: 'Tính đến năm 2020, Liên minh châu Âu có bao nhiêu quốc gia thành viên?', options: ['25 thành viên.', '27 thành viên.', '28 thành viên.', '30 thành viên.'], answer: 1, whyRight: 'Sau khi Anh rời EU năm 2020, EU còn 27 thành viên.', whyWrong: 'Đừng nhầm với con số 28 trước đó.' },
+                    { tag: 'Địa lí', q: 'Đồng tiền chung của Liên minh châu Âu là:', options: ['Đồng Ơ-rô.', 'Đồng Đô-la.', 'Đồng bảng Anh.', 'Đồng Yên.'], answer: 0, whyRight: 'Đồng tiền chung của EU là đồng Ơ-rô (Euro).', whyWrong: 'Đô-la (Mỹ), bảng Anh (Anh), Yên (Nhật).' },
+                    { tag: 'Địa lí', q: 'Diện tích của châu Á khoảng:', options: ['10,5 triệu km².', '30,3 triệu km².', '42,0 triệu km².', '44,4 triệu km².'], answer: 3, whyRight: 'Châu Á rộng khoảng 44,4 triệu km² (lớn nhất thế giới).', whyWrong: 'Châu Âu khoảng 10,5 triệu km².' },
+                    { tag: 'Địa lí', q: 'Châu Á KHÔNG tiếp giáp với đại dương nào?', options: ['Bắc Băng Dương.', 'Thái Bình Dương.', 'Nam Đại Dương.', 'Ấn Độ Dương.'], answer: 2, whyRight: 'Châu Á giáp Bắc Băng Dương, Thái Bình Dương và Ấn Độ Dương; không giáp Nam Đại Dương.', whyWrong: 'Đối chiếu vị trí trên bản đồ châu Á.' },
+                    { tag: 'Địa lí', q: 'Vùng nào có dân cư thưa thớt ở châu Á?', options: ['Nam Á.', 'Đông Nam Á.', 'Trung Á.', 'Phía đông Đông Á.'], answer: 2, whyRight: 'Trung Á có khí hậu lục địa khô hạn, hoang mạc và núi cao nên dân cư thưa thớt.', whyWrong: 'Nam Á, Đông Nam Á và đông Đông Á là vùng đông dân.' }
+                ],
+                trueFalse: [
+                    {
+                        tag: 'Lịch sử — 1,0đ',
+                        pointsPerItem: 0.25,
+                        title: 'Câu 1 (Lịch sử — 1,0 điểm): Thời kì Ngô – Đinh – Tiền Lê:',
+                        items: [
+                            { text: 'Năm 938, chiến thắng Bạch Đằng của Ngô Quyền mở ra thời kì độc lập, tự chủ lâu dài.', answer: true, explain: 'Đúng. Chấm dứt thời kì Bắc thuộc.' },
+                            { text: 'Năm 968, Đinh Bộ Lĩnh đặt tên nước là Đại Việt và đóng đô ở Hoa Lư.', answer: false, explain: 'Sai. Tên nước năm 968 là Đại Cồ Việt.' },
+                            { text: 'Dưới thời Tiền Lê, quân đội gồm hai bộ phận là cấm quân và quân địa phương.', answer: true, explain: 'Đúng. Tổ chức quân đội gồm cấm quân và quân địa phương.' },
+                            { text: 'Thời Ngô – Đinh – Tiền Lê thực hiện chính sách thần phục nhà Tống.', answer: false, explain: 'Sai. Giữ vững tinh thần độc lập, tự chủ.' }
+                        ]
+                    },
+                    {
+                        tag: 'Lịch sử — 1,0đ',
+                        pointsPerItem: 0.25,
+                        title: 'Câu 2 (Lịch sử — 1,0 điểm): Nhà Lý và văn hóa thời Lý:',
+                        items: [
+                            { text: 'Nhà Lý thành lập đầu thế kỉ XI (năm 1009).', answer: true, explain: 'Đúng. Lý Công Uẩn lập nhà Lý năm 1009.' },
+                            { text: 'Năm 1070, nhà Lý xây dựng Văn Miếu và năm 1075 mở khoa thi đầu tiên.', answer: true, explain: 'Đúng. Chú trọng giáo dục và tuyển chọn nhân tài.' },
+                            { text: 'Dưới thời Lý, Phật giáo không ảnh hưởng đến đời sống xã hội.', answer: false, explain: 'Sai. Phật giáo phát triển mạnh và có ảnh hưởng lớn.' },
+                            { text: 'Năm 1010, vua Lý Thái Tổ dời kinh đô từ Hoa Lư ra Thăng Long.', answer: true, explain: 'Đúng. Ban Chiếu dời đô năm 1010.' }
+                        ]
+                    },
+                    {
+                        tag: 'Địa lí — 1,0đ',
+                        pointsPerItem: 0.25,
+                        title: 'Câu 3 (Địa lí — 1,0 điểm): Đới nóng & đới ôn hòa ở châu Á:',
+                        items: [
+                            { text: 'Đới nóng ở châu Á phân bố chủ yếu ở Nam Á, Đông Nam Á và một phần Tây Á.', answer: true, explain: 'Đúng.' },
+                            { text: 'Đới ôn hòa ở châu Á có nhiệt độ quanh năm trên 20°C, không có mùa đông lạnh.', answer: false, explain: 'Sai. Đới ôn hòa có mùa đông lạnh và phân hóa theo mùa.' },
+                            { text: 'Rừng lá rộng và rừng hỗn hợp là cảnh quan đặc trưng ở nhiều nơi thuộc đới ôn hòa.', answer: true, explain: 'Đúng.' },
+                            { text: 'Đới nóng có khí hậu lạnh giá quanh năm, thực vật chủ yếu là đài nguyên.', answer: false, explain: 'Sai. Đó là đặc điểm đới lạnh (Bắc Á).' }
+                        ]
+                    }
+                ],
+                shortAnswers: [
+                    {
+                        tag: 'Địa lí — 0,5đ',
+                        points: 0.5,
+                        q: 'Một vùng có diện tích 2.000 km² và dân số 1.200.000 người. Mật độ dân số là bao nhiêu người/km²? (Nhập số)',
+                        answer: '600',
+                        explain: 'Mật độ dân số = 1.200.000 : 2.000 = 600 người/km².'
+                    },
+                    {
+                        tag: 'Địa lí — 0,5đ',
+                        points: 0.5,
+                        q: 'Tổng thu nhập của địa phương là 360 tỉ đồng, dân số 6 triệu người. Thu nhập bình quân đầu người là bao nhiêu triệu đồng/người/năm? (Nhập số)',
+                        answer: '60',
+                        explain: 'Thu nhập bình quân = 360.000 triệu : 6 triệu = 60 triệu đồng/người/năm.'
+                    }
+                ],
+                fillInBlanksPool: [
+                    {
+                        tag: 'Lịch sử — Điền từ (1,0đ)',
+                        pointsPerBlank: 0.25,
+                        intro: 'Chọn từ trong hộp 8 từ gợi ý bên dưới (bấm vào từ để điền nhanh vào chỗ trống tiếp theo hoặc gõ trực tiếp) để hoàn thành 4 chỗ trống (mỗi chỗ 0,25 điểm):',
+                        wordBank: ['Lý Công Uẩn', 'Thăng Long', 'Đại Việt', 'độc lập, tự chủ', 'Đinh Bộ Lĩnh', 'Hoa Lư', 'Đại Cồ Việt', 'Lê Hoàn'],
+                        parts: [
+                            'Cuối thế kỉ X – đầu thế kỉ XI, nhà Tiền Lê suy yếu. Năm 1009, ',
+                            ' lên ngôi hoàng đế, lập ra nhà Lý, lấy niên hiệu Thuận Thiên. Năm 1010, vua ban Chiếu dời đô, dời kinh đô từ Hoa Lư ra ',
+                            ' (nay là Hà Nội). Nhà Lý đặt tên nước là ',
+                            ', từng bước hoàn thiện bộ máy nhà nước và củng cố nền ',
+                            ' của đất nước.'
+                        ],
+                        answers: [
+                            ['lý công uẩn', 'lý thái tổ', 'ly cong uan', 'ly thai to'],
+                            ['thăng long', 'thang long', 'đại la'],
+                            ['đại việt', 'dai viet'],
+                            ['độc lập', 'tự chủ', 'độc lập tự chủ', 'độc lập, tự chủ', 'thống nhất']
+                        ],
+                        displayAnswers: ['Lý Công Uẩn (Lý Thái Tổ)', 'Thăng Long', 'Đại Việt', 'độc lập, tự chủ']
+                    },
+                    {
+                        tag: 'Lịch sử — Điền từ (1,0đ)',
+                        pointsPerBlank: 0.25,
+                        intro: 'Chọn từ trong hộp 8 từ gợi ý bên dưới (bấm vào từ để điền nhanh vào chỗ trống tiếp theo hoặc gõ trực tiếp) để hoàn thành 4 chỗ trống (mỗi chỗ 0,25 điểm):',
+                        wordBank: ['Phật', 'Văn Miếu', 'Một Cột', 'phong phú', 'Nho', 'Cổ Loa', 'Thiên Mụ', 'đơn điệu'],
+                        parts: [
+                            'Văn hóa thời Lý phát triển đa dạng, mang đậm bản sắc dân tộc. Đạo ',
+                            ' giữ vị trí quan trọng trong đời sống tinh thần. Năm 1070, nhà Lý xây dựng ',
+                            '; năm 1075 mở khoa thi đầu tiên. Nhiều công trình kiến trúc – điêu khắc nổi tiếng được tạo dựng như chùa ',
+                            '. Các lễ hội, trò chơi dân gian và nghệ thuật biểu diễn phản ánh đời sống sinh hoạt ',
+                            ' của cư dân.'
+                        ],
+                        answers: [
+                            ['phật', 'phật giáo', 'phat'],
+                            ['văn miếu', 'van mieu'],
+                            ['một cột', 'mot cot', 'diên hựu', 'phật tích', 'dâu'],
+                            ['phong phú', 'phong phu', 'đặc sắc', 'đa dạng']
+                        ],
+                        displayAnswers: ['Phật (Phật giáo)', 'Văn Miếu', 'Một Cột', 'phong phú / đặc sắc']
+                    }
+                ],
+                essays: [
+                    {
+                        tag: 'Lịch sử (0,5đ)',
+                        points: 0.5,
+                        q: 'Từ truyền thống giữ gìn bản sắc văn hóa dân tộc thời Lý, em hãy nêu 1 việc làm thiết thực của học sinh để bảo tồn di sản văn hóa địa phương.',
+                        concepts: [
+                            { label: 'Hành động bảo vệ/giữ gìn di sản (không xả rác, không vẽ bậy, dọn vệ sinh...)', points: 0.25, synonyms: ['khong xa rac', 'khong ve bay', 'giu gin', 've sinh', 'don dep', 'bao ve', 'cham soc', 'khong khac'] },
+                            { label: 'Tìm hiểu, tuyên truyền hoặc giới thiệu di sản địa phương', points: 0.25, synonyms: ['tim hieu', 'tuyen truyen', 'gioi thieu', 'quang ba', 'tham quan', 'tu hao', 'giu ban sac'] }
+                        ],
+                        reference: '• Không xả rác/khắc vẽ lên di tích, giữ gìn vệ sinh, tìm hiểu và giới thiệu di sản địa phương.'
+                    },
+                    {
+                        tag: 'Địa lí (1,5đ)',
+                        points: 1.5,
+                        q: 'Đọc thông tin: "Nhiều quốc gia châu Âu hiện nay đẩy mạnh sử dụng năng lượng tái tạo, mở rộng khu bảo tồn và xử lí chất thải." Hãy nêu tác động tích cực của việc bảo vệ thiên nhiên ở châu Âu và đề xuất 2 biện pháp phù hợp với học sinh.',
+                        concepts: [
+                            { label: 'Tác động tích cực: giảm ô nhiễm, cải thiện môi trường sống', points: 0.5, synonyms: ['giam o nhiem', 'khong khi sach', 'cai thien moi truong', 'giam khi thai', 'bao ve moi truong', 'xanh sach'] },
+                            { label: 'Tác động tích cực: bảo vệ đa dạng sinh học, phát triển bền vững', points: 0.5, synonyms: ['da dang sinh hoc', 'he sinh thai', 'phat trien ben vung', 'ben vung', 'phuc hoi', 'tai tao', 'tai nguyen'] },
+                            { label: 'Biện pháp phù hợp với học sinh (tiết kiệm điện/nước, phân loại rác, trồng cây...)', points: 0.5, synonyms: ['tiet kiem dien', 'tiet kiem nuoc', 'phan loai rac', 'giam rac nhua', 'han che nhua', 'trong cay', 'tuyen truyen', 'bo rac dung noi'] }
+                        ],
+                        reference: '• Tác động tích cực (1,0đ): Giảm ô nhiễm, phục hồi hệ sinh thái, bảo vệ đa dạng sinh học, phát triển bền vững.\n• Biện pháp cho học sinh (0,5đ): Tiết kiệm điện/nước, phân loại rác/hạn chế nhựa, trồng cây, tuyên truyền.'
+                    }
+                ]
+            },
+
+            'khtn': {
+                id: 'khtn',
+                name: 'Khoa học tự nhiên 7',
+                durationMinutes: 60,
+                emoji: '🔬',
+                color: 'sky',
+                subtitle: 'Vật lí (2,5đ) + Hóa học (2,5đ) + Sinh học (2,0đ TN + 3,0đ Tự luận [3 câu × 1,0đ])',
+                structureSummary: [
+                    'Trắc nghiệm (7,0 điểm): 28 câu × 0,25đ (10 câu Vật lí Bài 10–12 + 10 câu Hóa học Bài 2–4 + 8 câu Sinh học Bài 28–29).',
+                    'Tự luận Sinh học (3,0 điểm): 3 câu tự luận về Bài 28 & Bài 29, mỗi câu 1,0 điểm.'
+                ],
+                mcqPointsTotal: 7.0,
+                mcq: [
+                    // Vật lí (10 câu)
+                    { tag: 'Vật lí', q: 'Đồ thị quãng đường – thời gian mô tả:', options: ['Liên hệ giữa quãng đường đi được và thời gian.', 'Liên hệ giữa vận tốc và thời gian.', 'Hướng chuyển động và thời gian.', 'Vận tốc và hướng chuyển động.'], answer: 0, whyRight: 'Đồ thị s - t biểu diễn quãng đường (s) theo thời gian (t).', whyWrong: 'Không trực tiếp biểu diễn vận tốc hay hướng đi.' },
+                    { tag: 'Vật lí', q: 'Cho đồ thị quãng đường – thời gian như hình bên. Nhận xét nào đúng?', graphic: SVG_STOPPED, options: ['Vật đang đứng yên.', 'Vật chuyển động nhanh dần.', 'Vật chuyển động chậm dần.', 'Vật chuyển động tròn đều.'], answer: 0, whyRight: 'Đoạn đồ thị nằm ngang (quãng đường không đổi theo thời gian) cho thấy vật đang đứng yên.', whyWrong: 'Đường nằm ngang không phải chuyển động nhanh/chậm dần.' },
+                    { tag: 'Vật lí', q: 'Từ đồ thị quãng đường – thời gian, ta KHÔNG thể xác định được:', options: ['Thời gian chuyển động.', 'Quãng đường đi được.', 'Tốc độ chuyển động.', 'Hướng chuyển động.'], answer: 3, whyRight: 'Đồ thị s - t không cho biết hướng chuyển động của vật.', whyWrong: 'Ta có thể đọc s, t và tính v = s/t từ đồ thị.' },
+                    { tag: 'Vật lí', q: 'Cảnh sát giao thông dùng thiết bị nào để đo tốc độ xe?', options: ['Đồng hồ bấm giây.', 'Thước dây.', 'Súng bắn tốc độ.', 'Đồng hồ đo quãng đường.'], answer: 2, whyRight: 'Súng bắn tốc độ đo tốc độ phương tiện nhanh và chính xác.', whyWrong: 'Thước dây và đồng hồ bấm giây không dùng đo tốc độ ô tô đang lưu thông.' },
+                    { tag: 'Vật lí', q: 'Theo quy tắc "3 giây", khoảng cách an toàn (m) trên đường cao tốc tính bằng:', options: ['v (m/s) + 3', 'v (m/s) - 3', 'v (m/s) × 3', 'v (m/s) : 3'], answer: 2, whyRight: 'Khoảng cách an toàn (m) = tốc độ (m/s) × 3 (s).', whyWrong: 'Nhớ đổi tốc độ sang m/s rồi nhân với 3.' },
+                    { tag: 'Vật lí', q: 'Cho đồ thị chuyển động của hai xe như hình bên. Nhận xét nào đúng?', graphic: SVG_TWO_CARS, options: ['Xe xanh nhanh hơn xe đỏ.', 'Xe đỏ nhanh hơn xe xanh.', 'Hai xe nhanh như nhau.', 'Không so sánh được.'], answer: 1, whyRight: 'Trong cùng một khoảng thời gian, xe đỏ đi được quãng đường dài hơn nên có tốc độ lớn hơn.', whyWrong: 'Đồ thị xe đỏ dốc hơn xe xanh.' },
+                    { tag: 'Vật lí', q: 'Tốc độ của vật trên đoạn BC trong đồ thị bên là bao nhiêu?', graphic: SVG_SEGMENT_BC, options: ['5 km/h.', '10 km/h.', '15 km/h.', '20 km/h.'], answer: 1, whyRight: 'Trên đoạn BC: quãng đường Δs = 25 - 15 = 10 km, thời gian Δt = 2,5 - 1,5 = 1 h → v = 10 / 1 = 10 km/h.', whyWrong: 'Lấy hiệu quãng đường chia hiệu thời gian trên đúng đoạn BC.' },
+                    { tag: 'Vật lí', q: 'Đặc điểm chung của mọi nguồn âm khi phát ra âm thanh là:', options: ['Đứng yên.', 'Biến dạng vĩnh viễn.', 'Dao động.', 'Phát sáng.'], answer: 2, whyRight: 'Mọi nguồn âm đều dao động khi phát ra âm.', whyWrong: 'Vật đứng yên không phát ra sóng âm.' },
+                    { tag: 'Vật lí', q: 'Sóng âm KHÔNG truyền được trong môi trường nào?', options: ['Nước biển.', 'Chân không.', 'Thanh kim loại.', 'Không khí.'], answer: 1, whyRight: 'Sóng âm không truyền được trong chân không.', whyWrong: 'Âm truyền được trong rắn, lỏng, khí.' },
+                    { tag: 'Vật lí', q: 'Sóng âm truyền nhanh nhất trong môi trường nào?', options: ['Chất khí.', 'Chất lỏng.', 'Chất rắn.', 'Chân không.'], answer: 2, whyRight: 'Tốc độ truyền âm: Chất rắn > Chất lỏng > Chất khí.', whyWrong: 'Chất khí truyền âm chậm nhất.' },
+                    // Hóa học (10 câu)
+                    { tag: 'Hóa học', q: 'Các hạt cấu tạo nên hạt nhân của hầu hết nguyên tử là:', options: ['Electron và neutron.', 'Proton và neutron.', 'Neutron và electron.', 'Proton và electron.'], answer: 1, whyRight: 'Hạt nhân gồm proton (+) và neutron (không mang điện).', whyWrong: 'Electron ở lớp vỏ nguyên tử.' },
+                    { tag: 'Hóa học', q: 'Hạt mang điện tích âm trong nguyên tử là:', options: ['Electron.', 'Proton.', 'Neutron.', 'Proton và neutron.'], answer: 0, whyRight: 'Electron mang điện tích âm (-).', whyWrong: 'Proton mang điện dương (+), neutron không mang điện.' },
+                    { tag: 'Hóa học', q: 'Hạt không mang điện trong nguyên tử là:', options: ['Electron.', 'Proton.', 'Neutron.', 'Electron và proton.'], answer: 2, whyRight: 'Neutron không mang điện.', whyWrong: 'Proton và electron đều có điện tích.' },
+                    { tag: 'Hóa học', q: 'Nguyên tử luôn trung hòa về điện nên:', options: ['số p = số n.', 'số e = số n.', 'số p = số e = số n.', 'số proton = số electron.'], answer: 3, whyRight: 'Số proton bằng số electron nên nguyên tử trung hòa về điện.', whyWrong: 'Số neutron có thể khác số proton.' },
+                    { tag: 'Hóa học', q: 'Nguyên tử X có 19 proton. Số hạt electron của X là:', options: ['17', '18', '19', '20'], answer: 2, whyRight: 'Số electron = số proton = 19.', whyWrong: 'Áp dụng tính trung hòa về điện.' },
+                    { tag: 'Hóa học', q: 'Kí hiệu hóa học của nguyên tố chlorine là:', options: ['CL', 'cl', 'Cl', 'Ch'], answer: 2, whyRight: 'Kí hiệu đúng của chlorine là Cl (chữ đầu hoa, chữ sau thường).', whyWrong: 'Viết sai quy tắc chữ hoa/chữ thường.' },
+                    { tag: 'Hóa học', q: 'Nguyên tố hóa học là tập hợp nguyên tử cùng loại có cùng:', options: ['Số neutron.', 'Số proton trong hạt nhân.', 'Số electron lớp ngoài.', 'Khối lượng nguyên tử.'], answer: 1, whyRight: 'Số proton đặc trưng cho nguyên tố hóa học.', whyWrong: 'Cùng nguyên tố có thể khác số neutron.' },
+                    { tag: 'Hóa học', q: 'Cách biểu diễn "4H" có nghĩa là:', options: ['4 nguyên tử helium.', '4 nguyên tố hydrogen.', '4 nguyên tử hydrogen.', '4 phân tử hydrogen.'], answer: 2, whyRight: '4H biểu diễn 4 nguyên tử hydrogen.', whyWrong: 'H là hydrogen.' },
+                    { tag: 'Hóa học', q: 'Hiện nay, bảng tuần hoàn có bao nhiêu chu kì?', options: ['5', '7', '8', '9'], answer: 1, whyRight: 'Bảng tuần hoàn có 7 chu kì.', whyWrong: 'Không nhầm với 8 nhóm A.' },
+                    { tag: 'Hóa học', q: 'Số thứ tự chu kì trong bảng tuần hoàn cho biết:', options: ['Số lớp electron.', 'Số electron lớp ngoài cùng.', 'Số proton.', 'Số neutron.'], answer: 0, whyRight: 'Số thứ tự chu kì bằng số lớp electron.', whyWrong: 'Số electron lớp ngoài cùng ứng với nhóm A.' },
+                    // Sinh học (8 câu)
+                    { tag: 'Sinh học', q: 'Quá trình quang hợp cây xanh thải ra môi trường khí:', options: ['Oxygen.', 'Carbon dioxide.', 'Không khí.', 'Nitơ.'], answer: 0, whyRight: 'Quang hợp thải ra khí oxygen.', whyWrong: 'Hô hấp nhận oxygen và thải carbon dioxide.' },
+                    { tag: 'Sinh học', q: 'Khí khổng phân bố nhiều ở bộ phận nào của thực vật?', options: ['Rễ cây.', 'Thân cây.', 'Lá cây.', 'Quả chín.'], answer: 2, whyRight: 'Khí khổng tập trung chủ yếu ở lá cây.', whyWrong: 'Rễ và thân ít/không có khí khổng.' },
+                    { tag: 'Sinh học', q: 'Nhóm chất nào KHÔNG cung cấp năng lượng nhưng rất cần thiết cho động vật?', options: ['Vitamin và muối khoáng.', 'Carbohydrate và vitamin.', 'Protein và muối khoáng.', 'Lipid và protein.'], answer: 0, whyRight: 'Vitamin và muối khoáng không cung cấp năng lượng nhưng cần cho trao đổi chất và bảo vệ cơ thể.', whyWrong: 'Carbohydrate, lipid, protein là nhóm sinh năng lượng.' },
+                    { tag: 'Sinh học', q: 'Trẻ bị còi xương do cơ thể thiếu vitamin nào?', options: ['Vitamin A.', 'Vitamin C.', 'Vitamin B.', 'Vitamin D.'], answer: 3, whyRight: 'Thiếu vitamin D làm giảm hấp thụ canxi, gây còi xương.', whyWrong: 'Vitamin A liên quan thị giác; vitamin C liên quan miễn dịch/nướu.' },
+                    { tag: 'Sinh học', q: 'Mỗi phân tử nước gồm:', options: ['1 nguyên tử O liên kết với 2 nguyên tử H bằng liên kết cộng hóa trị.', '2 nguyên tử O và 1 nguyên tử H.', '1 nguyên tử O và 1 nguyên tử H.', '2 nguyên tử O và 2 nguyên tử H.'], answer: 0, whyRight: 'Phân tử nước (H₂O) gồm 1 nguyên tử O liên kết cộng hóa trị với 2 nguyên tử H.', whyWrong: 'Nhớ công thức H₂O.' },
+                    { tag: 'Sinh học', q: 'Câu nào KHÔNG thể hiện vai trò của nước đối với sinh vật?', options: ['Cung cấp năng lượng.', 'Điều hòa nhiệt độ.', 'Dung môi hòa tan, vận chuyển chất.', 'Nguyên liệu và môi trường phản ứng chuyển hóa.'], answer: 0, whyRight: 'Nước không cung cấp năng lượng.', whyWrong: 'Các ý còn lại đều là vai trò của nước.' },
+                    { tag: 'Sinh học', q: 'Khi trời nóng, cơ thể toát mồ hôi thể hiện vai trò nào của nước?', options: ['Vận chuyển các chất.', 'Điều hòa thân nhiệt.', 'Dung môi hòa tan.', 'Môi trường chuyển hóa.'], answer: 1, whyRight: 'Mồ hôi bay hơi giúp hạ nhiệt và điều hòa thân nhiệt.', whyWrong: 'Đáp án B phù hợp nhất.' },
+                    { tag: 'Sinh học', q: 'Ở động vật có mấy nhóm chất dinh dưỡng chính?', options: ['4', '3', '2', '1'], answer: 0, whyRight: 'Có 4 nhóm chất dinh dưỡng chính.', whyWrong: 'Đừng quên nhóm vitamin và muối khoáng.' }
+                ],
+                essays: [
+                    {
+                        tag: 'Sinh học — Bài 28 (1,0đ)',
+                        points: 1.0,
+                        q: 'Nêu cấu tạo và vai trò của nước đối với cơ thể sinh vật; giải thích vì sao cần bổ sung nước khi vận động ra nhiều mồ hôi hoặc tiêu chảy.',
+                        concepts: [
+                            { label: 'Cấu tạo & tính chất (1 O + 2 H, liên kết cộng hóa trị/phân cực, hòa tan tốt...)', points: 0.35, synonyms: ['h2o', 'oxygen', 'hydrogen', 'oxi', 'hidro', 'cong hoa tri', 'phan cuc', 'hoa tan', 'dung moi'] },
+                            { label: 'Vai trò đối với sinh vật (cấu tạo tế bào, vận chuyển chất, điều hòa nhiệt độ...)', points: 0.35, synonyms: ['van chuyen', 'dieu hoa nhiet do', 'than nhiet', 'chuyen hoa', 'cau tao te bao', 'moi truong', 'nguyen lieu'] },
+                            { label: 'Giải thích bù nước khi mất mồ hôi/tiêu chảy (tránh rối loạn trao đổi chất, kiệt sức...)', points: 0.30, synonyms: ['mat nuoc', 'bu nuoc', 'bo sung nuoc', 'roi loan', 'kiet suc', 'trao doi chat', 'soc nhiet'] }
+                        ],
+                        reference: '• Cấu tạo: 1 nguyên tử O liên kết cộng hóa trị với 2 nguyên tử H (phân cực).\n• Vai trò: Cấu tạo tế bào, dung môi/vận chuyển chất, tham gia phản ứng chuyển hóa, điều hòa nhiệt độ.\n• Giải thích: Mất nước nhiều gây rối loạn trao đổi chất, giảm điều hòa thân nhiệt nên cần bù nước kịp thời.'
+                    },
+                    {
+                        tag: 'Sinh học — Bài 28 (1,0đ)',
+                        points: 1.0,
+                        q: 'Kể tên 4 nhóm chất dinh dưỡng chính ở động vật/người và giải thích vì sao trẻ em cần bổ sung đủ vitamin D và canxi.',
+                        concepts: [
+                            { label: 'Nêu đủ 4 nhóm chất (carbohydrate, lipid, protein, vitamin & muối khoáng)', points: 0.35, synonyms: ['carbohydrate', 'tinh bot', 'duong', 'lipid', 'chat beo', 'protein', 'chat dam', 'vitamin', 'muoi khoang', 'chat khoang'] },
+                            { label: 'Vai trò cung cấp năng lượng, cấu tạo và điều hòa cơ thể', points: 0.35, synonyms: ['nang luong', 'du tru', 'cau tao', 'phat trien', 'trao doi chat', 'bao ve co the'] },
+                            { label: 'Vai trò vitamin D & canxi (hấp thụ canxi, xương chắc khỏe, phòng còi xương)', points: 0.30, synonyms: ['vitamin d', 'canxi', 'calcium', 'coi xuong', 'xuong chac khoe', 'hap thu canxi', 'chieu cao'] }
+                        ],
+                        reference: '• 4 nhóm chất: Carbohydrate (đường/tinh bột), Lipid (chất béo), Protein (chất đạm), Vitamin & muối khoáng.\n• Vitamin D giúp cơ thể hấp thụ canxi tốt hơn, giúp xương chắc khỏe và phòng ngừa còi xương.'
+                    },
+                    {
+                        tag: 'Sinh học — Bài 29 (1,0đ)',
+                        points: 1.0,
+                        q: 'Trình bày con đường hấp thụ, vận chuyển nước và muối khoáng ở thực vật và giải thích vì sao nên tưới cây vào sáng sớm hoặc chiều mát thay vì giữa trưa nắng.',
+                        concepts: [
+                            { label: 'Hấp thụ ở rễ / lông hút', points: 0.30, synonyms: ['long hut', 're cay', 'o re', 'hap thu tu dat', 'hut nuoc'] },
+                            { label: 'Vận chuyển qua mạch gỗ lên thân, lên lá & thoát hơi nước qua khí khổng', points: 0.40, synonyms: ['mach go', 'len than', 'len la', 'khi khong', 'thoat hoi nuoc', 'cac bo phan'] },
+                            { label: 'Giải thích không tưới giữa trưa nắng (bay hơi nhanh, cháy lá, sốc rễ)', points: 0.30, synonyms: ['bay hoi', 'chay la', 'soc re', 'nong gat', 'giua trua', 'sang som', 'chieu mat'] }
+                        ],
+                        reference: '• Con đường: Lông hút ở rễ → mạch gỗ ở rễ → thân → lá (thoát hơi nước qua khí khổng).\n• Giữa trưa nắng gắt làm nước bay hơi nhanh, dễ gây cháy lá và sốc rễ.'
+                    }
+                ]
+            },
+
+            'gdcd': {
+                id: 'gdcd',
+                name: 'Giáo dục công dân 7',
+                durationMinutes: 45,
+                emoji: '⚖️',
+                color: 'violet',
+                subtitle: 'Trắc nghiệm (7,0đ: 20 câu nhiều lựa chọn + 2 câu Đ/S [8 ý]) & Tự luận (3,0đ: Câu 1 [2,0đ] + Câu 2 [1,0đ])',
+                structureSummary: [
+                    'Trắc nghiệm (7,0 điểm): 20 câu nhiều lựa chọn (5,0đ) + 2 câu Đúng/Sai Bài 4 & Bài 5 (2,0đ, 8 ý × 0,25đ).',
+                    'Tự luận (3,0 điểm): Câu 1 Bài 3 (2,0đ: Ý A 1,0đ + Ý B tình huống 1,0đ) + Câu 2 Bài 5 (1,0đ).'
+                ],
+                mcqPointsTotal: 5.0,
+                mcq: [
+                    { tag: 'Bài 1', q: 'Hành vi nào thể hiện sự quan tâm, cảm thông và chia sẻ?', options: ['Chế giễu người khuyết tật.', 'Giúp đỡ người khuyết tật hòa nhập cộng đồng.', 'Cười trên nỗi đau người khác.', 'Giúp đỡ để được tiếng tốt.'], answer: 1, whyRight: 'Giúp đỡ chân thành thể hiện sự quan tâm, sẻ chia.', whyWrong: 'Giúp đỡ vì danh tiếng hay chế giễu đều sai.' },
+                    { tag: 'Bài 1', q: 'Câu tục ngữ nào nói về sự quan tâm, cảm thông, chia sẻ?', options: ['Một con ngựa đau, cả tàu bỏ cỏ.', 'Chớ thấy sóng cả mà ngã tay chèo.', 'Uống nước nhớ nguồn.', 'Ở hiền gặp lành.'], answer: 0, whyRight: '"Một con ngựa đau, cả tàu bỏ cỏ" thể hiện tinh thần chia sẻ.', whyWrong: 'Các câu còn lại nói về ý chí, lòng biết ơn, nhân quả.' },
+                    { tag: 'Bài 1', q: 'Hành vi nào KHÔNG phải biểu hiện của quan tâm, cảm thông, chia sẻ?', options: ['Hỏi thăm sức khỏe người thân.', 'Giúp đỡ bố mẹ việc nhà.', 'Thương cảm trước nỗi đau người khác.', 'Bao che cho người thân khi mắc lỗi sai.'], answer: 3, whyRight: 'Bao che lỗi sai không giúp người thân tiến bộ.', whyWrong: 'Cần khuyên bảo và giúp sửa lỗi đúng đắn.' },
+                    { tag: 'Bài 1', q: 'Gia đình P khó khăn, mẹ ốm nên P thường nghỉ học. Em nên ứng xử thế nào?', options: ['Kêu gọi các bạn cùng lớp quyên góp, hỗ trợ P.', 'Làm ngơ vì không liên quan.', 'Kêu gọi các bạn xa lánh P.', 'Khuyên P nghỉ học làm việc.'], answer: 0, whyRight: 'Hỗ trợ, quyên góp giúp bạn vượt khó để tiếp tục học tập.', whyWrong: 'Làm ngơ hoặc khuyên nghỉ học là thiếu sẻ chia.' },
+                    { tag: 'Bài 3', q: 'Hành động nào là biểu hiện của học tập tự giác, tích cực?', options: ['Sát giờ đi học mới soạn vở.', 'Luôn cố gắng, vượt khó, kiên trì trong học tập.', 'Để bố mẹ gọi dậy đi học.', 'Nhìn bài bạn khi kiểm tra.'], answer: 1, whyRight: 'Kiên trì vượt khó là biểu hiện cốt lõi của học tập tự giác, tích cực.', whyWrong: 'Gian lận hoặc bị động là thiếu tự giác.' },
+                    { tag: 'Bài 3', q: 'Biểu hiện nào đối lập với tính tự giác, tích cực trong học tập?', options: ['Chăm chỉ.', 'Kiên trì.', 'Chây lười, ỷ lại.', 'Siêng năng.'], answer: 2, whyRight: 'Chây lười, ỷ lại trái ngược với tự giác, tích cực.', whyWrong: 'Chăm chỉ, kiên trì, siêng năng là đức tính tốt.' },
+                    { tag: 'Bài 3', q: 'Câu tục ngữ nào thể hiện học tập tự giác, tích cực?', options: ['Học không hay, cày không biết.', 'Đi cuốc đau tay, đi cày mỏi gối.', 'Luyện mãi thành tài, miệt mài tất giỏi.', 'Học trước quên sau.'], answer: 2, whyRight: '"Luyện mãi thành tài, miệt mài tất giỏi" khuyên kiên trì rèn luyện.', whyWrong: 'Đáp án C chính xác.' },
+                    { tag: 'Bài 3', q: 'Việc làm nào thể hiện tính tự giác, tích cực trong học tập?', options: ['Hăng hái phát biểu xây dựng bài.', 'Dậy sớm tập thể dục.', 'Tôn trọng mọi người.', 'Quan tâm, sẻ chia.'], answer: 0, whyRight: 'Hăng hái phát biểu xây dựng bài thuộc hoạt động học tập.', whyWrong: 'Các việc khác không thuộc riêng học tập.' },
+                    { tag: 'Bài 3', q: 'Học tập tự giác, tích cực là:', options: ['Chỉ học khi đến kì thi.', 'Học khi được nhắc nhở.', 'Học khi có phần thưởng.', 'Chủ động thực hiện đầy đủ, hiệu quả nhiệm vụ học tập.'], answer: 3, whyRight: 'Tự giác là tự mình chủ động thực hiện tốt nhiệm vụ.', whyWrong: 'Đợi nhắc nhở hay phần thưởng là thiếu tự giác.' },
+                    { tag: 'Bài 4', q: 'Hành vi nào dưới đây là biểu hiện của giữ chữ tín?', options: ['Hứa bừa để mọi người vui.', 'Luôn đến đúng giờ, giữ đúng lời hứa.', 'Mượn đồ không trả.', 'Nói không đi đôi với làm.'], answer: 1, whyRight: 'Đúng giờ và giữ đúng lời hứa thể hiện chữ tín.', whyWrong: 'Thất hứa, không trả đồ làm mất lòng tin.' },
+                    { tag: 'Bài 4', q: 'Câu tục ngữ nào phản ánh về việc giữ chữ tín?', options: ['Rao ngọc, bán đá.', 'Treo đầu dê, bán thịt chó.', 'Nói có sách, mách có chứng.', 'Chữ tín còn quý hơn vàng.'], answer: 3, whyRight: '"Chữ tín còn quý hơn vàng" đề cao uy tín.', whyWrong: 'Rao ngọc bán đá là lừa dối.' },
+                    { tag: 'Bài 4', q: 'Câu ca dao "Nói lời phải giữ lấy lời / Đừng như con bướm đậu rồi lại bay" khuyên ta:', options: ['Tiết kiệm.', 'Dũng cảm.', 'Giữ chữ tín.', 'Tích cực học tập.'], answer: 2, whyRight: 'Khuyên giữ lời hứa, không thất hứa.', whyWrong: 'Đáp án C đúng.' },
+                    { tag: 'Bài 4', q: 'Chị L giữ xe đã hẹn cho anh T dù khách khác trả giá cao hơn. Điều này thể hiện:', options: ['Chỉ hứa khi không mất lợi.', 'Tôn trọng, thực hiện đúng thỏa thuận, uy tín.', 'Dễ đổi thỏa thuận vì tiền.', 'Chỉ giữ lời khi bị nhắc.'], answer: 1, whyRight: 'Giữ uy tín và thỏa thuận dù có lời cao hơn.', whyWrong: 'Đây là hành vi đáng trân trọng.' },
+                    { tag: 'Bài 4', q: 'Bà M bán thực phẩm ôi thiu ngâm hóa chất để tăng lợi nhuận là người:', options: ['Trung thực, giữ chữ tín.', 'Nhạy bén kinh doanh.', 'Không giữ chữ tín với khách hàng.', 'Thông minh, hiệu quả.'], answer: 2, whyRight: 'Gian dối gây hại người tiêu dùng là không giữ chữ tín.', whyWrong: 'Vi phạm đạo đức kinh doanh.' },
+                    { tag: 'Bài 5', q: 'Di sản văn hóa bao gồm di sản văn hóa vật thể và:', options: ['Di sản văn hóa vật chất.', 'Di sản văn hóa phi vật thể.', 'Danh lam thắng cảnh.', 'Di tích lịch sử - văn hóa.'], answer: 1, whyRight: 'Gồm di sản văn hóa vật thể và phi vật thể.', whyWrong: 'Danh lam thắng cảnh, di tích là di sản vật thể.' },
+                    { tag: 'Bài 5', q: 'Di sản văn hóa phi vật thể KHÔNG bao gồm nội dung nào?', options: ['Di vật, bảo vật quốc gia.', 'Làn điệu dân ca truyền thống.', 'Trò chơi dân gian.', 'Lễ hội truyền thống.'], answer: 0, whyRight: 'Di vật, bảo vật quốc gia là di sản văn hóa vật thể.', whyWrong: 'Dân ca, trò chơi, lễ hội là phi vật thể.' },
+                    { tag: 'Bài 5', q: 'Di sản nào dưới đây là di sản văn hóa vật thể?', options: ['Nhã nhạc cung đình Huế.', 'Dân ca Quan họ.', 'Văn Miếu – Quốc Tử Giám.', 'Không gian cồng chiêng Tây Nguyên.'], answer: 2, whyRight: 'Văn Miếu – Quốc Tử Giám là công trình vật chất cụ thể.', whyWrong: 'Các phương án khác là di sản phi vật thể.' },
+                    { tag: 'Bài 5', q: 'Nhận định nào KHÔNG đúng về di sản văn hóa?', options: ['Chỉ sản phẩm vật chất mới là di sản văn hóa.', 'Là tài sản và niềm tự hào dân tộc.', 'Gồm vật thể và phi vật thể.', 'Góp phần phát triển văn hóa đậm đà bản sắc.'], answer: 0, whyRight: 'Di sản văn hóa gồm cả vật thể và phi vật thể.', whyWrong: 'Phát biểu A thiếu di sản phi vật thể.' },
+                    { tag: 'Bài 5', q: 'Khi đào móng nhà gặp cổ vật, ông K nên làm gì trước hết?', options: ['Đào tìm thêm giữ lại.', 'Cất giữ chờ bán.', 'Tự làm sạch mang đi.', 'Tạm ngừng thi công, bảo vệ hiện trạng và báo cơ quan văn hóa.'], answer: 3, whyRight: 'Cần bảo vệ hiện trạng và báo ngay cho cơ quan có thẩm quyền.', whyWrong: 'Tự ý rao bán/cất giấu là vi phạm pháp luật.' },
+                    { tag: 'Bài 5', q: 'Ngày Di sản văn hóa Việt Nam hằng năm là ngày nào?', options: ['Ngày 23 tháng 11.', 'Ngày 24 tháng 11.', 'Ngày 25 tháng 11.', 'Ngày 26 tháng 11.'], answer: 0, whyRight: 'Ngày 23 tháng 11 hằng năm.', whyWrong: 'Không nhầm sang các ngày khác.' }
+                ],
+                trueFalse: [
+                    {
+                        tag: 'Bài 4 — 1,0đ (4 ý × 0,25đ)',
+                        pointsPerItem: 0.25,
+                        title: 'Câu 1 (Bài 4 — Giữ chữ tín, 1,0 điểm):',
+                        items: [
+                            { text: 'Giữ chữ tín là biết coi trọng lời hứa và tin tưởng lẫn nhau trong các mối quan hệ.', answer: true, explain: 'Đúng.' },
+                            { text: 'Hứa suông cho xong việc rồi không thực hiện là biểu hiện của giữ chữ tín.', answer: false, explain: 'Sai. Đó là hành vi thiếu uy tín.' },
+                            { text: 'Đến đúng giờ đã hẹn với nhóm để làm bài tập chung thể hiện sự giữ chữ tín.', answer: true, explain: 'Đúng.' },
+                            { text: 'Chỉ cần giữ lời hứa với người lớn, với bạn bè có thể thất hứa.', answer: false, explain: 'Sai. Cần giữ chữ tín với mọi người.' }
+                        ]
+                    },
+                    {
+                        tag: 'Bài 5 — 1,0đ (4 ý × 0,25đ)',
+                        pointsPerItem: 0.25,
+                        title: 'Câu 2 (Bài 5 — Bảo tồn di sản văn hóa, 1,0 điểm):',
+                        items: [
+                            { text: 'Dân ca Quan họ và Đờn ca tài tử Nam Bộ là di sản văn hóa phi vật thể.', answer: true, explain: 'Đúng.' },
+                            { text: 'Khắc tên lên tường di tích là cách lưu giữ kỉ niệm hợp pháp.', answer: false, explain: 'Sai. Hành vi làm hư hại di tích.' },
+                            { text: 'Nghệ nhân truyền dạy dân ca cho thế hệ trẻ góp phần bảo tồn di sản.', answer: true, explain: 'Đúng.' },
+                            { text: 'Khai thác du lịch di sản không cần quan tâm đến bảo vệ môi trường.', answer: false, explain: 'Sai. Phải gắn khai thác với bảo tồn bền vững.' }
+                        ]
+                    }
+                ],
+                essays: [
+                    {
+                        tag: 'Câu 1a — Bài 3 (1,0đ)',
+                        points: 1.0,
+                        q: 'Nêu khái niệm, biểu hiện và ý nghĩa của học tập tự giác, tích cực.',
+                        concepts: [
+                            { label: 'Khái niệm: chủ động thực hiện nhiệm vụ học tập không cần nhắc nhở', points: 0.35, synonyms: ['chu dong', 'tu minh', 'khong can nhac nho', 'nhiem vu hoc tap', 'co gang'] },
+                            { label: 'Biểu hiện: có mục đích, kế hoạch, kiên trì, hăng hái phát biểu...', points: 0.35, synonyms: ['muc dich', 'ke hoach', 'kien tri', 'vuot kho', 'phat bieu', 'hop tac', 'thoi gian bieu', 'lam bai'] },
+                            { label: 'Ý nghĩa: tiến bộ, đạt kết quả cao, rèn tính tự lập, thành công...', points: 0.30, synonyms: ['tien bo', 'ket qua cao', 'tu lap', 'tu chu', 'y chi', 'thanh cong', 'tin yeu', 'quy men'] }
+                        ],
+                        reference: '• Khái niệm: Chủ động thực hiện tốt nhiệm vụ học tập mà không cần ai nhắc nhở.\n• Biểu hiện: Có mục đích đúng, chủ động làm bài/phát biểu, kiên trì vượt khó, có kế hoạch.\n• Ý nghĩa: Tiến bộ, rèn tính tự lập và ý chí bền bỉ.'
+                    },
+                    {
+                        tag: 'Câu 1b — Bài 3 (1,0đ)',
+                        points: 1.0,
+                        q: 'Tình huống: Sắp đến kì thi, Minh lập kế hoạch ôn tập từng môn, còn Nam rủ Minh chơi game vì cho rằng "sát ngày thi hẵng học". Nếu là Minh, em sẽ ứng xử thế nào?',
+                        concepts: [
+                            { label: 'Từ chối rủ rê chơi game để tập trung ôn tập', points: 0.5, synonyms: ['tu choi', 'khong choi', 'o nha hoc', 'tap trung on', 'tu giac', 'khong di choi'] },
+                            { label: 'Khuyên nhủ / giải thích và rủ Nam cùng học, lập kế hoạch', points: 0.5, synonyms: ['khuyen', 'giai thich', 'ru nam', 'cung hoc', 'hoc don', 'sat ngay thi', 'de quen', 'lap ke hoach', 'cung on'] }
+                        ],
+                        reference: '• Lịch sự từ chối chơi game, giải thích học dồn sát thi dễ quên, rủ Nam cùng lập kế hoạch ôn tập.'
+                    },
+                    {
+                        tag: 'Câu 2 — Bài 5 (1,0đ)',
+                        points: 1.0,
+                        q: 'Địa phương em có nghề thủ công truyền thống (làm gốm/dệt/tranh...) ít người trẻ theo nghề. Em hãy nêu ý nghĩa của việc bảo tồn di sản/nghề văn hóa và đề xuất cách khai thác gắn với giữ gìn bản sắc.',
+                        concepts: [
+                            { label: 'Ý nghĩa bảo tồn: giữ gìn bản sắc dân tộc, giáo dục truyền thống...', points: 0.5, synonyms: ['ban sac', 'truyen thong', 'tu hao', 'luu truyen', 'kho tang', 'gia tri lich su', 'van hoa viet nam'] },
+                            { label: 'Cách khai thác & giữ gìn: du lịch trải nghiệm, quảng bá, nghệ nhân truyền dạy...', points: 0.5, synonyms: ['du lich', 'trai nghiem', 'quang ba', 'gioi thieu', 'nghe nhan', 'truyen day', 'the he tre', 'so hoa', 'phat trien kinh te'] }
+                        ],
+                        reference: '• Ý nghĩa: Giữ gìn bản sắc văn hóa dân tộc, giáo dục truyền thống.\n• Khai thác & bảo tồn: Du lịch trải nghiệm, quảng bá sản phẩm, nghệ nhân truyền dạy cho thế hệ trẻ.'
+                    }
+                ]
+            }
+        };
+
+        // ============================================================
+        // 1B. NGÂN HÀNG 50 CÂU HỎI WORD FORM TIẾNG ANH 7 (UNIT 4 & 5)
+        // ============================================================
+        const ENGLISH_WORD_FORM_BANK = [
+            // --- UNIT 4: MUSIC AND ARTS (25 câu) ---
+            { unit: 'Unit 4', q: 'Mozart was a famous ________. (COMPOSE)', root: 'COMPOSE', answer: ['composer'], display: 'composer', explain: 'Sau mạo từ "a" và tính từ "famous" cần một <strong>danh từ chỉ người</strong> → <em>composer</em> (nhà soạn nhạc).' },
+            { unit: 'Unit 4', q: 'His latest piano ________ won first prize in the contest. (COMPOSE)', root: 'COMPOSE', answer: ['composition'], display: 'composition', explain: 'Sau tính từ sở hữu "His" và tính từ "latest piano" cần một <strong>danh từ chỉ vật/tác phẩm</strong> → <em>composition</em> (bản nhạc / tác phẩm sáng tác).' },
+            { unit: 'Unit 4', q: 'Trinh Cong Son began to ________ songs when he was very young. (COMPOSE)', root: 'COMPOSE', answer: ['compose'], display: 'compose', explain: 'Sau cấu trúc "began to" cần một <strong>động từ nguyên mẫu</strong> → <em>compose</em> (sáng tác).' },
+            { unit: 'Unit 4', q: 'The band gave an amazing ________ at the school festival last night. (PERFORM)', root: 'PERFORM', answer: ['performance'], display: 'performance', explain: 'Sau mạo từ "an" và tính từ "amazing" cần một <strong>danh từ chỉ sự việc</strong> → <em>performance</em> (buổi biểu diễn / màn trình diễn).' },
+            { unit: 'Unit 4', q: 'Every ________ on the stage wore traditional costumes. (PERFORM)', root: 'PERFORM', answer: ['performer'], display: 'performer', explain: 'Sau "Every" (số ít) và theo nghĩa "mặc trang phục trên sân khấu" cần một <strong>danh từ chỉ người số ít</strong> → <em>performer</em> (người biểu diễn).' },
+            { unit: 'Unit 4', q: 'The students will ________ a folk dance for the teachers. (PERFORM)', root: 'PERFORM', answer: ['perform'], display: 'perform', explain: 'Sau động từ khuyết thiếu "will" cần một <strong>động từ nguyên mẫu</strong> → <em>perform</em> (biểu diễn).' },
+            { unit: 'Unit 4', q: 'Taking a good ________ requires patience and good light. (PHOTOGRAPH)', root: 'PHOTOGRAPH', answer: ['photograph', 'photo'], display: 'photograph', explain: 'Sau mạo từ "a" và tính từ "good" cần một <strong>danh từ chỉ vật số ít</strong> → <em>photograph</em> (bức ảnh).' },
+            { unit: 'Unit 4', q: 'My brother is very interested in ________ and buys many cameras. (PHOTOGRAPH)', root: 'PHOTOGRAPH', answer: ['photography'], display: 'photography', explain: 'Sau giới từ "in" cần một <strong>danh từ chỉ lĩnh vực/môn nghệ thuật</strong> → <em>photography</em> (nhiếp ảnh).' },
+            { unit: 'Unit 4', q: 'She wants to become a professional ________ when she grows up. (PHOTOGRAPH)', root: 'PHOTOGRAPH', answer: ['photographer'], display: 'photographer', explain: 'Sau mạo từ "a" và tính từ "professional" cần một <strong>danh từ chỉ người</strong> → <em>photographer</em> (nhiếp ảnh gia).' },
+            { unit: 'Unit 4', q: 'Your sister is very ________; she looks great in every picture! (PHOTOGRAPH)', root: 'PHOTOGRAPH', answer: ['photogenic'], display: 'photogenic', explain: 'Sau động từ tobe "is" và "very" cần một <strong>tính từ</strong> mang nghĩa "ăn ảnh" → <em>photogenic</em>.' },
+            { unit: 'Unit 4', q: 'The museum displayed a collection of ________ equipment from the 19th century. (PHOTOGRAPH)', root: 'PHOTOGRAPH', answer: ['photographic'], display: 'photographic', explain: 'Trước danh từ "equipment" (thiết bị) cần một <strong>tính từ</strong> → <em>photographic</em> (thuộc về nhiếp ảnh).' },
+            { unit: 'Unit 4', q: 'What is the ________ of the Water Puppetry art form? (ORIGIN)', root: 'ORIGIN', answer: ['origin'], display: 'origin', explain: 'Sau mạo từ "the" và trước giới từ "of" cần một <strong>danh từ</strong> → <em>origin</em> (nguồn gốc).' },
+            { unit: 'Unit 4', q: 'Water puppetry ________ in the villages of the Red River Delta. (ORIGIN)', root: 'ORIGIN', answer: ['originated'], display: 'originated', explain: 'Cần một <strong>động từ chia thì quá khứ đơn</strong> diễn tả sự việc lịch sử → <em>originated</em> (bắt nguồn từ).' },
+            { unit: 'Unit 4', q: 'This painting is an ________ work by a famous Vietnamese painter. (ORIGIN)', root: 'ORIGIN', answer: ['original'], display: 'original', explain: 'Sau "an" và trước danh từ "work" cần một <strong>tính từ</strong> → <em>original</em> (nguyên bản / độc đáo).' },
+            { unit: 'Unit 4', q: '________, this song was written for a movie, not for a concert. (ORIGIN)', root: 'ORIGIN', answer: ['originally'], display: 'originally', explain: 'Đứng đầu câu và trước dấu phẩy để bổ nghĩa cho cả câu cần một <strong>trạng từ</strong> → <em>originally</em> (ban đầu).' },
+            { unit: 'Unit 4', q: 'He is a talented ________ who paints beautiful landscapes. (ART)', root: 'ART', answer: ['artist'], display: 'artist', explain: 'Sau "a talented" và theo nghĩa "người vẽ phong cảnh" cần một <strong>danh từ chỉ người</strong> → <em>artist</em> (họa sĩ / nghệ sĩ).' },
+            { unit: 'Unit 4', q: 'Her bedroom is decorated in a very ________ way. (ART)', root: 'ART', answer: ['artistic'], display: 'artistic', explain: 'Sau "a very" và trước danh từ "way" cần một <strong>tính từ</strong> → <em>artistic</em> (mang tính nghệ thuật).' },
+            { unit: 'Unit 4', q: 'They arranged the flowers ________ on the dining table. (ART)', root: 'ART', answer: ['artistically'], display: 'artistically', explain: 'Bổ nghĩa cho động từ "arranged" (sắp xếp) cần một <strong>trạng từ</strong> → <em>artistically</em> (một cách nghệ thuật).' },
+            { unit: 'Unit 4', q: 'Beethoven was a brilliant ________ of classical music. (MUSIC)', root: 'MUSIC', answer: ['musician'], display: 'musician', explain: 'Sau "a brilliant" cần một <strong>danh từ chỉ người</strong> → <em>musician</em> (nhạc sĩ).' },
+            { unit: 'Unit 4', q: 'Can you play any ________ instruments like the guitar or piano? (MUSIC)', root: 'MUSIC', answer: ['musical'], display: 'musical', explain: 'Trước danh từ "instruments" cần một <strong>tính từ</strong> → <em>musical</em> (thuộc về âm nhạc; <em>musical instruments</em> = nhạc cụ).' },
+            { unit: 'Unit 4', q: 'She is ________ gifted and can sing in tune naturally. (MUSIC)', root: 'MUSIC', answer: ['musically'], display: 'musically', explain: 'Trước tính từ "gifted" cần một <strong>trạng từ</strong> để bổ nghĩa → <em>musically</em> (về mặt âm nhạc).' },
+            { unit: 'Unit 4', q: 'Isaac Newton was a great ________ who discovered gravity. (SCIENCE)', root: 'SCIENCE', answer: ['scientist'], display: 'scientist', explain: 'Sau "a great" cần một <strong>danh từ chỉ người</strong> → <em>scientist</em> (nhà khoa học).' },
+            { unit: 'Unit 4', q: 'Listening to soft music after studying is very ________. (RELAX)', root: 'RELAX', answer: ['relaxing'], display: 'relaxing', explain: 'Chủ ngữ là hoạt động ("Listening to soft music") gây ra cảm giác → dùng <strong>tính từ đuôi -ing</strong>: <em>relaxing</em> (thư giãn, dễ chịu).' },
+            { unit: 'Unit 4', q: 'I feel completely ________ when I listen to classical music. (RELAX)', root: 'RELAX', answer: ['relaxed'], display: 'relaxed', explain: 'Chủ ngữ là người ("I feel...") diễn tả cảm xúc của bản thân → dùng <strong>tính từ đuôi -ed</strong>: <em>relaxed</em> (cảm thấy thư giãn).' },
+            { unit: 'Unit 4', q: 'Ao dai is the ________ dress of Vietnamese women. (TRADITION)', root: 'TRADITION', answer: ['traditional'], display: 'traditional', explain: 'Sau "the" và trước danh từ "dress" cần một <strong>tính từ</strong> → <em>traditional</em> (truyền thống).' },
+            { unit: 'Unit 4', q: '________, Vietnamese people eat Banh Chung during Tet holiday. (TRADITION)', root: 'TRADITION', answer: ['traditionally'], display: 'traditionally', explain: 'Đứng đầu câu trước dấu phẩy cần một <strong>trạng từ</strong> → <em>traditionally</em> (theo truyền thống).' },
+            { unit: 'Unit 4', q: 'The art exhibition made a strong ________ on all visitors. (IMPRESS)', root: 'IMPRESS', answer: ['impression'], display: 'impression', explain: 'Sau "a strong" cần một <strong>danh từ</strong> → <em>impression</em> (ấn tượng; cụm <em>make an impression on</em>).' },
+            { unit: 'Unit 4', q: 'The young singer sang so ________ that everyone applauded loudly. (IMPRESS)', root: 'IMPRESS', answer: ['impressively'], display: 'impressively', explain: 'Sau động từ "sang" (hát) và "so" cần một <strong>trạng từ</strong> → <em>impressively</em> (một cách ấn tượng).' },
+            { unit: 'Unit 4', q: 'Her guitar solo was really ________! (IMPRESS)', root: 'IMPRESS', answer: ['impressive'], display: 'impressive', explain: 'Sau "was really" để mô tả vật/màn trình diễn ("Her guitar solo") cần <strong>tính từ</strong> → <em>impressive</em> (đầy ấn tượng).' },
+            { unit: 'Unit 4', q: 'The teacher was deeply ________ by Nam’s creative painting. (IMPRESS)', root: 'IMPRESS', answer: ['impressed'], display: 'impressed', explain: 'Chủ ngữ chỉ người ("The teacher was deeply...") diễn tả cảm xúc bị tác động → dùng <strong>tính từ đuôi -ed</strong>: <em>impressed</em> (bị ấn tượng).' },
+
+            // --- UNIT 5: FOOD AND DRINK (20 câu) ---
+            { unit: 'Unit 5', q: 'The ________ of traditional Pho takes several hours. (PREPARE)', root: 'PREPARE', answer: ['preparation'], display: 'preparation', explain: 'Sau mạo từ "The" và trước giới từ "of" cần một <strong>danh từ</strong> → <em>preparation</em> (sự chuẩn bị).' },
+            { unit: 'Unit 5', q: 'We need to ________ all the ingredients before cooking. (PREPARE)', root: 'PREPARE', answer: ['prepare'], display: 'prepare', explain: 'Sau cấu trúc "need to" cần một <strong>động từ nguyên mẫu</strong> → <em>prepare</em> (chuẩn bị).' },
+            { unit: 'Unit 5', q: 'He arrived at the cooking class completely ________ without any knife or apron. (PREPARE)', root: 'PREPARE', answer: ['unprepared'], display: 'unprepared', explain: 'Theo ngữ cảnh "without any knife or apron" (không có dao hay tạp dề) → cần <strong>tính từ mang nghĩa phủ định</strong>: <em>unprepared</em> (chưa chuẩn bị).' },
+            { unit: 'Unit 5', q: 'Many ________ love trying street food in Ho Chi Minh City. (FOREIGN)', root: 'FOREIGN', answer: ['foreigners'], display: 'foreigners', explain: 'Sau "Many" cần một <strong>danh từ chỉ người số nhiều</strong> → <em>foreigners</em> (du khách nước ngoài / người nước ngoài).' },
+            { unit: 'Unit 5', q: 'Learning a ________ language helps you understand different food cultures. (FOREIGN)', root: 'FOREIGN', answer: ['foreign'], display: 'foreign', explain: 'Trước danh từ "language" cần một <strong>tính từ</strong> → <em>foreign</em> (nước ngoài; <em>foreign language</em> = ngoại ngữ).' },
+            { unit: 'Unit 5', q: 'Children prefer eating ________ chicken nuggets because they are easier to chew. (BONE)', root: 'BONE', answer: ['boneless'], display: 'boneless', explain: 'Trước danh từ "chicken nuggets" và vì "dễ nhai hơn" cần <strong>tính từ</strong> → <em>boneless</em> (không xương / rút xương).' },
+            { unit: 'Unit 5', q: 'This homemade noodle soup is really ________! (TASTE)', root: 'TASTE', answer: ['tasty'], display: 'tasty', explain: 'Sau động từ tobe "is really" để khen món ăn ngon cần <strong>tính từ</strong> → <em>tasty</em> (ngon miệng).' },
+            { unit: 'Unit 5', q: 'The soup was completely ________ because the chef forgot to add salt. (TASTE)', root: 'TASTE', answer: ['tasteless'], display: 'tasteless', explain: 'Theo ngữ cảnh "forgot to add salt" (quên cho muối) cần <strong>tính từ mang nghĩa nhạt nhẽo</strong> → <em>tasteless</em> (vô vị, nhạt nhẽo).' },
+            { unit: 'Unit 5', q: 'The restaurant was ________ decorated with warm lights and wooden tables. (TASTE)', root: 'TASTE', answer: ['tastefully'], display: 'tastefully', explain: 'Bổ nghĩa cho phân từ "decorated" (được trang trí) cần <strong>trạng từ</strong> → <em>tastefully</em> (một cách tinh tế, có gu).' },
+            { unit: 'Unit 5', q: 'The chef presented the salad ________ on a white ceramic plate. (TASTE)', root: 'TASTE', answer: ['tastily', 'tastefully'], display: 'tastily', explain: 'Bổ nghĩa cho động từ "presented" (trình bày) cần <strong>trạng từ</strong> → <em>tastily</em> (một cách ngon mắt / hấp dẫn).' },
+            { unit: 'Unit 5', q: 'There are ________ kinds of street food in Vietnam. (VARY)', root: 'VARY', answer: ['various'], display: 'various', explain: 'Trước danh từ số nhiều "kinds" cần một <strong>tính từ</strong> → <em>various</em> (nhiều loại khác nhau, đa dạng).' },
+            { unit: 'Unit 5', q: 'Breakfast menus ________ from region to region in our country. (VARY)', root: 'VARY', answer: ['vary'], display: 'vary', explain: 'Chủ ngữ số nhiều "Breakfast menus" cần một <strong>động từ nguyên mẫu</strong> → <em>vary</em> (khác nhau, thay đổi).' },
+            { unit: 'Unit 5', q: 'Rice is ________ eaten in almost every Vietnamese meal. (COMMON)', root: 'COMMON', answer: ['commonly'], display: 'commonly', explain: 'Giữa động từ tobe "is" và phân từ "eaten" cần một <strong>trạng từ</strong> → <em>commonly</em> (thường xuyên / phổ biến).' },
+            { unit: 'Unit 5', q: 'It is ________ to see people eating eel soup for breakfast in some countries. (COMMON)', root: 'COMMON', answer: ['uncommon'], display: 'uncommon', explain: 'Theo ngữ cảnh việc hiếm gặp ở một số nước cần <strong>tính từ phủ định</strong> → <em>uncommon</em> (không phổ biến, hiếm thấy).' },
+            { unit: 'Unit 5', q: 'This restaurant ________ in traditional Hue beef noodle soup. (SPECIAL)', root: 'SPECIAL', answer: ['specializes'], display: 'specializes', explain: 'Chủ ngữ số ít "This restaurant" chia ở hiện tại đơn + giới từ "in" → <strong>động từ thêm -s</strong>: <em>specializes</em> (chuyên về).' },
+            { unit: 'Unit 5', q: 'This dish was ________ cooked for my birthday party. (SPECIAL)', root: 'SPECIAL', answer: ['specially'], display: 'specially', explain: 'Bổ nghĩa cho phân từ "cooked" (được nấu) cần một <strong>trạng từ</strong> → <em>specially</em> (đặc biệt).' },
+            { unit: 'Unit 5', q: 'Banh Xeo is a ________ dish in southern Vietnam. (TYPE)', root: 'TYPE', answer: ['typical'], display: 'typical', explain: 'Sau mạo từ "a" và trước danh từ "dish" cần một <strong>tính từ</strong> → <em>typical</em> (đặc trưng, tiêu biểu).' },
+            { unit: 'Unit 5', q: '________, a Vietnamese family meal includes rice, soup, and a savory dish. (TYPE)', root: 'TYPE', answer: ['typically'], display: 'typically', explain: 'Đứng đầu câu trước dấu phẩy cần một <strong>trạng từ</strong> → <em>typically</em> (thường lệ / thông thường).' },
+            { unit: 'Unit 5', q: 'The waiters were running ________ around the restaurant during lunch hour. (BUSY)', root: 'BUSY', answer: ['busily'], display: 'busily', explain: 'Bổ nghĩa cho động từ "running" (chạy) cần một <strong>trạng từ</strong> → <em>busily</em> (một cách bận rộn, tất bật).' },
+            { unit: 'Unit 5', q: 'The food blogger wrote a very ________ review of the new bakery. (DESCRIBE)', root: 'DESCRIBE', answer: ['descriptive'], display: 'descriptive', explain: 'Sau "a very" và trước danh từ "review" cần một <strong>tính từ</strong> → <em>descriptive</em> (giàu tính miêu tả, sinh động).' }
+        ];
+
+        // ============================================================
+        // 2. BIẾN TRẠNG THÁI & TIỆN ÍCH
+        // ============================================================
+        let currentSubjectId = 'cong-nghe';
+        let activeExamData = null;
+        let timerInterval = null;
+        let remainingSeconds = 0;
+        let isPaused = false;
+        let isSubmitted = false;
+        let englishPracticeQuestions = [];
+
+        function shuffleArray(arr) {
+            const copy = arr.slice();
+            for (let i = copy.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [copy[i], copy[j]] = [copy[j], copy[i]];
+            }
+            return copy;
+        }
+
+        function normalizeText(str) {
+            return (str || '')
+                .toLowerCase()
+                .normalize('NFD')
+                .replace(/[\u0300-\u036f]/g, '')
+                .replace(/đ/g, 'd')
+                .replace(/^[\s\-*+•\d.)]+/gm, ' ')
+                .replace(/[.,;!?()"'“”‘’\-–—:*+•/\\]/g, ' ')
+                .replace(/\s+/g, ' ')
+                .trim();
+        }
+
+        function formatTime(totalSec) {
+            const m = Math.floor(totalSec / 60);
+            const s = totalSec % 60;
+            return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+        }
+
+        function openModal(title, message, onConfirm, confirmText = 'Đồng ý') {
+            document.getElementById('modal-title').textContent = title;
+            document.getElementById('modal-message').textContent = message;
+            const confirmBtn = document.getElementById('modal-confirm');
+            confirmBtn.textContent = confirmText;
+            confirmBtn.onclick = () => {
+                closeModal();
+                if (typeof onConfirm === 'function') onConfirm();
+            };
+            document.getElementById('custom-modal').classList.remove('hidden');
+        }
+
+        function closeModal() {
+            document.getElementById('custom-modal').classList.add('hidden');
+        }
+
+        // ============================================================
+        // 3. CHUYỂN MÔN & MÀN HÌNH GIỚI THIỆU
+        // ============================================================
+        function updateTabStyles() {
+            document.querySelectorAll('.subject-tab').forEach(btn => {
+                const id = btn.id.replace('tab-', '');
+                if (id === currentSubjectId) {
+                    btn.className = 'subject-tab shrink-0 px-4 py-2 rounded-xl text-sm font-bold transition flex items-center gap-2 border bg-indigo-600 text-white border-indigo-600 shadow-sm';
+                } else {
+                    btn.className = 'subject-tab shrink-0 px-4 py-2 rounded-xl text-sm font-semibold transition flex items-center gap-2 border bg-slate-50 hover:bg-slate-100 text-slate-700 border-slate-200';
+                }
+            });
+        }
+
+        function selectSubject(subjectId) {
+            if (activeExamData && !isSubmitted && subjectId !== currentSubjectId) {
+                openModal(
+                    'Chuyển môn thi?',
+                    'Bạn đang làm bài chưa nộp. Nếu chuyển sang môn khác, bài làm hiện tại sẽ không được lưu.',
+                    () => {
+                        stopTimer();
+                        activeExamData = null;
+                        currentSubjectId = subjectId;
+                        renderIntro();
+                    },
+                    'Chuyển môn'
+                );
+                return;
+            }
+            stopTimer();
+            activeExamData = null;
+            isSubmitted = false;
+            currentSubjectId = subjectId;
+            renderIntro();
+        }
+
+        function renderIntro() {
+            updateTabStyles();
+            if (currentSubjectId === 'tieng-anh') {
+                document.getElementById('header-timer-container').classList.add('hidden');
+                document.getElementById('header-timer-container').classList.remove('flex');
+                document.getElementById('exam-view').classList.add('hidden');
+                document.getElementById('result-view').classList.add('hidden');
+                const intro = document.getElementById('intro-view');
+                intro.classList.remove('hidden');
+                intro.innerHTML = `
+                    <div class="bg-white rounded-3xl shadow-sm border border-slate-200 overflow-hidden">
+                        <div class="bg-gradient-to-r from-rose-500 to-pink-600 p-6 sm:p-8 text-white">
+                            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/20 text-xs font-bold mb-3 backdrop-blur-sm">
+                                <span>♾️ Luyện tập không giới hạn</span>
+                                <span>•</span>
+                                <span>Không tính điểm thang 10</span>
+                            </div>
+                            <h2 class="text-2xl sm:text-3xl font-extrabold flex items-center gap-3">
+                                <span>🇬🇧</span>
+                                <span>Tiếng Anh 7 (Word Form)</span>
+                            </h2>
+                            <p class="text-white/90 mt-2 text-sm sm:text-base font-medium">Ngân hàng 50 câu Word Form — Unit 4: Music and Arts &amp; Unit 5: Food and Drink</p>
+                        </div>
+                        <div class="p-6 sm:p-8 space-y-6">
+                            <div>
+                                <h3 class="text-sm font-bold text-slate-900 uppercase tracking-wider mb-3">Cách thức luyện tập</h3>
+                                <ul class="space-y-2.5">
+                                    <li class="flex items-start gap-2.5 text-sm text-slate-700 bg-slate-50 p-3 rounded-xl border border-slate-100">
+                                        <span class="text-rose-600 font-bold mt-0.5">✓</span>
+                                        <span><strong>Không tính điểm thang 10</strong> và không giới hạn thời gian — chỉ thống kê số câu đúng <strong>/ 20 câu</strong> để bạn luyện tập thoải mái.</span>
+                                    </li>
+                                    <li class="flex items-start gap-2.5 text-sm text-slate-700 bg-slate-50 p-3 rounded-xl border border-slate-100">
+                                        <span class="text-rose-600 font-bold mt-0.5">✓</span>
+                                        <span>Mỗi lần bắt đầu hoặc bấm <strong>"Làm bộ 20 câu khác"</strong>, hệ thống tự động xáo trộn toàn bộ <strong>50 câu</strong> và chọn ngẫu nhiên <strong>đúng 20 câu</strong>.</span>
+                                    </li>
+                                    <li class="flex items-start gap-2.5 text-sm text-slate-700 bg-slate-50 p-3 rounded-xl border border-slate-100">
+                                        <span class="text-rose-600 font-bold mt-0.5">✓</span>
+                                        <span>Tự gõ đáp án (không phân biệt chữ hoa/thường). Hoàn thành xong sẽ hiển thị <strong>giải thích ngữ pháp chi tiết</strong> và nghĩa tiếng Việt từng câu.</span>
+                                    </li>
+                                </ul>
+                            </div>
+
+                            <button type="button" onclick="startEnglishPractice()" class="w-full sm:w-auto px-8 py-3.5 rounded-2xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-base shadow-md hover:shadow-lg transition flex items-center justify-center gap-2">
+                                <span>🚀</span>
+                                <span>Bắt đầu luyện tập (20 / 50 câu ngẫu nhiên)</span>
+                            </button>
+                        </div>
+                    </div>
+                `;
+                return;
+            }
+
+            const sub = SUBJECTS[currentSubjectId];
+            document.getElementById('header-timer-container').classList.add('hidden');
+            document.getElementById('header-timer-container').classList.remove('flex');
+            document.getElementById('exam-view').classList.add('hidden');
+            document.getElementById('result-view').classList.add('hidden');
+
+            const intro = document.getElementById('intro-view');
+            intro.classList.remove('hidden');
+
+            const colorMap = {
+                emerald: 'from-emerald-500 to-teal-600',
+                amber: 'from-amber-500 to-orange-600',
+                sky: 'from-sky-500 to-blue-600',
+                violet: 'from-violet-500 to-purple-600'
+            };
+
+            intro.innerHTML = `
+                <div class="bg-white rounded-3xl shadow-sm border border-slate-200 overflow-hidden">
+                    <div class="bg-gradient-to-r ${colorMap[sub.color]} p-6 sm:p-8 text-white">
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/20 text-xs font-bold mb-3 backdrop-blur-sm">
+                            <span>⏱️ Thời gian: ${sub.durationMinutes} phút</span>
+                            <span>•</span>
+                            <span>Thang điểm 10</span>
+                        </div>
+                        <h2 class="text-2xl sm:text-3xl font-extrabold flex items-center gap-3">
+                            <span>${sub.emoji}</span>
+                            <span>${sub.name}</span>
+                        </h2>
+                        <p class="text-white/90 mt-2 text-sm sm:text-base font-medium">${sub.subtitle}</p>
+                    </div>
+                    <div class="p-6 sm:p-8 space-y-6">
+                        <div>
+                            <h3 class="text-sm font-bold text-slate-900 uppercase tracking-wider mb-3">Cấu trúc đề ôn tập</h3>
+                            <ul class="space-y-2.5">
+                                ${sub.structureSummary.map(item => `
+                                    <li class="flex items-start gap-2.5 text-sm text-slate-700 bg-slate-50 p-3 rounded-xl border border-slate-100">
+                                        <span class="text-indigo-600 font-bold mt-0.5">✓</span>
+                                        <span>${item}</span>
+                                    </li>
+                                `).join('')}
+                            </ul>
+                        </div>
+
+                        <div class="bg-amber-50 border border-amber-200 rounded-2xl p-4 text-xs sm:text-sm text-amber-800 space-y-1">
+                            <p class="font-bold">Lưu ý:</p>
+                            <p>• Câu hỏi và phương án trắc nghiệm được <strong>tự động xáo trộn</strong> mỗi lần bắt đầu.</p>
+                            <p>• Tự luận chấm điểm linh hoạt theo <strong>ý chính</strong> (viết liền hoặc gạch đầu dòng đều được).</p>
+                            <p>• Điểm và phân tích câu đúng / lỗi sai chỉ hiển thị sau khi bạn bấm <strong>Nộp bài</strong>.</p>
+                        </div>
+
+                        <button type="button" onclick="startExam()" class="w-full sm:w-auto px-8 py-3.5 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-base shadow-md hover:shadow-lg transition flex items-center justify-center gap-2">
+                            <span>🚀</span>
+                            <span>Bắt đầu làm bài (${sub.durationMinutes} phút)</span>
+                        </button>
+                    </div>
+                </div>
+            `;
+        }
+
+        // ============================================================
+        // 4. ĐỒNG HỒ & BẮT ĐẦU LÀM BÀI
+        // ============================================================
+        function startExam() {
+            const sub = SUBJECTS[currentSubjectId];
+            isSubmitted = false;
+            isPaused = false;
+
+            activeExamData = {
+                mcq: shuffleArray(sub.mcq).map(q => {
+                    const indexed = q.options.map((text, origIdx) => ({ text, origIdx }));
+                    const shuffled = shuffleArray(indexed);
+                    const newAnswer = shuffled.findIndex(item => item.origIdx === q.answer);
+                    return {
+                        ...q,
+                        options: shuffled.map(item => item.text),
+                        answer: newAnswer
+                    };
+                }),
+                trueFalse: sub.trueFalse ? shuffleArray(sub.trueFalse).map(tf => ({
+                    ...tf,
+                    items: shuffleArray(tf.items)
+                })) : [],
+                shortAnswers: sub.shortAnswers ? shuffleArray(sub.shortAnswers) : [],
+                fillInBlanks: (sub.fillInBlanksPool && sub.fillInBlanksPool.length > 0)
+                    ? (() => {
+                        const chosen = sub.fillInBlanksPool[Math.floor(Math.random() * sub.fillInBlanksPool.length)];
+                        return {
+                            ...chosen,
+                            shuffledWordBank: chosen.wordBank ? shuffleArray(chosen.wordBank) : []
+                        };
+                    })()
+                    : null,
+                essays: sub.essays ? shuffleArray(sub.essays) : []
+            };
+
+            remainingSeconds = sub.durationMinutes * 60;
+            startTimer();
+            renderExam();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function startTimer() {
+            stopTimer();
+            const container = document.getElementById('header-timer-container');
+            container.classList.remove('hidden');
+            container.classList.add('flex');
+            document.getElementById('pause-btn').textContent = 'Tạm dừng';
+            updateTimerUI();
+
+            timerInterval = setInterval(() => {
+                if (isPaused || isSubmitted) return;
+                remainingSeconds--;
+                updateTimerUI();
+                if (remainingSeconds <= 0) {
+                    stopTimer();
+                    submitExam(true);
+                }
+            }, 1000);
+        }
+
+        function stopTimer() {
+            if (timerInterval) {
+                clearInterval(timerInterval);
+                timerInterval = null;
+            }
+        }
+
+        function togglePause() {
+            if (isSubmitted) return;
+            isPaused = !isPaused;
+            document.getElementById('pause-btn').textContent = isPaused ? 'Tiếp tục' : 'Tạm dừng';
+            const overlay = document.getElementById('pause-overlay');
+            if (overlay) overlay.classList.toggle('hidden', !isPaused);
+        }
+
+        function updateTimerUI() {
+            const display = document.getElementById('timer-display');
+            const badge = document.getElementById('timer-badge');
+            if (!display || !badge) return;
+            display.textContent = formatTime(Math.max(0, remainingSeconds));
+            if (remainingSeconds <= 300) {
+                badge.classList.add('timer-warning');
+                badge.classList.remove('bg-indigo-50', 'text-indigo-700', 'border-indigo-100');
+            } else {
+                badge.classList.remove('timer-warning');
+                badge.classList.add('bg-indigo-50', 'text-indigo-700', 'border-indigo-100');
+            }
+        }
+
+        // ============================================================
+        // 5. HIỂN THỊ BÀI THI
+        // ============================================================
+        function renderExam() {
+            const sub = SUBJECTS[currentSubjectId];
+            document.getElementById('intro-view').classList.add('hidden');
+            document.getElementById('result-view').classList.add('hidden');
+            const view = document.getElementById('exam-view');
+            view.classList.remove('hidden');
+
+            const letters = ['A', 'B', 'C', 'D'];
+            let html = `
+                <div id="pause-overlay" class="hidden fixed inset-0 z-40 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+                    <div class="bg-white rounded-2xl p-6 text-center max-w-sm w-full shadow-xl">
+                        <div class="text-4xl mb-2">⏸️</div>
+                        <h3 class="text-lg font-bold text-slate-900">Đang tạm dừng</h3>
+                        <p class="text-sm text-slate-600 mt-1 mb-5">Đồng hồ đã tạm dừng. Nhấn tiếp tục để làm bài.</p>
+                        <button type="button" onclick="togglePause()" class="w-full py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold transition">Tiếp tục làm bài</button>
+                    </div>
+                </div>
+
+                <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-6">
+                    <div>
+                        <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">${sub.emoji} ${sub.name}</h2>
+                        <p class="text-xs sm:text-sm text-slate-500">Đã xáo trộn ngẫu nhiên • Làm xong nhấn Nộp bài để xem điểm & phân tích</p>
+                    </div>
+                    <div class="flex items-center gap-2 self-start sm:self-auto">
+                        <button type="button" onclick="startExam()" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-bold transition">
+                            🔀 Xáo trộn lại
+                        </button>
+                        <button type="button" onclick="confirmSubmit()" class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-bold shadow-sm transition">
+                            Nộp bài
+                        </button>
+                    </div>
+                </div>
+
+                <form id="exam-form" class="space-y-8" onsubmit="return false;">
+            `;
+
+            // I. Trắc nghiệm nhiều lựa chọn
+            html += `
+                <div class="space-y-4">
+                    <div class="flex items-center justify-between border-b border-slate-200 pb-2">
+                        <h3 class="text-base sm:text-lg font-extrabold text-slate-900">I. Trắc nghiệm nhiều lựa chọn</h3>
+                        <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-indigo-50 text-indigo-700">${activeExamData.mcq.length} câu — ${sub.mcqPointsTotal.toFixed(1).replace('.', ',')} điểm</span>
+                    </div>
+            `;
+            activeExamData.mcq.forEach((q, idx) => {
+                html += `
+                    <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
+                        <div class="flex items-start justify-between gap-3 mb-2">
+                            <p class="text-sm sm:text-base font-semibold text-slate-900 leading-relaxed">
+                                <span class="text-indigo-600 font-extrabold">Câu ${idx + 1}.</span> ${q.q}
+                            </p>
+                            <span class="shrink-0 text-[11px] font-bold px-2 py-0.5 rounded-md bg-slate-100 text-slate-600">${q.tag}</span>
+                        </div>
+                        ${q.graphic ? `<div class="flex justify-center">${q.graphic}</div>` : ''}
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mt-3">
+                            ${q.options.map((opt, optIdx) => `
+                                <label class="flex items-start gap-2.5 p-3 rounded-xl border border-slate-200 hover:border-indigo-300 hover:bg-indigo-50/40 cursor-pointer transition text-sm">
+                                    <input type="radio" name="mcq-${idx}" value="${optIdx}" class="mt-0.5 accent-indigo-600 w-4 h-4 shrink-0">
+                                    <span><strong class="text-slate-700">${letters[optIdx]}.</strong> ${opt}</span>
+                                </label>
+                            `).join('')}
+                        </div>
+                    </div>
+                `;
+            });
+            html += `</div>`;
+
+            // II. Trắc nghiệm Đúng / Sai
+            if (activeExamData.trueFalse.length > 0) {
+                html += `
+                    <div class="space-y-4">
+                        <div class="flex items-center justify-between border-b border-slate-200 pb-2">
+                            <h3 class="text-base sm:text-lg font-extrabold text-slate-900">II. Trắc nghiệm Đúng / Sai</h3>
+                            <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-amber-50 text-amber-700">Theo cấu trúc môn</span>
+                        </div>
+                `;
+                activeExamData.trueFalse.forEach((tf, tfIdx) => {
+                    html += `
+                        <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm space-y-3">
+                            <div class="flex items-start justify-between gap-2">
+                                <p class="text-sm sm:text-base font-bold text-slate-900">${tf.title}</p>
+                                <span class="shrink-0 text-[11px] font-bold px-2 py-0.5 rounded-md bg-amber-50 text-amber-700">${tf.tag}</span>
+                            </div>
+                            <div class="divide-y divide-slate-100">
+                                ${tf.items.map((it, itIdx) => `
+                                    <div class="py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                                        <p class="text-sm text-slate-800"><strong class="text-slate-900">${letters[itIdx] || String.fromCharCode(97 + itIdx)}.</strong> ${it.text}</p>
+                                        <div class="flex items-center gap-2 shrink-0">
+                                            <label class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-200 hover:bg-emerald-50 cursor-pointer text-xs font-bold">
+                                                <input type="radio" name="tf-${tfIdx}-${itIdx}" value="true" class="accent-emerald-600"> Đúng
+                                            </label>
+                                            <label class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-200 hover:bg-rose-50 cursor-pointer text-xs font-bold">
+                                                <input type="radio" name="tf-${tfIdx}-${itIdx}" value="false" class="accent-rose-600"> Sai
+                                            </label>
+                                        </div>
+                                    </div>
+                                `).join('')}
+                            </div>
+                        </div>
+                    `;
+                });
+                html += `</div>`;
+            }
+
+            // III. Trả lời ngắn (Địa lí)
+            if (activeExamData.shortAnswers.length > 0) {
+                html += `
+                    <div class="space-y-4">
+                        <div class="flex items-center justify-between border-b border-slate-200 pb-2">
+                            <h3 class="text-base sm:text-lg font-extrabold text-slate-900">III. Trả lời ngắn (Địa lí)</h3>
+                            <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-sky-50 text-sky-700">${activeExamData.shortAnswers.length} câu — 1,0 điểm</span>
+                        </div>
+                `;
+                activeExamData.shortAnswers.forEach((sa, idx) => {
+                    html += `
+                        <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
+                            <div class="flex items-start justify-between gap-2 mb-3">
+                                <p class="text-sm sm:text-base font-semibold text-slate-900">
+                                    <span class="text-sky-600 font-extrabold">Câu ${idx + 1}.</span> ${sa.q}
+                                </p>
+                                <span class="shrink-0 text-[11px] font-bold px-2 py-0.5 rounded-md bg-sky-50 text-sky-700">${sa.tag}</span>
+                            </div>
+                            <input type="text" id="sa-${idx}" placeholder="Nhập đáp án số..." class="w-full sm:w-56 px-4 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-indigo-500 text-sm font-semibold">
+                        </div>
+                    `;
+                });
+                html += `</div>`;
+            }
+
+            // IV. Điền từ vào chỗ trống (có hộp 8 từ gợi ý)
+            if (activeExamData.fillInBlanks) {
+                const fib = activeExamData.fillInBlanks;
+                const wordBankHtml = (fib.shuffledWordBank && fib.shuffledWordBank.length > 0)
+                    ? `
+                        <div class="mb-4 p-4 rounded-xl bg-amber-50/80 border border-amber-200">
+                            <p class="text-xs font-bold text-amber-900 uppercase tracking-wider mb-2.5">
+                                Hộp từ gợi ý (8 từ — bấm vào từ để điền nhanh vào chỗ trống tiếp theo):
+                            </p>
+                            <div class="flex flex-wrap gap-2">
+                                ${fib.shuffledWordBank.map(word => `
+                                    <button type="button" onclick="fillNextBlank('${word.replace(/'/g, "\\'")}')" class="px-3 py-1.5 rounded-lg bg-white border border-amber-300 hover:bg-amber-100 text-amber-950 text-sm font-semibold shadow-sm transition active:scale-95">
+                                        ${word}
+                                    </button>
+                                `).join('')}
+                            </div>
+                        </div>
+                    `
+                    : '';
+
+                let sentenceHtml = '';
+                fib.parts.forEach((part, idx) => {
+                    sentenceHtml += part;
+                    if (idx < fib.answers.length) {
+                        sentenceHtml += `<input type="text" id="fib-${idx}" placeholder="Chỗ trống (${idx + 1})" class="inline-block w-36 sm:w-44 mx-1 my-1 px-2.5 py-1 rounded-lg border border-indigo-300 bg-indigo-50/40 focus:outline-none focus:ring-2 focus:ring-indigo-500 text-sm font-semibold text-indigo-900">`;
+                    }
+                });
+
+                html += `
+                    <div class="space-y-4">
+                        <div class="flex items-center justify-between border-b border-slate-200 pb-2">
+                            <h3 class="text-base sm:text-lg font-extrabold text-slate-900">IV. Điền từ vào chỗ trống (Lịch sử)</h3>
+                            <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-amber-50 text-amber-700">${fib.tag}</span>
+                        </div>
+                        <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
+                            <p class="text-sm text-slate-600 mb-3 font-medium">${fib.intro}</p>
+                            ${wordBankHtml}
+                            <div class="text-sm sm:text-base leading-loose text-slate-800">${sentenceHtml}</div>
+                        </div>
+                    </div>
+                `;
+            }
+
+            // V. Tự luận
+            if (activeExamData.essays.length > 0) {
+                html += `
+                    <div class="space-y-4">
+                        <div class="flex items-center justify-between border-b border-slate-200 pb-2">
+                            <h3 class="text-base sm:text-lg font-extrabold text-slate-900">V. Phần Tự luận (Chấm theo ý chính)</h3>
+                            <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-violet-50 text-violet-700">${activeExamData.essays.length} câu</span>
+                        </div>
+                `;
+                activeExamData.essays.forEach((es, idx) => {
+                    html += `
+                        <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
+                            <div class="flex items-start justify-between gap-3 mb-2">
+                                <p class="text-sm sm:text-base font-semibold text-slate-900 leading-relaxed">
+                                    <span class="text-violet-600 font-extrabold">Câu ${idx + 1} (${es.points.toFixed(1).replace('.', ',')} điểm).</span> ${es.q}
+                                </p>
+                                <span class="shrink-0 text-[11px] font-bold px-2 py-0.5 rounded-md bg-violet-50 text-violet-700">${es.tag}</span>
+                            </div>
+                            <textarea id="essay-${idx}" rows="4" placeholder="Nhập câu trả lời của bạn (có thể viết liền thành đoạn hoặc gạch đầu dòng đều được)..." class="w-full mt-2 px-4 py-3 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-indigo-500 text-sm leading-relaxed resize-y"></textarea>
+                            <p class="text-xs text-slate-500 mt-1.5 flex items-center gap-1.5">
+                                <span>💡</span>
+                                <span><strong>Mẹo:</strong> Bạn có thể viết liền thành đoạn hoặc gạch đầu dòng đều được. Hệ thống chấm điểm linh hoạt theo ý chính.</span>
+                            </p>
+                        </div>
+                    `;
+                });
+                html += `</div>`;
+            }
+
+            html += `
+                <div class="pt-4 pb-8 flex flex-col sm:flex-row items-center justify-between gap-3 border-t border-slate-200">
+                    <p class="text-xs text-slate-500">Kiểm tra lại bài trước khi nộp nhé!</p>
+                    <button type="button" onclick="confirmSubmit()" class="w-full sm:w-auto px-8 py-3.5 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-base shadow-md transition">
+                        ✅ Nộp bài & Xem phân tích
+                    </button>
+                </div>
+            </form>
+            `;
+
+            view.innerHTML = html;
+        }
+
+        // ============================================================
+        // 5B. CHẾ ĐỘ LUYỆN TẬP TIẾNG ANH 7 (WORD FORM - KHÔNG TÍNH ĐIỂM)
+        // ============================================================
+        function startEnglishPractice() {
+            stopTimer();
+            activeExamData = null;
+            isSubmitted = false;
+            englishPracticeQuestions = shuffleArray(ENGLISH_WORD_FORM_BANK).slice(0, 20);
+
+            document.getElementById('header-timer-container').classList.add('hidden');
+            document.getElementById('header-timer-container').classList.remove('flex');
+            document.getElementById('intro-view').classList.add('hidden');
+            document.getElementById('result-view').classList.add('hidden');
+
+            const view = document.getElementById('exam-view');
+            view.classList.remove('hidden');
+
+            let html = `
+                <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-6">
+                    <div>
+                        <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-rose-50 text-rose-700 text-xs font-bold mb-1.5 border border-rose-100">
+                            <span>♾️ Luyện tập không giới hạn</span>
+                            <span>•</span>
+                            <span>Không tính điểm thang 10</span>
+                        </div>
+                        <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">🇬🇧 Tiếng Anh 7 — Word Form (20 câu ngẫu nhiên)</h2>
+                        <p class="text-xs sm:text-sm text-slate-500">Điền dạng đúng của từ trong ngoặc vào ô trống (không phân biệt chữ hoa/thường).</p>
+                    </div>
+                    <div class="flex items-center gap-2 self-start sm:self-auto">
+                        <button type="button" onclick="startEnglishPractice()" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-bold transition">
+                            🔀 Làm bộ 20 câu khác
+                        </button>
+                        <button type="button" onclick="submitEnglishPractice()" class="px-5 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-sm font-bold shadow-sm transition">
+                            Hoàn thành &amp; Xem giải thích
+                        </button>
+                    </div>
+                </div>
+
+                <form id="english-form" class="space-y-4" onsubmit="return false;">
+                    ${englishPracticeQuestions.map((item, idx) => `
+                        <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
+                            <div class="flex items-start justify-between gap-3 mb-3">
+                                <p class="text-sm sm:text-base font-semibold text-slate-900 leading-relaxed">
+                                    <span class="text-rose-600 font-extrabold">Câu ${idx + 1}.</span> ${item.q}
+                                </p>
+                                <span class="shrink-0 text-[11px] font-bold px-2 py-0.5 rounded-md ${item.unit === 'Unit 4' ? 'bg-indigo-50 text-indigo-700' : 'bg-amber-50 text-amber-700'}">${item.unit}</span>
+                            </div>
+                            <input type="text" id="eng-wf-${idx}" autocomplete="off" placeholder="Nhập dạng đúng của từ (${item.root})..." class="w-full sm:w-72 px-4 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-rose-500 text-sm font-semibold text-slate-800">
+                        </div>
+                    `).join('')}
+
+                    <div class="pt-4 pb-8 flex flex-col sm:flex-row items-center justify-between gap-3 border-t border-slate-200">
+                        <p class="text-xs text-slate-500">Không tính điểm thang 10 — bấm hoàn thành để kiểm tra đáp án và xem giải thích ngữ pháp.</p>
+                        <button type="button" onclick="submitEnglishPractice()" class="w-full sm:w-auto px-8 py-3.5 rounded-2xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-base shadow-md transition">
+                            ✅ Hoàn thành &amp; Xem giải thích
+                        </button>
+                    </div>
+                </form>
+            `;
+
+            view.innerHTML = html;
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function submitEnglishPractice() {
+            let correctCount = 0;
+            const results = englishPracticeQuestions.map((item, idx) => {
+                const raw = (document.getElementById(`eng-wf-${idx}`)?.value || '').trim();
+                const userClean = raw.toLowerCase().replace(/\s+/g, ' ');
+                const isCorrect = userClean !== '' && item.answer.some(ans => ans.toLowerCase() === userClean);
+                if (isCorrect) correctCount++;
+                return { ...item, userVal: raw, isCorrect };
+            });
+
+            const total = englishPracticeQuestions.length;
+            const percent = Math.round((correctCount / total) * 100);
+            const bannerColor = percent >= 80 ? 'from-emerald-500 to-teal-600' : (percent >= 50 ? 'from-amber-500 to-orange-600' : 'from-rose-500 to-pink-600');
+
+            document.getElementById('exam-view').classList.add('hidden');
+            const resView = document.getElementById('result-view');
+            resView.classList.remove('hidden');
+
+            resView.innerHTML = `
+                <div class="space-y-6 fade-in">
+                    <div class="bg-gradient-to-r ${bannerColor} rounded-3xl p-6 sm:p-8 text-white shadow-md">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                            <div>
+                                <span class="inline-block px-3 py-1 rounded-full bg-white/25 text-xs font-bold mb-2">🇬🇧 Hoàn thành luyện tập — Không tính điểm thang 10</span>
+                                <h2 class="text-2xl sm:text-3xl font-extrabold">Kết quả luyện tập Word Form</h2>
+                                <p class="text-white/90 text-sm mt-1">
+                                    ${percent >= 80 ? 'Xuất sắc! Bạn nắm rất vững các dạng từ Unit 4 &amp; Unit 5.' : (percent >= 50 ? 'Khá tốt! Xem lại giải thích ngữ pháp các câu chưa đúng để nhớ chắc hơn nhé.' : 'Đừng lo! Hãy đọc kỹ giải thích dấu hiệu nhận biết từng câu bên dưới rồi thử lại.')}
+                                </p>
+                            </div>
+                            <div class="bg-white/20 backdrop-blur-sm rounded-2xl px-6 py-4 text-center shrink-0">
+                                <div class="text-xs uppercase font-bold tracking-wider opacity-90">Số câu đúng</div>
+                                <div class="text-4xl sm:text-5xl font-extrabold tabular-nums mt-0.5">${correctCount} / ${total}</div>
+                                <div class="text-xs opacity-90 mt-0.5">Tỷ lệ đúng: ${percent}%</div>
+                            </div>
+                        </div>
+                        <div class="flex flex-wrap gap-2.5 mt-6">
+                            <button type="button" onclick="startEnglishPractice()" class="px-5 py-2.5 rounded-xl bg-white text-slate-900 font-bold text-sm hover:bg-slate-100 transition shadow-sm">
+                                🔀 Làm bộ 20 câu khác
+                            </button>
+                            <button type="button" onclick="renderIntro()" class="px-5 py-2.5 rounded-xl bg-white/20 hover:bg-white/30 text-white font-bold text-sm transition">
+                                ← Về trang Tiếng Anh
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="space-y-3">
+                        <h3 class="text-lg font-extrabold text-slate-900 border-b border-slate-200 pb-2">Chi tiết đáp án &amp; Giải thích ngữ pháp</h3>
+                        ${results.map((r, idx) => `
+                            <div class="bg-white rounded-2xl p-4 sm:p-5 border ${r.isCorrect ? 'border-emerald-200' : 'border-rose-200'} shadow-sm">
+                                <div class="flex items-start justify-between gap-2 mb-2">
+                                    <p class="text-sm sm:text-base font-bold text-slate-900">
+                                        <span class="${r.isCorrect ? 'text-emerald-600' : 'text-rose-600'}">Câu ${idx + 1}.</span> ${r.q}
+                                    </p>
+                                    <span class="shrink-0 text-[11px] font-bold px-2.5 py-0.5 rounded-full ${r.isCorrect ? 'bg-emerald-100 text-emerald-700' : 'bg-rose-100 text-rose-700'}">
+                                        ${r.isCorrect ? '✓ Đúng' : (r.userVal ? '✕ Sai' : '○ Bỏ trống')}
+                                    </span>
+                                </div>
+                                <div class="text-xs sm:text-sm space-y-1 mb-2.5">
+                                    <p class="text-slate-600">• Bạn gõ: <strong class="${r.isCorrect ? 'text-emerald-700' : 'text-rose-700'}">${r.userVal || '(Chưa nhập)'}</strong></p>
+                                    <p class="text-slate-700">• Đáp án chuẩn: <strong class="text-emerald-700">${r.display}</strong></p>
+                                </div>
+                                <div class="rounded-xl p-3 text-xs sm:text-sm ${r.isCorrect ? 'bg-emerald-50 text-emerald-950' : 'bg-rose-50 text-rose-950'} leading-relaxed">
+                                    <strong>💡 Giải thích ngữ pháp:</strong> ${r.explain}
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+            `;
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function fillNextBlank(word) {
+            if (!activeExamData || !activeExamData.fillInBlanks) return;
+            const total = activeExamData.fillInBlanks.answers.length;
+            for (let i = 0; i < total; i++) {
+                const input = document.getElementById(`fib-${i}`);
+                if (input && !input.value.trim()) {
+                    input.value = word;
+                    input.focus();
+                    return;
+                }
+            }
+            const firstInput = document.getElementById('fib-0');
+            if (firstInput) firstInput.focus();
+        }
+
+        function confirmSubmit() {
+            openModal(
+                'Xác nhận nộp bài?',
+                'Sau khi nộp bài, đồng hồ sẽ dừng và hệ thống sẽ chấm điểm kèm phân tích câu đúng / lỗi sai.',
+                () => submitExam(false),
+                'Nộp bài ngay'
+            );
+        }
+
+        // ============================================================
+        // 6. CHẤM ĐIỂM & PHÂN TÍCH KẾT QUẢ
+        // ============================================================
+        function submitExam(isTimeUp = false) {
+            if (!activeExamData || isSubmitted) return;
+            isSubmitted = true;
+            stopTimer();
+            document.getElementById('header-timer-container').classList.add('hidden');
+            document.getElementById('header-timer-container').classList.remove('flex');
+
+            const sub = SUBJECTS[currentSubjectId];
+            const letters = ['A', 'B', 'C', 'D'];
+
+            // 1. Chấm trắc nghiệm nhiều lựa chọn
+            const pointsPerMcq = sub.mcqPointsTotal / activeExamData.mcq.length;
+            let mcqScore = 0;
+            let mcqCorrectCount = 0;
+            const mcqResults = activeExamData.mcq.map((q, idx) => {
+                const checked = document.querySelector(`input[name="mcq-${idx}"]:checked`);
+                const chosen = checked ? Number(checked.value) : null;
+                const isCorrect = chosen === q.answer;
+                if (isCorrect) {
+                    mcqScore += pointsPerMcq;
+                    mcqCorrectCount++;
+                }
+                return { ...q, chosen, isCorrect };
+            });
+
+            // 2. Chấm Đúng / Sai
+            let tfScore = 0;
+            let tfTotalPoints = 0;
+            const tfResults = activeExamData.trueFalse.map((tf, tfIdx) => {
+                const itemsRes = tf.items.map((it, itIdx) => {
+                    tfTotalPoints += tf.pointsPerItem;
+                    const checked = document.querySelector(`input[name="tf-${tfIdx}-${itIdx}"]:checked`);
+                    const chosen = checked ? (checked.value === 'true') : null;
+                    const isCorrect = chosen === it.answer;
+                    if (isCorrect) tfScore += tf.pointsPerItem;
+                    return { ...it, chosen, isCorrect };
+                });
+                return { ...tf, items: itemsRes };
+            });
+
+            // 3. Chấm Trả lời ngắn
+            let saScore = 0;
+            let saTotalPoints = 0;
+            const saResults = activeExamData.shortAnswers.map((sa, idx) => {
+                saTotalPoints += sa.points;
+                const raw = (document.getElementById(`sa-${idx}`)?.value || '').trim();
+                const normUser = normalizeText(raw).replace(',', '.');
+                const normAns = normalizeText(sa.answer).replace(',', '.');
+                const isCorrect = normUser !== '' && normUser === normAns;
+                if (isCorrect) saScore += sa.points;
+                return { ...sa, userVal: raw, isCorrect };
+            });
+
+            // 4. Chấm Điền từ vào chỗ trống
+            let fibScore = 0;
+            let fibTotalPoints = 0;
+            let fibResults = null;
+            if (activeExamData.fillInBlanks) {
+                const fib = activeExamData.fillInBlanks;
+                fibResults = fib.answers.map((acceptedList, idx) => {
+                    fibTotalPoints += fib.pointsPerBlank;
+                    const raw = (document.getElementById(`fib-${idx}`)?.value || '').trim();
+                    const normUser = normalizeText(raw);
+                    const isCorrect = normUser !== '' && acceptedList.some(acc => normUser === normalizeText(acc) || normUser.includes(normalizeText(acc)));
+                    if (isCorrect) fibScore += fib.pointsPerBlank;
+                    return {
+                        index: idx + 1,
+                        userVal: raw,
+                        displayAnswer: fib.displayAnswers[idx],
+                        isCorrect
+                    };
+                });
+            }
+
+            // 5. Chấm Tự luận linh hoạt theo ý chính (Rubric Concepts & Synonyms)
+            let essayScore = 0;
+            let essayTotalPoints = 0;
+            const essayResults = activeExamData.essays.map((es, idx) => {
+                essayTotalPoints += es.points;
+                const userText = document.getElementById(`essay-${idx}`)?.value || '';
+                const norm = normalizeText(userText);
+                let earned = 0;
+                const conceptChecks = (es.concepts || []).map(concept => {
+                    const matched = norm.length >= 2 && concept.synonyms.some(syn => {
+                        const normSyn = normalizeText(syn);
+                        return normSyn && norm.includes(normSyn);
+                    });
+                    if (matched) earned += concept.points;
+                    return {
+                        label: concept.label,
+                        points: concept.points,
+                        matched
+                    };
+                });
+                earned = Math.min(es.points, Math.round(earned * 100) / 100);
+                essayScore += earned;
+                return { ...es, userText, earned, conceptChecks };
+            });
+
+            const totalScore = Math.min(10, Math.round((mcqScore + tfScore + saScore + fibScore + essayScore) * 100) / 100);
+            const maxPossibleScore = Math.round((sub.mcqPointsTotal + tfTotalPoints + saTotalPoints + fibTotalPoints + essayTotalPoints) * 100) / 100;
+            const scoreBadgeColor = totalScore >= 8 ? 'from-emerald-500 to-teal-600' : (totalScore >= 5 ? 'from-amber-500 to-orange-600' : 'from-rose-500 to-red-600');
+
+            document.getElementById('exam-view').classList.add('hidden');
+            const resView = document.getElementById('result-view');
+            resView.classList.remove('hidden');
+
+            let html = `
+                <div class="space-y-6 fade-in">
+                    <div class="bg-gradient-to-r ${scoreBadgeColor} rounded-3xl p-6 sm:p-8 text-white shadow-md">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                            <div>
+                                ${isTimeUp ? '<span class="inline-block px-3 py-1 rounded-full bg-white/25 text-xs font-bold mb-2">⏰ Đã hết thời gian làm bài</span>' : '<span class="inline-block px-3 py-1 rounded-full bg-white/25 text-xs font-bold mb-2">🎉 Đã nộp bài thành công</span>'}
+                                <h2 class="text-2xl sm:text-3xl font-extrabold">${sub.name}</h2>
+                                <p class="text-white/90 text-sm mt-1">
+                                    ${totalScore >= 8 ? 'Rất tốt! Bạn nắm vững kiến thức trọng tâm.' : (totalScore >= 5 ? 'Khá ổn! Hãy xem lại phần phân tích lỗi sai để cải thiện thêm.' : 'Cần luyện tập thêm nhé! Đọc kĩ giải thích từng câu bên dưới.')}
+                                </p>
+                            </div>
+                            <div class="bg-white/20 backdrop-blur-sm rounded-2xl px-6 py-4 text-center shrink-0">
+                                <div class="text-xs uppercase font-bold tracking-wider opacity-90">Tổng điểm</div>
+                                <div class="text-4xl sm:text-5xl font-extrabold tabular-nums mt-0.5">${totalScore.toFixed(2).replace('.', ',')}</div>
+                                <div class="text-xs opacity-90 mt-0.5">/ ${maxPossibleScore.toFixed(2).replace('.', ',')} điểm</div>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 mt-6 text-xs">
+                            <div class="bg-white/15 rounded-xl p-3">
+                                <div class="opacity-85">Trắc nghiệm</div>
+                                <div class="text-base font-bold mt-0.5">${mcqScore.toFixed(2).replace('.', ',')} / ${sub.mcqPointsTotal.toFixed(2).replace('.', ',')}</div>
+                                <div class="opacity-80">${mcqCorrectCount}/${activeExamData.mcq.length} câu đúng</div>
+                            </div>
+                            ${tfTotalPoints > 0 ? `
+                            <div class="bg-white/15 rounded-xl p-3">
+                                <div class="opacity-85">Đúng / Sai</div>
+                                <div class="text-base font-bold mt-0.5">${tfScore.toFixed(2).replace('.', ',')} / ${tfTotalPoints.toFixed(2).replace('.', ',')}</div>
+                            </div>` : ''}
+                            ${saTotalPoints > 0 ? `
+                            <div class="bg-white/15 rounded-xl p-3">
+                                <div class="opacity-85">Trả lời ngắn</div>
+                                <div class="text-base font-bold mt-0.5">${saScore.toFixed(2).replace('.', ',')} / ${saTotalPoints.toFixed(2).replace('.', ',')}</div>
+                            </div>` : ''}
+                            ${fibTotalPoints > 0 ? `
+                            <div class="bg-white/15 rounded-xl p-3">
+                                <div class="opacity-85">Điền từ</div>
+                                <div class="text-base font-bold mt-0.5">${fibScore.toFixed(2).replace('.', ',')} / ${fibTotalPoints.toFixed(2).replace('.', ',')}</div>
+                            </div>` : ''}
+                            ${essayTotalPoints > 0 ? `
+                            <div class="bg-white/15 rounded-xl p-3">
+                                <div class="opacity-85">Tự luận</div>
+                                <div class="text-base font-bold mt-0.5">${essayScore.toFixed(2).replace('.', ',')} / ${essayTotalPoints.toFixed(2).replace('.', ',')}</div>
+                            </div>` : ''}
+                        </div>
+
+                        <div class="flex flex-wrap gap-2.5 mt-6">
+                            <button type="button" onclick="startExam()" class="px-5 py-2.5 rounded-xl bg-white text-slate-900 font-bold text-sm hover:bg-slate-100 transition shadow-sm">
+                                🔄 Làm lại đề (xáo trộn mới)
+                            </button>
+                            <button type="button" onclick="renderIntro()" class="px-5 py-2.5 rounded-xl bg-white/20 hover:bg-white/30 text-white font-bold text-sm transition">
+                                ← Về trang môn học
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Phân tích trắc nghiệm -->
+                    <div class="space-y-3">
+                        <h3 class="text-lg font-extrabold text-slate-900 border-b border-slate-200 pb-2">Phân tích câu đúng & lỗi sai — Trắc nghiệm</h3>
+                        ${mcqResults.map((r, idx) => `
+                            <div class="bg-white rounded-2xl p-4 sm:p-5 border ${r.isCorrect ? 'border-emerald-200' : 'border-rose-200'} shadow-sm">
+                                <div class="flex items-start justify-between gap-2 mb-2">
+                                    <p class="text-sm font-bold text-slate-900">
+                                        <span class="${r.isCorrect ? 'text-emerald-600' : 'text-rose-600'}">Câu ${idx + 1}.</span> ${r.q}
+                                    </p>
+                                    <span class="shrink-0 text-[11px] font-bold px-2.5 py-0.5 rounded-full ${r.isCorrect ? 'bg-emerald-100 text-emerald-700' : 'bg-rose-100 text-rose-700'}">
+                                        ${r.isCorrect ? '✓ Đúng' : (r.chosen === null ? '○ Bỏ trống' : '✕ Sai')}
+                                    </span>
+                                </div>
+                                <div class="text-xs sm:text-sm space-y-1 mb-2.5">
+                                    <p class="text-slate-600">• Bạn chọn: <strong class="${r.isCorrect ? 'text-emerald-700' : 'text-rose-700'}">${r.chosen === null ? 'Chưa chọn' : `${letters[r.chosen]}. ${r.options[r.chosen]}`}</strong></p>
+                                    ${!r.isCorrect ? `<p class="text-slate-700">• Đáp án đúng: <strong class="text-emerald-700">${letters[r.answer]}. ${r.options[r.answer]}</strong></p>` : ''}
+                                </div>
+                                <div class="rounded-xl p-3 text-xs sm:text-sm ${r.isCorrect ? 'bg-emerald-50 text-emerald-900' : 'bg-rose-50 text-rose-900'} space-y-1">
+                                    <p><strong>💡 Tại sao đúng:</strong> ${r.whyRight}</p>
+                                    ${!r.isCorrect ? `<p><strong>⚠️ Lỗi sai thường gặp:</strong> ${r.whyWrong}</p>` : ''}
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+            `;
+
+            // Phân tích Đúng / Sai
+            if (tfResults.length > 0) {
+                html += `<div class="space-y-3"><h3 class="text-lg font-extrabold text-slate-900 border-b border-slate-200 pb-2">Phân tích — Đúng / Sai</h3>`;
+                tfResults.forEach(tf => {
+                    html += `<div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm space-y-3">
+                        <p class="text-sm font-bold text-slate-900">${tf.title}</p>
+                        ${tf.items.map((it, idx) => `
+                            <div class="p-3 rounded-xl border ${it.isCorrect ? 'bg-emerald-50/70 border-emerald-200' : 'bg-rose-50/70 border-rose-200'} text-xs sm:text-sm">
+                                <p class="font-semibold text-slate-900 mb-1">${letters[idx] || String.fromCharCode(97 + idx)}. ${it.text}</p>
+                                <p class="text-slate-700">Bạn chọn: <strong>${it.chosen === null ? 'Bỏ trống' : (it.chosen ? 'Đúng' : 'Sai')}</strong> • Đáp án: <strong class="text-emerald-700">${it.answer ? 'Đúng' : 'Sai'}</strong></p>
+                                <p class="text-slate-600 mt-0.5">${it.explain}</p>
+                            </div>
+                        `).join('')}
+                    </div>`;
+                });
+                html += `</div>`;
+            }
+
+            // Phân tích Trả lời ngắn
+            if (saResults.length > 0) {
+                html += `<div class="space-y-3"><h3 class="text-lg font-extrabold text-slate-900 border-b border-slate-200 pb-2">Phân tích — Trả lời ngắn</h3>`;
+                saResults.forEach((sa, idx) => {
+                    html += `
+                        <div class="bg-white rounded-2xl p-4 border ${sa.isCorrect ? 'border-emerald-200' : 'border-rose-200'} shadow-sm text-xs sm:text-sm">
+                            <p class="font-bold text-slate-900 mb-1">Câu ${idx + 1}. ${sa.q}</p>
+                            <p>Bạn nhập: <strong class="${sa.isCorrect ? 'text-emerald-700' : 'text-rose-700'}">${sa.userVal || '(Bỏ trống)'}</strong> • Đáp án đúng: <strong class="text-emerald-700">${sa.answer}</strong></p>
+                            <p class="text-slate-600 mt-1">💡 ${sa.explain}</p>
+                        </div>
+                    `;
+                });
+                html += `</div>`;
+            }
+
+            // Phân tích Điền từ
+            if (fibResults) {
+                html += `<div class="space-y-3"><h3 class="text-lg font-extrabold text-slate-900 border-b border-slate-200 pb-2">Phân tích — Điền từ vào chỗ trống</h3>
+                    <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs sm:text-sm">
+                        ${fibResults.map(f => `
+                            <div class="p-3 rounded-xl border ${f.isCorrect ? 'bg-emerald-50 border-emerald-200' : 'bg-rose-50 border-rose-200'}">
+                                <p class="font-bold">Chỗ trống (${f.index}) — ${f.isCorrect ? '✓ Đúng' : '✕ Chưa đúng'}</p>
+                                <p>Bạn điền: <strong>${f.userVal || '(Bỏ trống)'}</strong></p>
+                                <p>Đáp án: <strong class="text-emerald-700">${f.displayAnswer}</strong></p>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>`;
+            }
+
+            // Phân tích Tự luận
+            if (essayResults.length > 0) {
+                html += `<div class="space-y-3"><h3 class="text-lg font-extrabold text-slate-900 border-b border-slate-200 pb-2">Phân tích — Tự luận (Chấm linh hoạt theo ý chính)</h3>`;
+                essayResults.forEach((es, idx) => {
+                    html += `
+                        <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm space-y-3 text-xs sm:text-sm">
+                            <div class="flex items-start justify-between gap-2">
+                                <p class="font-bold text-slate-900">Câu ${idx + 1}. ${es.q}</p>
+                                <span class="shrink-0 font-bold px-2.5 py-1 rounded-full bg-violet-100 text-violet-800">${es.earned.toFixed(2).replace('.', ',')} / ${es.points.toFixed(1).replace('.', ',')}đ</span>
+                            </div>
+                            <div class="bg-slate-50 p-3 rounded-xl border border-slate-200">
+                                <p class="font-bold text-slate-700 mb-1">Bài làm của bạn:</p>
+                                <p class="whitespace-pre-line text-slate-700">${es.userText.trim() || '(Chưa nhập bài làm)'}</p>
+                            </div>
+                            <div class="space-y-2">
+                                <p class="font-bold text-slate-800">Đánh giá từng ý chính:</p>
+                                ${es.conceptChecks.map(c => `
+                                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 p-2.5 rounded-xl border ${c.matched ? 'bg-emerald-50 border-emerald-200 text-emerald-900' : 'bg-amber-50/70 border-amber-200 text-amber-900'}">
+                                        <span class="font-medium">${c.label}</span>
+                                        <span class="shrink-0 text-xs font-bold px-2.5 py-0.5 rounded-full ${c.matched ? 'bg-emerald-200/80 text-emerald-900' : 'bg-amber-200/80 text-amber-900'}">
+                                            ${c.matched ? `✅ Đã có ý (+${c.points.toFixed(2).replace('.', ',')} điểm)` : '⚠️ Chưa thấy ý này (0 điểm)'}
+                                        </span>
+                                    </div>
+                                `).join('')}
+                            </div>
+                            <div class="bg-indigo-50/70 p-3.5 rounded-xl border border-indigo-200 text-indigo-950">
+                                <p class="font-bold mb-1">💡 Gợi ý diễn đạt đầy đủ để tham khảo:</p>
+                                <p class="whitespace-pre-line leading-relaxed">${es.reference}</p>
+                            </div>
+                        </div>
+                    `;
+                });
+                html += `</div>`;
+            }
+
+            html += `</div>`;
+            resView.innerHTML = html;
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        window.onload = () => {
+            renderIntro();
+        };
+    </script>
+</body>
+</html>
