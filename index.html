@@ -645,6 +645,10 @@
             { unit: 'Unit 5', q: 'The waiters were running ________ around the restaurant during lunch hour. (BUSY)', root: 'BUSY', answer: ['busily'], display: 'busily', explain: 'Bổ nghĩa cho động từ "running" (chạy) cần một <strong>trạng từ</strong> → <em>busily</em> (một cách bận rộn, tất bật).' },
             { unit: 'Unit 5', q: 'The food blogger wrote a very ________ review of the new bakery. (DESCRIBE)', root: 'DESCRIBE', answer: ['descriptive'], display: 'descriptive', explain: 'Sau "a very" và trước danh từ "review" cần một <strong>tính từ</strong> → <em>descriptive</em> (giàu tính miêu tả, sinh động).' }
         ];
+    
+        if (window.ENGLISH_WORDFORM_BANK_EXTRA && Array.isArray(window.ENGLISH_WORDFORM_BANK_EXTRA)) {
+            ENGLISH_WORD_FORM_BANK.push(...window.ENGLISH_WORDFORM_BANK_EXTRA);
+        }
 
         // ============================================================
         // 2. BIẾN TRẠNG THÁI & TIỆN ÍCH
@@ -757,7 +761,7 @@
                                 <span>🇬🇧</span>
                                 <span>Tiếng Anh 7 (Word Form)</span>
                             </h2>
-                            <p class="text-white/90 mt-2 text-sm sm:text-base font-medium">Ngân hàng 50 câu Word Form — Unit 4: Music and Arts &amp; Unit 5: Food and Drink</p>
+                            <p class="text-white/90 mt-2 text-sm sm:text-base font-medium">Ngân hàng 150 câu Word Form — Unit 4: Music and Arts &amp; Unit 5: Food and Drink</p>
                         </div>
                         <div class="p-6 sm:p-8 space-y-6">
                             <div>
@@ -769,7 +773,7 @@
                                     </li>
                                     <li class="flex items-start gap-2.5 text-sm text-slate-700 bg-slate-50 p-3 rounded-xl border border-slate-100">
                                         <span class="text-rose-600 font-bold mt-0.5">✓</span>
-                                        <span>Mỗi lần bắt đầu hoặc bấm <strong>"Làm bộ 20 câu khác"</strong>, hệ thống tự động xáo trộn toàn bộ <strong>50 câu</strong> và chọn ngẫu nhiên <strong>đúng 20 câu</strong>.</span>
+                                        <span>Mỗi lần bắt đầu hoặc bấm <strong>"Làm bộ 20 câu khác"</strong>, hệ thống tự động xáo trộn toàn bộ <strong>150 câu</strong> và chọn ngẫu nhiên <strong>đúng 20 câu</strong>.</span>
                                     </li>
                                     <li class="flex items-start gap-2.5 text-sm text-slate-700 bg-slate-50 p-3 rounded-xl border border-slate-100">
                                         <span class="text-rose-600 font-bold mt-0.5">✓</span>
@@ -780,7 +784,7 @@
 
                             <button type="button" onclick="startEnglishPractice()" class="w-full sm:w-auto px-8 py-3.5 rounded-2xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-base shadow-md hover:shadow-lg transition flex items-center justify-center gap-2">
                                 <span>🚀</span>
-                                <span>Bắt đầu luyện tập (20 / 50 câu ngẫu nhiên)</span>
+                                <span>Bắt đầu luyện tập (20 / 150 câu ngẫu nhiên)</span>
                             </button>
                         </div>
                     </div>
@@ -1598,6 +1602,12 @@
         window.onload = () => {
             renderIntro();
         };
+    </script>
+    <script src="english-wordform-100.js"></script>
+    <script>
+        if (window.ENGLISH_WORDFORM_BANK_EXTRA && Array.isArray(window.ENGLISH_WORDFORM_BANK_EXTRA)) {
+            ENGLISH_WORD_FORM_BANK.push(...window.ENGLISH_WORDFORM_BANK_EXTRA);
+        }
     </script>
 </body>
 </html>
