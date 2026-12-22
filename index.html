@@ -77,6 +77,9 @@
 
             <!-- 4 Separate Subject Tabs -->
             <nav class="flex gap-1.5 overflow-x-auto pb-2.5 pt-1" aria-label="Chọn môn học">
+                <button type="button" onclick="renderEnglishTestHub()" id="tab-tieng-anh-25" class="subject-tab shrink-0 px-4 py-2 rounded-xl text-sm font-semibold transition flex items-center gap-2 border">
+    <span>📝</span><span>Đề TA 7 (25 đề)</span><span class="text-[11px] px-1.5 py-0.5 rounded-md bg-white/70 font-bold">60'</span>
+</button>
                 <button type="button" onclick="selectSubject('cong-nghe')" id="tab-cong-nghe" class="subject-tab shrink-0 px-4 py-2 rounded-xl text-sm font-semibold transition flex items-center gap-2 border">
                     <span>🌱</span>
                     <span>Công nghệ</span>
@@ -1686,5 +1689,7 @@
             ENGLISH_WORD_FORM_BANK.push(...window.ENGLISH_WORDFORM_BANK_EXTRA);
         }
     </script>
+    <script src="english-exams-25.js"></script>
+```[cite: 1]
 </body>
 </html>
