@@ -92,6 +92,11 @@
                     <span>Lịch sử - Địa lí</span>
                     <span class="text-[11px] px-1.5 py-0.5 rounded-md bg-white/70 font-bold">60'</span>
                 </button>
+                <button type="button" onclick="selectSubject('khtn')" id="tab-khtn" class="subject-tab shrink-0 px-4 py-2 rounded-xl text-sm font-semibold transition flex items-center gap-2 border">
+                    <span>🔬</span>
+                    <span>Khoa học tự nhiên</span>
+                    <span class="text-[11px] px-1.5 py-0.5 rounded-md bg-white/70 font-bold">60'</span>
+                </button>
                 <button type="button" onclick="selectSubject('gdcd')" id="tab-gdcd" class="subject-tab shrink-0 px-4 py-2 rounded-xl text-sm font-semibold transition flex items-center gap-2 border">
                     <span>⚖️</span>
                     <span>Giáo dục công dân</span>
@@ -407,6 +412,88 @@
                             { label: 'Biện pháp phù hợp với học sinh (tiết kiệm điện/nước, phân loại rác, trồng cây...)', points: 0.5, synonyms: ['tiet kiem dien', 'tiet kiem nuoc', 'phan loai rac', 'giam rac nhua', 'han che nhua', 'trong cay', 'tuyen truyen', 'bo rac dung noi'] }
                         ],
                         reference: '• Tác động tích cực (1,0đ): Giảm ô nhiễm, phục hồi hệ sinh thái, bảo vệ đa dạng sinh học, phát triển bền vững.\n• Biện pháp cho học sinh (0,5đ): Tiết kiệm điện/nước, phân loại rác/hạn chế nhựa, trồng cây, tuyên truyền.'
+                    }
+                ]
+            },
+
+            'khtn': {
+                id: 'khtn',
+                name: 'Khoa học tự nhiên 7',
+                durationMinutes: 60,
+                emoji: '🔬',
+                color: 'sky',
+                subtitle: 'Vật lí (2,5đ) + Hóa học (2,5đ) + Sinh học (2,0đ TN + 3,0đ Tự luận [3 câu × 1,0đ])',
+                structureSummary: [
+                    'Trắc nghiệm (7,0 điểm): 28 câu × 0,25đ (10 câu Vật lí Bài 10–12 + 10 câu Hóa học Bài 2–4 + 8 câu Sinh học Bài 28–29).',
+                    'Tự luận Sinh học (3,0 điểm): 3 câu tự luận về Bài 28 & Bài 29, mỗi câu 1,0 điểm.'
+                ],
+                mcqPointsTotal: 7.0,
+                mcq: [
+                    // Vật lí (10 câu)
+                    { tag: 'Vật lí', q: 'Đồ thị quãng đường – thời gian mô tả:', options: ['Liên hệ giữa quãng đường đi được và thời gian.', 'Liên hệ giữa vận tốc và thời gian.', 'Hướng chuyển động và thời gian.', 'Vận tốc và hướng chuyển động.'], answer: 0, whyRight: 'Đồ thị s - t biểu diễn quãng đường (s) theo thời gian (t).', whyWrong: 'Không trực tiếp biểu diễn vận tốc hay hướng đi.' },
+                    { tag: 'Vật lí', q: 'Cho đồ thị quãng đường – thời gian như hình bên. Nhận xét nào đúng?', graphic: SVG_STOPPED, options: ['Vật đang đứng yên.', 'Vật chuyển động nhanh dần.', 'Vật chuyển động chậm dần.', 'Vật chuyển động tròn đều.'], answer: 0, whyRight: 'Đoạn đồ thị nằm ngang (quãng đường không đổi theo thời gian) cho thấy vật đang đứng yên.', whyWrong: 'Đường nằm ngang không phải chuyển động nhanh/chậm dần.' },
+                    { tag: 'Vật lí', q: 'Từ đồ thị quãng đường – thời gian, ta KHÔNG thể xác định được:', options: ['Thời gian chuyển động.', 'Quãng đường đi được.', 'Tốc độ chuyển động.', 'Hướng chuyển động.'], answer: 3, whyRight: 'Đồ thị s - t không cho biết hướng chuyển động của vật.', whyWrong: 'Ta có thể đọc s, t và tính v = s/t từ đồ thị.' },
+                    { tag: 'Vật lí', q: 'Cảnh sát giao thông dùng thiết bị nào để đo tốc độ xe?', options: ['Đồng hồ bấm giây.', 'Thước dây.', 'Súng bắn tốc độ.', 'Đồng hồ đo quãng đường.'], answer: 2, whyRight: 'Súng bắn tốc độ đo tốc độ phương tiện nhanh và chính xác.', whyWrong: 'Thước dây và đồng hồ bấm giây không dùng đo tốc độ ô tô đang lưu thông.' },
+                    { tag: 'Vật lí', q: 'Theo quy tắc "3 giây", khoảng cách an toàn (m) trên đường cao tốc tính bằng:', options: ['v (m/s) + 3', 'v (m/s) - 3', 'v (m/s) × 3', 'v (m/s) : 3'], answer: 2, whyRight: 'Khoảng cách an toàn (m) = tốc độ (m/s) × 3 (s).', whyWrong: 'Nhớ đổi tốc độ sang m/s rồi nhân với 3.' },
+                    { tag: 'Vật lí', q: 'Cho đồ thị chuyển động của hai xe như hình bên. Nhận xét nào đúng?', graphic: SVG_TWO_CARS, options: ['Xe xanh nhanh hơn xe đỏ.', 'Xe đỏ nhanh hơn xe xanh.', 'Hai xe nhanh như nhau.', 'Không so sánh được.'], answer: 1, whyRight: 'Trong cùng một khoảng thời gian, xe đỏ đi được quãng đường dài hơn nên có tốc độ lớn hơn.', whyWrong: 'Đồ thị xe đỏ dốc hơn xe xanh.' },
+                    { tag: 'Vật lí', q: 'Tốc độ của vật trên đoạn BC trong đồ thị bên là bao nhiêu?', graphic: SVG_SEGMENT_BC, options: ['5 km/h.', '10 km/h.', '15 km/h.', '20 km/h.'], answer: 1, whyRight: 'Trên đoạn BC: quãng đường Δs = 25 - 15 = 10 km, thời gian Δt = 2,5 - 1,5 = 1 h → v = 10 / 1 = 10 km/h.', whyWrong: 'Lấy hiệu quãng đường chia hiệu thời gian trên đúng đoạn BC.' },
+                    { tag: 'Vật lí', q: 'Đặc điểm chung của mọi nguồn âm khi phát ra âm thanh là:', options: ['Đứng yên.', 'Biến dạng vĩnh viễn.', 'Dao động.', 'Phát sáng.'], answer: 2, whyRight: 'Mọi nguồn âm đều dao động khi phát ra âm.', whyWrong: 'Vật đứng yên không phát ra sóng âm.' },
+                    { tag: 'Vật lí', q: 'Sóng âm KHÔNG truyền được trong môi trường nào?', options: ['Nước biển.', 'Chân không.', 'Thanh kim loại.', 'Không khí.'], answer: 1, whyRight: 'Sóng âm không truyền được trong chân không.', whyWrong: 'Âm truyền được trong rắn, lỏng, khí.' },
+                    { tag: 'Vật lí', q: 'Sóng âm truyền nhanh nhất trong môi trường nào?', options: ['Chất khí.', 'Chất lỏng.', 'Chất rắn.', 'Chân không.'], answer: 2, whyRight: 'Tốc độ truyền âm: Chất rắn > Chất lỏng > Chất khí.', whyWrong: 'Chất khí truyền âm chậm nhất.' },
+                    // Hóa học (10 câu)
+                    { tag: 'Hóa học', q: 'Các hạt cấu tạo nên hạt nhân của hầu hết nguyên tử là:', options: ['Electron và neutron.', 'Proton và neutron.', 'Neutron và electron.', 'Proton và electron.'], answer: 1, whyRight: 'Hạt nhân gồm proton (+) và neutron (không mang điện).', whyWrong: 'Electron ở lớp vỏ nguyên tử.' },
+                    { tag: 'Hóa học', q: 'Hạt mang điện tích âm trong nguyên tử là:', options: ['Electron.', 'Proton.', 'Neutron.', 'Proton và neutron.'], answer: 0, whyRight: 'Electron mang điện tích âm (-).', whyWrong: 'Proton mang điện dương (+), neutron không mang điện.' },
+                    { tag: 'Hóa học', q: 'Hạt không mang điện trong nguyên tử là:', options: ['Electron.', 'Proton.', 'Neutron.', 'Electron và proton.'], answer: 2, whyRight: 'Neutron không mang điện.', whyWrong: 'Proton và electron đều có điện tích.' },
+                    { tag: 'Hóa học', q: 'Nguyên tử luôn trung hòa về điện nên:', options: ['số p = số n.', 'số e = số n.', 'số p = số e = số n.', 'số proton = số electron.'], answer: 3, whyRight: 'Số proton bằng số electron nên nguyên tử trung hòa về điện.', whyWrong: 'Số neutron có thể khác số proton.' },
+                    { tag: 'Hóa học', q: 'Nguyên tử X có 19 proton. Số hạt electron của X là:', options: ['17', '18', '19', '20'], answer: 2, whyRight: 'Số electron = số proton = 19.', whyWrong: 'Áp dụng tính trung hòa về điện.' },
+                    { tag: 'Hóa học', q: 'Kí hiệu hóa học của nguyên tố chlorine là:', options: ['CL', 'cl', 'Cl', 'Ch'], answer: 2, whyRight: 'Kí hiệu đúng của chlorine là Cl (chữ đầu hoa, chữ sau thường).', whyWrong: 'Viết sai quy tắc chữ hoa/chữ thường.' },
+                    { tag: 'Hóa học', q: 'Nguyên tố hóa học là tập hợp nguyên tử cùng loại có cùng:', options: ['Số neutron.', 'Số proton trong hạt nhân.', 'Số electron lớp ngoài.', 'Khối lượng nguyên tử.'], answer: 1, whyRight: 'Số proton đặc trưng cho nguyên tố hóa học.', whyWrong: 'Cùng nguyên tố có thể khác số neutron.' },
+                    { tag: 'Hóa học', q: 'Cách biểu diễn "4H" có nghĩa là:', options: ['4 nguyên tử helium.', '4 nguyên tố hydrogen.', '4 nguyên tử hydrogen.', '4 phân tử hydrogen.'], answer: 2, whyRight: '4H biểu diễn 4 nguyên tử hydrogen.', whyWrong: 'H là hydrogen.' },
+                    { tag: 'Hóa học', q: 'Hiện nay, bảng tuần hoàn có bao nhiêu chu kì?', options: ['5', '7', '8', '9'], answer: 1, whyRight: 'Bảng tuần hoàn có 7 chu kì.', whyWrong: 'Không nhầm với 8 nhóm A.' },
+                    { tag: 'Hóa học', q: 'Số thứ tự chu kì trong bảng tuần hoàn cho biết:', options: ['Số lớp electron.', 'Số electron lớp ngoài cùng.', 'Số proton.', 'Số neutron.'], answer: 0, whyRight: 'Số thứ tự chu kì bằng số lớp electron.', whyWrong: 'Số electron lớp ngoài cùng ứng với nhóm A.' },
+                    // Sinh học (8 câu)
+                    { tag: 'Sinh học', q: 'Quá trình quang hợp cây xanh thải ra môi trường khí:', options: ['Oxygen.', 'Carbon dioxide.', 'Không khí.', 'Nitơ.'], answer: 0, whyRight: 'Quang hợp thải ra khí oxygen.', whyWrong: 'Hô hấp nhận oxygen và thải carbon dioxide.' },
+                    { tag: 'Sinh học', q: 'Khí khổng phân bố nhiều ở bộ phận nào của thực vật?', options: ['Rễ cây.', 'Thân cây.', 'Lá cây.', 'Quả chín.'], answer: 2, whyRight: 'Khí khổng tập trung chủ yếu ở lá cây.', whyWrong: 'Rễ và thân ít/không có khí khổng.' },
+                    { tag: 'Sinh học', q: 'Nhóm chất nào KHÔNG cung cấp năng lượng nhưng rất cần thiết cho động vật?', options: ['Vitamin và muối khoáng.', 'Carbohydrate và vitamin.', 'Protein và muối khoáng.', 'Lipid và protein.'], answer: 0, whyRight: 'Vitamin và muối khoáng không cung cấp năng lượng nhưng cần cho trao đổi chất và bảo vệ cơ thể.', whyWrong: 'Carbohydrate, lipid, protein là nhóm sinh năng lượng.' },
+                    { tag: 'Sinh học', q: 'Trẻ bị còi xương do cơ thể thiếu vitamin nào?', options: ['Vitamin A.', 'Vitamin C.', 'Vitamin B.', 'Vitamin D.'], answer: 3, whyRight: 'Thiếu vitamin D làm giảm hấp thụ canxi, gây còi xương.', whyWrong: 'Vitamin A liên quan thị giác; vitamin C liên quan miễn dịch/nướu.' },
+                    { tag: 'Sinh học', q: 'Mỗi phân tử nước gồm:', options: ['1 nguyên tử O liên kết với 2 nguyên tử H bằng liên kết cộng hóa trị.', '2 nguyên tử O và 1 nguyên tử H.', '1 nguyên tử O và 1 nguyên tử H.', '2 nguyên tử O và 2 nguyên tử H.'], answer: 0, whyRight: 'Phân tử nước (H₂O) gồm 1 nguyên tử O liên kết cộng hóa trị với 2 nguyên tử H.', whyWrong: 'Nhớ công thức H₂O.' },
+                    { tag: 'Sinh học', q: 'Câu nào KHÔNG thể hiện vai trò của nước đối với sinh vật?', options: ['Cung cấp năng lượng.', 'Điều hòa nhiệt độ.', 'Dung môi hòa tan, vận chuyển chất.', 'Nguyên liệu và môi trường phản ứng chuyển hóa.'], answer: 0, whyRight: 'Nước không cung cấp năng lượng.', whyWrong: 'Các ý còn lại đều là vai trò của nước.' },
+                    { tag: 'Sinh học', q: 'Khi trời nóng, cơ thể toát mồ hôi thể hiện vai trò nào của nước?', options: ['Vận chuyển các chất.', 'Điều hòa thân nhiệt.', 'Dung môi hòa tan.', 'Môi trường chuyển hóa.'], answer: 1, whyRight: 'Mồ hôi bay hơi giúp hạ nhiệt và điều hòa thân nhiệt.', whyWrong: 'Đáp án B phù hợp nhất.' },
+                    { tag: 'Sinh học', q: 'Ở động vật có mấy nhóm chất dinh dưỡng chính?', options: ['4', '3', '2', '1'], answer: 0, whyRight: 'Có 4 nhóm chất dinh dưỡng chính.', whyWrong: 'Đừng quên nhóm vitamin và muối khoáng.' }
+                ],
+                essays: [
+                    {
+                        tag: 'Sinh học — Bài 28 (1,0đ)',
+                        points: 1.0,
+                        q: 'Nêu cấu tạo và vai trò của nước đối với cơ thể sinh vật; giải thích vì sao cần bổ sung nước khi vận động ra nhiều mồ hôi hoặc tiêu chảy.',
+                        concepts: [
+                            { label: 'Cấu tạo & tính chất (1 O + 2 H, liên kết cộng hóa trị/phân cực, hòa tan tốt...)', points: 0.35, synonyms: ['h2o', 'oxygen', 'hydrogen', 'oxi', 'hidro', 'cong hoa tri', 'phan cuc', 'hoa tan', 'dung moi'] },
+                            { label: 'Vai trò đối với sinh vật (cấu tạo tế bào, vận chuyển chất, điều hòa nhiệt độ...)', points: 0.35, synonyms: ['van chuyen', 'dieu hoa nhiet do', 'than nhiet', 'chuyen hoa', 'cau tao te bao', 'moi truong', 'nguyen lieu'] },
+                            { label: 'Giải thích bù nước khi mất mồ hôi/tiêu chảy (tránh rối loạn trao đổi chất, kiệt sức...)', points: 0.30, synonyms: ['mat nuoc', 'bu nuoc', 'bo sung nuoc', 'roi loan', 'kiet suc', 'trao doi chat', 'soc nhiet'] }
+                        ],
+                        reference: '• Cấu tạo: 1 nguyên tử O liên kết cộng hóa trị với 2 nguyên tử H (phân cực).\n• Vai trò: Cấu tạo tế bào, dung môi/vận chuyển chất, tham gia phản ứng chuyển hóa, điều hòa nhiệt độ.\n• Giải thích: Mất nước nhiều gây rối loạn trao đổi chất, giảm điều hòa thân nhiệt nên cần bù nước kịp thời.'
+                    },
+                    {
+                        tag: 'Sinh học — Bài 28 (1,0đ)',
+                        points: 1.0,
+                        q: 'Kể tên 4 nhóm chất dinh dưỡng chính ở động vật/người và giải thích vì sao trẻ em cần bổ sung đủ vitamin D và canxi.',
+                        concepts: [
+                            { label: 'Nêu đủ 4 nhóm chất (carbohydrate, lipid, protein, vitamin & muối khoáng)', points: 0.35, synonyms: ['carbohydrate', 'tinh bot', 'duong', 'lipid', 'chat beo', 'protein', 'chat dam', 'vitamin', 'muoi khoang', 'chat khoang'] },
+                            { label: 'Vai trò cung cấp năng lượng, cấu tạo và điều hòa cơ thể', points: 0.35, synonyms: ['nang luong', 'du tru', 'cau tao', 'phat trien', 'trao doi chat', 'bao ve co the'] },
+                            { label: 'Vai trò vitamin D & canxi (hấp thụ canxi, xương chắc khỏe, phòng còi xương)', points: 0.30, synonyms: ['vitamin d', 'canxi', 'calcium', 'coi xuong', 'xuong chac khoe', 'hap thu canxi', 'chieu cao'] }
+                        ],
+                        reference: '• 4 nhóm chất: Carbohydrate (đường/tinh bột), Lipid (chất béo), Protein (chất đạm), Vitamin & muối khoáng.\n• Vitamin D giúp cơ thể hấp thụ canxi tốt hơn, giúp xương chắc khỏe và phòng ngừa còi xương.'
+                    },
+                    {
+                        tag: 'Sinh học — Bài 29 (1,0đ)',
+                        points: 1.0,
+                        q: 'Trình bày con đường hấp thụ, vận chuyển nước và muối khoáng ở thực vật và giải thích vì sao nên tưới cây vào sáng sớm hoặc chiều mát thay vì giữa trưa nắng.',
+                        concepts: [
+                            { label: 'Hấp thụ ở rễ / lông hút', points: 0.30, synonyms: ['long hut', 're cay', 'o re', 'hap thu tu dat', 'hut nuoc'] },
+                            { label: 'Vận chuyển qua mạch gỗ lên thân, lên lá & thoát hơi nước qua khí khổng', points: 0.40, synonyms: ['mach go', 'len than', 'len la', 'khi khong', 'thoat hoi nuoc', 'cac bo phan'] },
+                            { label: 'Giải thích không tưới giữa trưa nắng (bay hơi nhanh, cháy lá, sốc rễ)', points: 0.30, synonyms: ['bay hoi', 'chay la', 'soc re', 'nong gat', 'giua trua', 'sang som', 'chieu mat'] }
+                        ],
+                        reference: '• Con đường: Lông hút ở rễ → mạch gỗ ở rễ → thân → lá (thoát hơi nước qua khí khổng).\n• Giữa trưa nắng gắt làm nước bay hơi nhanh, dễ gây cháy lá và sốc rễ.'
                     }
                 ]
             },
