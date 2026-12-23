@@ -9705,7 +9705,7 @@ window.KHTN_20_EXAMS_FULL = [
   }
 
   function renderKhtn20Intro() {
-    if (typeof window.updateTabStyles === "function") window.updateTabStyles();
+    updateTabStyles();
     const timerBox = document.getElementById("header-timer-container");
     if (timerBox) {
       timerBox.classList.add("hidden");
@@ -9756,103 +9756,36 @@ window.KHTN_20_EXAMS_FULL = [
   }
 
   window.startRandomKhtn20Exam = function() {
-    const idx = Math.floor(Math.random() * window.KHTN_20_EXAMS_FULL.length);
-    window.startSpecificKhtn20Exam(idx);
+    window.startSpecificKhtn20Exam(Math.floor(Math.random() * window.KHTN_20_EXAMS_FULL.length));
   };
 
+  // SUBJECTS, currentSubjectId... khai báo bằng const/let trong index.html
+  // nên phải gọi thẳng tên, KHÔNG dùng window.xxx
   window.startSpecificKhtn20Exam = function(idx) {
-    const rawExam = window.KHTN_20_EXAMS_FULL[idx] || window.KHTN_20_EXAMS_FULL[0];
-    if (!window.SUBJECTS || typeof window.startExam !== "function") return;
-
-    // Xáo trộn vị trí câu hỏi TN, phương án A/B/C/D và câu hỏi tự luận mỗi lần bắt đầu
-    const shuffledMcq = shuffleLocal(rawExam.mcq).map(q => {
-      const indexed = q.options.map((text, origIdx) => ({ text, origIdx }));
-      const shufOpts = shuffleLocal(indexed);
-      const newAns = shufOpts.findIndex(item => item.origIdx === q.answer);
-      return {
-        ...q,
-        options: shufOpts.map(item => item.text),
-        answer: newAns
-      };
-    });
-
-    const shuffledEssays = shuffleLocal(rawExam.essays);
-
-    window.SUBJECTS["khtn20"] = {
+    const raw = window.KHTN_20_EXAMS_FULL[idx];
+    SUBJECTS.khtn20 = {
       id: "khtn20",
-      name: `KHTN 7 — ${rawExam.name}`,
+      name: `KHTN 7 — ${raw.name}`,
       durationMinutes: 60,
       emoji: "🧪",
       color: "sky",
       subtitle: "28 câu trắc nghiệm (7,0đ) + 3 câu tự luận Sinh học (3,0đ)",
       structureSummary: [],
       mcqPointsTotal: 7.0,
-      mcq: shuffledMcq,
-      essays: shuffledEssays
+      mcq: raw.mcq,
+      essays: raw.essays
     };
-
-    // Đảm bảo các hàm nội bộ của index.html đọc đúng currentSubjectId dù khai báo let hay window
-    window.currentSubjectId = "khtn20";
-    if (typeof window.stopTimer === "function") window.stopTimer();
-    window.isSubmitted = false;
-    window.isPaused = false;
-
-    // Gọi startExam và nếu index.html dùng biến cục bộ currentSubjectId thì fallback trực tiếp
-    const prevSubject = window.currentSubjectId;
-    try {
-      window.startExam();
-    } catch (e) {
-      console.error(e);
-    }
-
-    // Kiểm tra xem exam-view có thực sự được mở cho khtn20 không; nếu không (do let currentSubjectId), tự render
-    const examView = document.getElementById("exam-view");
-    const introView = document.getElementById("intro-view");
-    if (examView && examView.classList.contains("hidden") && introView && !introView.classList.contains("hidden")) {
-      // Gọi lại qua selectSubject nếu có thể, hoặc ép hiển thị đề đã xáo trộn
-      if (typeof window.renderExam === "function") {
-        window.activeExamData = {
-          mcq: shuffledMcq,
-          trueFalse: [],
-          shortAnswers: [],
-          fillInBlanks: null,
-          essays: shuffledEssays
-        };
-        window.remainingSeconds = 60 * 60;
-        if (typeof window.startTimer === "function") window.startTimer();
-        window.renderExam();
-      }
-    }
+    currentSubjectId = "khtn20";
+    startExam(); // index.html tự xáo câu hỏi, đáp án và bật đồng hồ
   };
-
-  function patchSelectSubject() {
-    const origSelect = window.selectSubject;
-    if (typeof origSelect !== "function" || origSelect._khtnPatched) return;
-    const wrapped = function(subjectId) {
-      if (subjectId === "khtn20") {
-        if (typeof window.stopTimer === "function") window.stopTimer();
-        window.activeExamData = null;
-        window.isSubmitted = false;
-        window.currentSubjectId = "khtn20";
-        renderKhtn20Intro();
-        return;
-      }
-      window.currentSubjectId = subjectId;
-      return origSelect.apply(this, arguments);
-    };
-    wrapped._khtnPatched = true;
-    window.selectSubject = wrapped;
-  }
 
   function patchRenderIntro() {
     const origIntro = window.renderIntro;
     if (typeof origIntro !== "function" || origIntro._khtnPatched) return;
     const wrapped = function() {
-      if (window.currentSubjectId === "khtn20") {
-        renderKhtn20Intro();
-        return;
-      }
-      return origIntro.apply(this, arguments);
+      if (currentSubjectId !== "khtn20") return origIntro.apply(this, arguments);
+      activeExamData = null;
+      renderKhtn20Intro();
     };
     wrapped._khtnPatched = true;
     window.renderIntro = wrapped;
@@ -9860,11 +9793,7 @@ window.KHTN_20_EXAMS_FULL = [
 
   function boot() {
     ensureTab();
-    patchSelectSubject();
     patchRenderIntro();
-    if (window.currentSubjectId === "khtn20") {
-      renderKhtn20Intro();
-    }
   }
 
   if (document.readyState === "loading") {
@@ -9872,5 +9801,4 @@ window.KHTN_20_EXAMS_FULL = [
   } else {
     boot();
   }
-  setTimeout(boot, 50);
 })();
