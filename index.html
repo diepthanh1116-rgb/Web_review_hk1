@@ -1606,6 +1606,304 @@
     </script>
   <script src="english-exams-25.js"></script>
   <script src="khtn7-20-de-v2.js"></script>
-    <script src="tu-luan-sinh.js"></script>
+   <!-- BẮT ĐẦU: PHẦN TỰ LUẬN SINH -->
+<section id="phan-tu-luan-sinh" aria-label="Phần tự luận sinh">
+  <div id="tu-luan-sinh-app"></div>
+</section>
+
+<script>
+(function () {
+  const BANK_TU_LUAN_SINH = [
+    { id: 1, bai: "Bài 28", loai: "Lý thuyết", q: "Trao đổi khí ở sinh vật là gì? Quá trình này diễn ra theo cơ chế nào?", criteria: [
+      { desc: "Lấy khí cần thiết từ môi trường và thải khí ra môi trường", keys: ["lấy khí", "thải khí", "lấy o2", "thải co2", "lấy co2", "thải o2", "vào cơ thể", "ra môi trường"] },
+      { desc: "Diễn ra theo cơ chế khuếch tán", keys: ["khuếch tán", "nồng độ cao", "nồng độ thấp"] }
+    ]},
+    { id: 2, bai: "Bài 28", loai: "Lý thuyết", q: "Quá trình trao đổi khí ở thực vật được thực hiện trong những quá trình sinh lý nào?", criteria: [
+      { desc: "Quá trình quang hợp", keys: ["quang hợp"] },
+      { desc: "Quá trình hô hấp", keys: ["hô hấp"] }
+    ]},
+    { id: 3, bai: "Bài 28", loai: "Lý thuyết", q: "Nêu mối quan hệ giữa quá trình trao đổi khí và hô hấp tế bào.", criteria: [
+      { desc: "Cung cấp O₂ cho hô hấp tế bào", keys: ["cung cấp o2", "lấy o2", "oxy cho hô hấp", "oxygen cho hô hấp", "o2 cho hô hấp", "năng lượng"] },
+      { desc: "Thải CO₂ sinh ra từ hô hấp tế bào", keys: ["thải co2", "đưa co2 ra", "loại bỏ co2", "carbon dioxide"] }
+    ]},
+    { id: 4, bai: "Bài 28", loai: "Lý thuyết", q: "Thực vật trao đổi khí với môi trường chủ yếu qua bộ phận nào? Mô tả cấu tạo của một khí khổng.", criteria: [
+      { desc: "Chủ yếu qua khí khổng", keys: ["khí khổng"] },
+      { desc: "Gồm 2 tế bào hình hạt đậu xếp úp vào nhau tạo khe khí khổng", keys: ["hình hạt đậu", "hai tế bào", "2 tế bào", "khe khí khổng", "tế bào bảo vệ"] }
+    ]},
+    { id: 5, bai: "Bài 28", loai: "Lý thuyết", q: "Cấu tạo thành ngoài mỏng, thành trong dày của tế bào khí khổng có tác dụng gì đối với hoạt động đóng mở khí khổng?", criteria: [
+      { desc: "No nước làm tế bào cong -> khí khổng mở", keys: ["no nước", "dãn", "giãn", "cong", "khí khổng mở", "mở ra"] },
+      { desc: "Mất nước làm tế bào duỗi -> khí khổng đóng", keys: ["mất nước", "co lại", "khí khổng đóng", "đóng lại", "đóng mở"] }
+    ]},
+    { id: 6, bai: "Bài 28", loai: "Lý thuyết", q: "Trong quá trình quang hợp, khí nào khuếch tán vào lá và khí nào khuếch tán ra môi trường qua khí khổng?", criteria: [
+      { desc: "CO₂ khuếch tán vào lá", keys: ["co2 vào", "co2 đi vào", "co2 khuếch tán vào", "carbon dioxide vào", "lấy co2"] },
+      { desc: "O₂ khuếch tán ra môi trường", keys: ["o2 ra", "o2 đi ra", "o2 khuếch tán ra", "oxygen ra", "oxy ra", "thải o2"] }
+    ]},
+    { id: 7, bai: "Bài 28", loai: "Lý thuyết", q: "Trong quá trình hô hấp ở thực vật, khí nào khuếch tán vào lá và khí nào khuếch tán ra môi trường qua khí khổng?", criteria: [
+      { desc: "O₂ khuếch tán vào lá", keys: ["o2 vào", "o2 đi vào", "o2 khuếch tán vào", "oxygen vào", "oxy vào", "lấy o2"] },
+      { desc: "CO₂ khuếch tán ra môi trường", keys: ["co2 ra", "co2 đi ra", "co2 khuếch tán ra", "carbon dioxide ra", "thải co2"] }
+    ]},
+    { id: 8, bai: "Bài 28", loai: "Lý thuyết", q: "Kể tên các yếu tố môi trường ảnh hưởng đến quá trình trao đổi khí ở thực vật.", criteria: [
+      { desc: "Ánh sáng và nhiệt độ", keys: ["ánh sáng", "nhiệt độ"] },
+      { desc: "Nước (độ ẩm) và nồng độ khí", keys: ["nước", "độ ẩm", "nồng độ", "co2", "o2"] }
+    ]},
+    { id: 9, bai: "Bài 28", loai: "Lý thuyết", q: "Kể tên các cơ quan trao đổi khí chính ở đơn bào/giun đất, côn trùng, cá/tôm, chim/thú.", criteria: [
+      { desc: "Đơn bào/giun đất: bề mặt cơ thể/da; Côn trùng: ống khí", keys: ["bề mặt cơ thể", "qua da", "ống khí"] },
+      { desc: "Cá/tôm: mang; Chim/thú: phổi", keys: ["mang", "phổi"] }
+    ]},
+    { id: 10, bai: "Bài 28", loai: "Lý thuyết", q: "Viết sơ đồ đường đi của khí qua các cơ quan trong hệ hô hấp ở người.", criteria: [
+      { desc: "Mũi -> Hầu -> Thanh quản -> Khí quản", keys: ["mũi", "hầu", "họng", "thanh quản", "khí quản"] },
+      { desc: "-> Phế quản -> Phổi (phế nang)", keys: ["phế quản", "phổi", "phế nang"] }
+    ]},
+    { id: 11, bai: "Bài 28", loai: "Lý thuyết", q: "Khi hít vào, khí O₂ từ môi trường đi vào máu để cung cấp cho tế bào bằng cách nào?", criteria: [
+      { desc: "Qua đường dẫn khí vào phế nang", keys: ["đường dẫn khí", "phế nang", "phổi"] },
+      { desc: "Khuếch tán vào máu", keys: ["khuếch tán", "vào máu", "mao mạch"] }
+    ]},
+    { id: 12, bai: "Bài 28", loai: "Lý thuyết", q: "Khi thở ra, khí CO₂ từ tế bào được thải ra ngoài môi trường qua những bước nào?", criteria: [
+      { desc: "Khuếch tán vào máu về phổi", keys: ["vào máu", "về phổi", "đến phổi", "phế nang", "khuếch tán"] },
+      { desc: "Đi qua đường dẫn khí ra ngoài", keys: ["phế quản", "khí quản", "mũi", "ra ngoài", "thở ra"] }
+    ]},
+    { id: 13, bai: "Bài 28", loai: "Lý thuyết", q: "Vì sao quá trình trao đổi khí lại có vai trò quan trọng đối với mọi hoạt động sống của sinh vật?", criteria: [
+      { desc: "Cung cấp O₂ cho hô hấp tế bào tạo năng lượng", keys: ["cung cấp o2", "năng lượng", "hô hấp tế bào", "o2"] },
+      { desc: "Cung cấp CO₂ cho quang hợp và thải CO₂", keys: ["quang hợp", "thải co2", "đào thải", "loại bỏ co2"] }
+    ]},
+    { id: 14, bai: "Bài 28", loai: "Vận dụng", q: "Giải thích vì sao khi cây bị thiếu nước trong thời gian dài thì quá trình trao đổi khí của cây bị ức chế.", criteria: [
+      { desc: "Tế bào khí khổng mất nước", keys: ["mất nước", "thiếu nước", "tế bào khí khổng"] },
+      { desc: "Khí khổng đóng lại hạn chế trao đổi khí", keys: ["khí khổng đóng", "đóng lại", "không ra vào", "hạn chế thoát hơi nước"] }
+    ]},
+    { id: 15, bai: "Bài 28", loai: "Vận dụng", q: "Tại sao độ mở của khí khổng thường tăng từ sáng đến trưa rồi giảm dần về chiều tối?", criteria: [
+      { desc: "Sáng đến trưa ánh sáng tăng -> mở rộng", keys: ["ánh sáng tăng", "mở rộng", "buổi sáng", "buổi trưa", "quang hợp"] },
+      { desc: "Chiều tối ánh sáng giảm -> khép dần/đóng", keys: ["ánh sáng giảm", "chiều tối", "khép", "đóng lại"] }
+    ]},
+    { id: 16, bai: "Bài 28", loai: "Vận dụng", q: "Vì sao không nên để quá nhiều cây xanh trong phòng ngủ đóng kín cửa vào ban đêm?", criteria: [
+      { desc: "Ban đêm không quang hợp, chỉ hô hấp", keys: ["không quang hợp", "chỉ hô hấp", "ban đêm", "không có ánh sáng"] },
+      { desc: "Lấy O₂, thải CO₂ dễ gây ngạt", keys: ["hút o2", "lấy o2", "thải co2", "thiếu o2", "ngạt"] }
+    ]},
+    { id: 17, bai: "Bài 28", loai: "Vận dụng", q: "Tại sao khi trời mưa to, nước ngập đất, giun đất thường bò lên trên mặt đất?", criteria: [
+      { desc: "Giun trao đổi khí qua da", keys: ["qua da", "bề mặt cơ thể"] },
+      { desc: "Đất ngập thiếu O₂ nên phải lên thở", keys: ["ngập", "thiếu o2", "thiếu oxy", "hô hấp", "lấy o2", "lấy oxy", "để thở"] }
+    ]},
+    { id: 18, bai: "Bài 28", loai: "Vận dụng", q: "Khi mua cá, nhìn mang cá đỏ tươi hay tím thẫm để biết tươi hay ươn có cơ sở khoa học gì?", criteria: [
+      { desc: "Mang có nhiều mao mạch chứa máu", keys: ["mao mạch", "máu", "trao đổi khí"] },
+      { desc: "Cá tươi đỏ tươi, cá ươn tím thẫm", keys: ["đỏ tươi", "giàu o2", "tím thẫm", "thâm", "phân hủy", "thiếu o2"] }
+    ]},
+    { id: 19, bai: "Bài 28", loai: "Vận dụng", q: "Nếu bôi sơn kín toàn bộ da ếch thì điều gì xảy ra? Giải thích.", criteria: [
+      { desc: "Ếch ngạt thở/chết", keys: ["chết", "ngạt", "suy yếu"] },
+      { desc: "Ếch trao đổi khí chủ yếu qua da", keys: ["qua da", "bề mặt da", "không lấy được o2", "không trao đổi khí"] }
+    ]},
+    { id: 20, bai: "Bài 28", loai: "Vận dụng", q: "Vì sao khi chạy bộ nhanh hoặc lao động nặng thì nhịp thở lại tăng lên?", criteria: [
+      { desc: "Cần nhiều O₂ tạo năng lượng", keys: ["năng lượng", "cần nhiều o2", "nhiều oxy", "hô hấp tế bào"] },
+      { desc: "Tăng lấy O₂ và thải nhanh CO₂", keys: ["lấy o2", "lấy nhanh o2", "thải co2", "thải nhanh co2"] }
+    ]},
+    { id: 21, bai: "Bài 28", loai: "Vận dụng", q: "Tại sao đường dẫn khí bị tắc nghẽn có thể nguy hiểm đến tính mạng?", criteria: [
+      { desc: "O₂ không vào được phổi/tế bào", keys: ["o2 không", "không vào phổi", "thiếu o2", "thiếu oxy", "không lấy được khí"] },
+      { desc: "Ngạt thở, tích tụ CO₂, tử vong", keys: ["tử vong", "ngạt", "chết", "không có năng lượng", "tích tụ co2", "não"] }
+    ]},
+    { id: 22, bai: "Bài 28", loai: "Vận dụng", q: "Nêu ít nhất 3 việc làm bảo vệ hệ hô hấp ở người.", criteria: [
+      { desc: "Đeo khẩu trang, giữ môi trường sạch, trồng cây", keys: ["khẩu trang", "trồng cây", "không khí sạch", "vệ sinh", "tránh bụi"] },
+      { desc: "Tập thể dục, không hút thuốc, giữ ấm", keys: ["tập thể dục", "không hút thuốc", "giữ ấm", "hít thở sâu"] }
+    ]},
+    { id: 23, bai: "Bài 28", loai: "Vận dụng", q: "Vì sao ao nuôi cá/tôm thường lắp máy sục khí?", criteria: [
+      { desc: "Tăng O₂ hòa tan trong nước", keys: ["tăng o2", "hòa tan", "thêm o2", "oxy hòa tan", "cung cấp o2"] },
+      { desc: "Giúp cá/tôm hô hấp khỏe mạnh", keys: ["hô hấp", "trao đổi khí", "để thở", "sống khỏe", "không bị ngạt"] }
+    ]},
+    { id: 24, bai: "Bài 28", loai: "Vận dụng", q: "Vì sao trồng cây thiếu sáng có thể giảm năng suất?", criteria: [
+      { desc: "Giảm mở khí khổng, hạn chế trao đổi khí", keys: ["thiếu ánh sáng", "độ mở", "khí khổng", "trao đổi khí"] },
+      { desc: "Quang hợp giảm, ít chất hữu cơ", keys: ["quang hợp giảm", "ít chất hữu cơ", "giảm năng suất"] }
+    ]},
+    { id: 25, bai: "Bài 28", loai: "Vận dụng", q: "Hít thở bằng mũi hay bằng miệng có lợi hơn? Giải thích ngắn gọn.", criteria: [
+      { desc: "Bằng mũi có lợi hơn", keys: ["bằng mũi", "hít bằng mũi"] },
+      { desc: "Lọc bụi, diệt khuẩn, làm ấm và ẩm khí", keys: ["lọc bụi", "chất nhầy", "lông mũi", "làm ấm", "làm ẩm", "diệt khuẩn"] }
+    ]},
+    { id: 26, bai: "Bài 29", loai: "Lý thuyết", q: "Phân tử nước gồm những nguyên tử nào và liên kết gì?", criteria: [
+      { desc: "1 nguyên tử O và 2 nguyên tử H", keys: ["1 oxygen", "một oxygen", "1 oxy", "2 hydrogen", "hai hydrogen", "2 hydro", "h2o"] },
+      { desc: "Liên kết cộng hóa trị", keys: ["cộng hóa trị"] }
+    ]},
+    { id: 27, bai: "Bài 29", loai: "Lý thuyết", q: "Vì sao phân tử nước có tính phân cực?", criteria: [
+      { desc: "Electron lệch về phía O", keys: ["lệch", "electron", "oxygen", "oxy"] },
+      { desc: "Đầu O âm, đầu H dương", keys: ["tích điện âm", "tích điện dương", "đầu o", "đầu h", "phân cực"] }
+    ]},
+    { id: 28, bai: "Bài 29", loai: "Lý thuyết", q: "Trong phân tử nước, đầu O và đầu H lần lượt tích điện gì?", criteria: [
+      { desc: "Đầu O tích điện âm", keys: ["oxygen tích điện âm", "oxy âm", "o tích điện âm", "điện âm", "âm"] },
+      { desc: "Đầu H tích điện dương", keys: ["hydrogen tích điện dương", "hydro dương", "h tích điện dương", "điện dương", "dương"] }
+    ]},
+    { id: 29, bai: "Bài 29", loai: "Lý thuyết", q: "Nêu 4 vai trò chính của nước đối với cơ thể sinh vật.", criteria: [
+      { desc: "Thành phần chủ yếu, dung môi hòa tan", keys: ["thành phần", "dung môi", "hòa tan"] },
+      { desc: "Môi trường trao đổi chất, điều hòa nhiệt", keys: ["trao đổi chất", "phản ứng", "điều hòa nhiệt", "nhiệt độ"] }
+    ]},
+    { id: 30, bai: "Bài 29", loai: "Lý thuyết", q: "Điều gì xảy ra nếu sinh vật thiếu nước nghiêm trọng?", criteria: [
+      { desc: "Rối loạn trao đổi chất", keys: ["rối loạn", "đình trệ", "giảm", "trao đổi chất"] },
+      { desc: "Suy yếu, héo/chết/tử vong", keys: ["suy yếu", "héo", "chết", "tử vong"] }
+    ]},
+    { id: 31, bai: "Bài 29", loai: "Lý thuyết", q: "Chất dinh dưỡng là gì? Vai trò chung của chất dinh dưỡng?", criteria: [
+      { desc: "Chất cần cho sống và phát triển", keys: ["thức ăn", "chất cần thiết", "hấp thụ", "duy trì sự sống"] },
+      { desc: "Cấu tạo cơ thể và cung cấp năng lượng", keys: ["nguyên liệu", "cấu tạo", "năng lượng", "phát triển"] }
+    ]},
+    { id: 32, bai: "Bài 29", loai: "Lý thuyết", q: "Ở thực vật, chất dinh dưỡng chủ yếu là gì và hấp thụ từ đâu?", criteria: [
+      { desc: "Chất khoáng/muối khoáng", keys: ["chất khoáng", "muối khoáng", "nguyên tố khoáng"] },
+      { desc: "Từ đất qua rễ", keys: ["từ đất", "trong đất", "qua rễ"] }
+    ]},
+    { id: 33, bai: "Bài 29", loai: "Lý thuyết", q: "Phân biệt vai trò chất khoáng đa lượng và vi lượng ở thực vật.", criteria: [
+      { desc: "Đa lượng: cấu tạo chất hữu cơ/tế bào, năng lượng", keys: ["đa lượng", "số lượng lớn", "cấu tạo", "năng lượng", "chất hữu cơ"] },
+      { desc: "Vi lượng: hoạt hóa enzyme, điều tiết", keys: ["vi lượng", "số lượng ít", "enzyme", "hoạt hóa", "điều tiết"] }
+    ]},
+    { id: 34, bai: "Bài 29", loai: "Lý thuyết", q: "Biểu hiện ở thực vật khi thiếu hoặc thừa chất dinh dưỡng?", criteria: [
+      { desc: "Thiếu: còi cọc, lá vàng úa", keys: ["còi cọc", "lá vàng", "vàng úa", "sinh trưởng kém", "năng suất thấp"] },
+      { desc: "Thừa: lá xanh đậm, sâu bệnh, cháy lá/héo", keys: ["xanh đậm", "sâu bệnh", "cháy lá", "héo", "chết"] }
+    ]},
+    { id: 35, bai: "Bài 29", loai: "Lý thuyết", q: "Bổ sung dinh dưỡng cho cây bằng cách nào? Kể tên phân bón phổ biến.", criteria: [
+      { desc: "Bón phân, tưới hợp lý", keys: ["bón phân", "phân bón"] },
+      { desc: "Đạm (N), lân (P), kali (K)", keys: ["đạm", "nitrogen", "lân", "phosphorus", "kali", "potassium"] }
+    ]},
+    { id: 36, bai: "Bài 29", loai: "Lý thuyết", q: "Ở động vật, thức ăn cung cấp nhóm dinh dưỡng chính nào? Nhóm nào lượng lớn?", criteria: [
+      { desc: "Bột đường, béo, đạm, vitamin, khoáng", keys: ["carbohydrate", "bột đường", "lipid", "chất béo", "protein", "chất đạm", "vitamin", "chất khoáng"] },
+      { desc: "Lượng lớn: bột đường, béo, đạm", keys: ["lượng lớn", "bột đường", "chất béo", "chất đạm", "carbohydrate", "lipid", "protein"] }
+    ]},
+    { id: 37, bai: "Bài 29", loai: "Lý thuyết", q: "Nhóm chất dinh dưỡng động vật cần lượng ít nhưng không thể thiếu?", criteria: [
+      { desc: "Vitamin", keys: ["vitamin"] },
+      { desc: "Chất khoáng", keys: ["chất khoáng", "khoáng"] }
+    ]},
+    { id: 38, bai: "Bài 29", loai: "Lý thuyết", q: "Vì sao nhu cầu dinh dưỡng khác nhau theo loài và giai đoạn?", criteria: [
+      { desc: "Cấu tạo và tập tính từng loài khác nhau", keys: ["đặc điểm", "cấu tạo", "mỗi loài", "khác nhau"] },
+      { desc: "Tốc độ lớn và nhu cầu năng lượng khác nhau", keys: ["giai đoạn", "năng lượng", "sinh trưởng", "hoạt động"] }
+    ]},
+    { id: 39, bai: "Bài 29", loai: "Vận dụng", q: "Đề xuất thí nghiệm chứng minh thiếu nước lâu ngày cây héo/chết.", criteria: [
+      { desc: "2 chậu giống nhau: tưới đủ và không tưới", keys: ["2 chậu", "hai chậu", "giống nhau", "tưới nước", "không tưới"] },
+      { desc: "Cùng điều kiện, theo dõi và so sánh", keys: ["cùng điều kiện", "theo dõi", "so sánh", "héo", "chết"] }
+    ]},
+    { id: 40, bai: "Bài 29", loai: "Vận dụng", q: "Người mất nước do nôn, sốt cao, tiêu chảy cần bù nước thế nào?", criteria: [
+      { desc: "Uống bù nước/điện giải (Oresol) từng ngụm", keys: ["oresol", "điện giải", "uống nước", "bù nước", "từng ngụm"] },
+      { desc: "Theo dõi và đi cơ sở y tế nếu nặng", keys: ["bác sĩ", "y tế", "bệnh viện", "theo dõi"] }
+    ]},
+    { id: 41, bai: "Bài 29", loai: "Vận dụng", q: "Vận động mạnh ra nhiều mồ hôi vì sao cần uống nước/điện giải?", criteria: [
+      { desc: "Mất nước và muối khoáng", keys: ["mất nước", "mất muối", "điện giải", "mồ hôi"] },
+      { desc: "Ổn định trao đổi chất, nhiệt độ, tránh kiệt sức", keys: ["bù nước", "trao đổi chất", "nhiệt độ", "kiệt sức", "cân bằng"] }
+    ]},
+    { id: 42, bai: "Bài 29", loai: "Vận dụng", q: "Giải thích vai trò điều hòa nhiệt độ cơ thể của nước.", criteria: [
+      { desc: "Mồ hôi bay hơi mang nhiệt làm mát", keys: ["mồ hôi", "bay hơi", "làm mát", "mang nhiệt", "giảm nhiệt"] },
+      { desc: "Giữ/hấp thụ nhiệt ổn định thân nhiệt", keys: ["ổn định", "hấp thụ nhiệt", "giữ nhiệt", "thân nhiệt"] }
+    ]},
+    { id: 43, bai: "Bài 29", loai: "Vận dụng", q: "Cây thiếu đạm có biểu hiện gì và xử lý ra sao?", criteria: [
+      { desc: "Lá vàng úa, còi cọc", keys: ["lá vàng", "vàng úa", "còi cọc", "chậm lớn"] },
+      { desc: "Bón bổ sung phân đạm hợp lý", keys: ["bón phân đạm", "bón đạm", "bổ sung n", "phân hữu cơ"] }
+    ]},
+    { id: 44, bai: "Bài 29", loai: "Vận dụng", q: "Vì sao trồng trọt thường luân canh qua các mùa vụ?", criteria: [
+      { desc: "Mỗi cây hút khoáng tỉ lệ khác nhau", keys: ["nhu cầu", "khác nhau", "tỉ lệ", "chất khoáng"] },
+      { desc: "Tránh cạn kiệt đất và giảm sâu bệnh", keys: ["cạn kiệt", "đất bạc màu", "dinh dưỡng", "sâu bệnh"] }
+    ]},
+    { id: 45, bai: "Bài 29", loai: "Vận dụng", q: "Bón quá nhiều phân hóa học vì sao làm cây héo chết?", criteria: [
+      { desc: "Nồng độ chất tan ngoài đất quá cao", keys: ["nồng độ cao", "quá cao", "dung dịch đất", "đặc"] },
+      { desc: "Cây khó hút nước/mất nước gây héo chết", keys: ["không hút được nước", "mất nước", "héo", "chết", "cháy rễ"] }
+    ]},
+    { id: 46, bai: "Bài 29", loai: "Vận dụng", q: "Vì sao trẻ đang lớn và người lao động nặng có nhu cầu dinh dưỡng khác nhau?", criteria: [
+      { desc: "Trẻ lớn cần nhiều đạm/canxi phát triển", keys: ["trẻ em", "xây dựng cơ thể", "đạm", "protein", "phát triển"] },
+      { desc: "Lao động nặng cần nhiều năng lượng (bột đường, béo)", keys: ["lao động nặng", "năng lượng", "bột đường", "carbohydrate", "chất béo", "lipid"] }
+    ]},
+    { id: 47, bai: "Bài 29", loai: "Vận dụng", q: "Thiếu vitamin và khoáng chất lâu ngày sẽ ra sao?", criteria: [
+      { desc: "Rối loạn trao đổi chất, giảm đề kháng", keys: ["rối loạn", "đề kháng", "miễn dịch", "suy giảm"] },
+      { desc: "Dễ mắc bệnh thiếu chất", keys: ["bệnh", "còi xương", "thiếu máu", "mệt mỏi", "suy dinh dưỡng"] }
+    ]},
+    { id: 48, bai: "Bài 29", loai: "Vận dụng", q: "Vì sao cần ăn đa dạng thực phẩm hằng ngày?", criteria: [
+      { desc: "Không thực phẩm nào đủ mọi chất", keys: ["không có", "đầy đủ", "một loại"] },
+      { desc: "Cân đối dinh dưỡng cho cơ thể", keys: ["đủ chất", "cân đối", "khỏe mạnh", "vitamin", "khoáng"] }
+    ]},
+    { id: 49, bai: "Bài 29", loai: "Vận dụng", q: "Vì sao gieo hạt cần giữ ẩm cho đất?", criteria: [
+      { desc: "Làm mềm vỏ hạt, kích thích nảy mầm", keys: ["mềm vỏ", "nảy mầm", "kích thích", "phôi"] },
+      { desc: "Hòa tan dinh dưỡng và tạo môi trường phản ứng", keys: ["hòa tan", "dinh dưỡng", "trao đổi chất", "phản ứng"] }
+    ]},
+    { id: 50, bai: "Bài 29", loai: "Vận dụng", q: "Thừa chất béo và bột đường kéo dài có hại gì?", criteria: [
+      { desc: "Tích mỡ gây thừa cân, béo phì", keys: ["béo phì", "thừa cân", "tích mỡ", "dư thừa"] },
+      { desc: "Tăng nguy cơ tim mạch, tiểu đường, huyết áp", keys: ["tim mạch", "tiểu đường", "huyết áp", "bệnh"] }
+    ]}
+  ];
+
+  function norm(s) {
+    return (s || "").toLowerCase().replace(/[\n\r\t]+/g, " ").replace(/[•\-+*–—.,;:!?()[\]{}"'\/\\]+/g, " ").replace(/\s+/g, " ").trim();
+  }
+
+  function pick5() {
+    return [...BANK_TU_LUAN_SINH].sort(() => Math.random() - 0.5).slice(0, 5);
+  }
+
+  if (!document.getElementById("tls-css")) {
+    const st = document.createElement("style");
+    st.id = "tls-css";
+    st.textContent = `
+      #phan-tu-luan-sinh .tls-box{max-width:820px;margin:20px auto;padding:20px;border:1px solid #cbd5e1;border-radius:12px;background:#fff;color:#0f172a;font-family:system-ui,-apple-system,sans-serif}
+      #phan-tu-luan-sinh .tls-top{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;border-bottom:2px solid #e2e8f0;padding-bottom:10px;margin-bottom:12px}
+      #phan-tu-luan-sinh h2{margin:0;font-size:1.25rem;color:#0f766e}
+      #phan-tu-luan-sinh .tls-tag{background:#ccfbf1;color:#115e59;padding:4px 10px;border-radius:999px;font-size:.85rem;font-weight:600}
+      #phan-tu-luan-sinh .tls-q{border:1px solid #e2e8f0;background:#f8fafc;border-radius:10px;padding:12px;margin-bottom:12px}
+      #phan-tu-luan-sinh .tls-meta{font-size:.8rem;color:#0f766e;font-weight:600;margin-bottom:4px}
+      #phan-tu-luan-sinh textarea{width:100%;min-height:76px;padding:10px;border:1px solid #94a3b8;border-radius:8px;box-sizing:border-box;font-family:inherit;font-size:.95rem}
+      #phan-tu-luan-sinh .tls-btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+      #phan-tu-luan-sinh button{padding:10px 16px;border:0;border-radius:8px;font-weight:600;cursor:pointer}
+      #phan-tu-luan-sinh .tls-submit{background:#0d9488;color:#fff}
+      #phan-tu-luan-sinh .tls-next{background:#e2e8f0;color:#0f172a}
+      #phan-tu-luan-sinh .tls-fb{margin-top:8px;padding:8px 10px;border-radius:8px;background:#fff;border:1px dashed #94a3b8;font-size:.9rem}
+      #phan-tu-luan-sinh .ok{color:#15803d;font-weight:600}
+      #phan-tu-luan-sinh .no{color:#b91c1c}
+      #phan-tu-luan-sinh .tls-sum{margin-top:14px;padding:12px;border-radius:10px;background:#f0fdfa;border:1px solid #5eead4;font-weight:700;text-align:center}
+    `;
+    document.head.appendChild(st);
+  }
+
+  function render() {
+    const root = document.getElementById("tu-luan-sinh-app");
+    if (!root) return;
+    const set = pick5();
+    let submitted = false;
+
+    root.innerHTML = `
+      <div class="tls-box">
+        <div class="tls-top">
+          <h2>Phần tự luận sinh</h2>
+          <span class="tls-tag">50 câu • 5 câu/lượt • Không giới hạn thời gian</span>
+        </div>
+        ${set.map((item, i) => `
+          <div class="tls-q">
+            <div class="tls-meta">Câu ${i + 1}/5 • #${item.id} • ${item.bai} • ${item.loai}</div>
+            <div><strong>${item.q}</strong></div>
+            <textarea id="tls-in-${i}" placeholder="Trả lời tự do (không phân biệt hoa/thường, gạch đầu dòng hay viết liền)..."></textarea>
+            <div id="tls-fb-${i}"></div>
+          </div>
+        `).join("")}
+        <div id="tls-sum"></div>
+        <div class="tls-btns">
+          <button class="tls-submit" id="tls-btn-cham">Chấm điểm</button>
+          <button class="tls-next" id="tls-btn-moi">Đề mới (5 câu ngẫu nhiên)</button>
+        </div>
+      </div>
+    `;
+
+    document.getElementById("tls-btn-cham").onclick = () => {
+      if (submitted) return;
+      submitted = true;
+      let total = 0;
+      set.forEach((item, i) => {
+        const val = norm(document.getElementById(`tls-in-${i}`).value);
+        const pts = 2 / item.criteria.length;
+        let qScore = 0;
+        const lines = item.criteria.map(c => {
+          const hit = c.keys.some(k => val.includes(norm(k)));
+          if (hit) qScore += pts;
+          return `<div class="${hit ? "ok" : "no"}">${hit ? "✓" : "✗"} (${hit ? "+" + pts.toFixed(1) : "0"}đ) ${c.desc}</div>`;
+        }).join("");
+        total += qScore;
+        document.getElementById(`tls-fb-${i}`).innerHTML = `<div class="tls-fb"><strong>${qScore.toFixed(1)} / 2.0</strong>${lines}</div>`;
+      });
+      document.getElementById("tls-sum").innerHTML = `<div class="tls-sum">Tổng điểm: ${total.toFixed(1)} / 10.0</div>`;
+    };
+
+    document.getElementById("tls-btn-moi").onclick = render;
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", render);
+  } else {
+    render();
+  }
+})();
+</script>
+<!-- KẾT THÚC: PHẦN TỰ LUẬN SINH -->
 </body>
 </html>
