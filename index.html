@@ -1606,37 +1606,20 @@
     </script>
   <script src="english-exams-25.js"></script>
   <script src="khtn7-20-de-v2.js"></script>
-   <!-- BẮT ĐẦU: LỰA CHỌN & PHẦN TỰ LUẬN SINH (HOÀN CHỈNH) -->
-<div id="tls-trigger-wrap" style="margin: 10px 0;">
-  <button type="button" id="btn-mo-tu-luan-sinh" style="
-    padding: 12px 22px;
-    background: #0d9488;
-    color: #ffffff;
-    border: none;
-    border-radius: 10px;
-    font-size: 16px;
-    font-weight: 700;
-    cursor: pointer;
-    box-shadow: 0 2px 6px rgba(13,148,136,0.25);
-  ">
-    Tự luận sinh
-  </button>
-</div>
+<!-- BẮT ĐẦU: THANH CHỌN TRÊN CÙNG + TỰ LUẬN SINH (HOÀN CHỈNH) -->
+<nav id="top-subject-nav" aria-label="Chọn môn học" style="
+  position: sticky; top: 0; z-index: 999;
+  display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+  padding: 10px 16px; background: #ffffff; border-bottom: 1px solid #e2e8f0;
+  font-family: system-ui, -apple-system, sans-serif;
+">
+  <!-- Nếu index.html của bạn ĐÃ CÓ sẵn các nút LS&ĐL, Công nghệ thì giữ nguyên của bạn và chỉ thêm nút Tự luận sinh bên dưới -->
+  <button type="button" class="nav-tab-btn" data-tab="lsdl" style="padding:8px 14px;border:1px solid #cbd5e1;border-radius:8px;background:#f8fafc;color:#0f172a;font-weight:600;cursor:pointer;">LS&ĐL</button>
+  <button type="button" class="nav-tab-btn" data-tab="cong-nghe" style="padding:8px 14px;border:1px solid #cbd5e1;border-radius:8px;background:#f8fafc;color:#0f172a;font-weight:600;cursor:pointer;">Công nghệ</button>
+  <button type="button" class="nav-tab-btn" data-tab="tu-luan-sinh" id="tab-tu-luan-sinh" style="padding:8px 14px;border:1px solid #0d9488;border-radius:8px;background:#0d9488;color:#ffffff;font-weight:700;cursor:pointer;">Tự luận sinh</button>
+</nav>
 
 <section id="khung-tu-luan-sinh" aria-label="Tự luận sinh" style="display: none;">
-  <div style="max-width: 820px; margin: 12px auto 0; text-align: right;">
-    <button type="button" id="btn-dong-tu-luan-sinh" style="
-      padding: 8px 14px;
-      background: #e2e8f0;
-      color: #0f172a;
-      border: none;
-      border-radius: 8px;
-      font-weight: 600;
-      cursor: pointer;
-    ">
-      ← Quay lại / Đóng Tự luận sinh
-    </button>
-  </div>
   <div id="tu-luan-sinh-app"></div>
 </section>
 
@@ -1862,7 +1845,7 @@
     const st = document.createElement("style");
     st.id = "tls-css";
     st.textContent = `
-      #khung-tu-luan-sinh .tls-box{max-width:820px;margin:12px auto 24px;padding:20px;border:1px solid #cbd5e1;border-radius:12px;background:#fff;color:#0f172a;font-family:system-ui,-apple-system,sans-serif}
+      #khung-tu-luan-sinh .tls-box{max-width:820px;margin:16px auto 32px;padding:20px;border:1px solid #cbd5e1;border-radius:12px;background:#fff;color:#0f172a;font-family:system-ui,-apple-system,sans-serif}
       #khung-tu-luan-sinh .tls-top{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;border-bottom:2px solid #e2e8f0;padding-bottom:10px;margin-bottom:12px}
       #khung-tu-luan-sinh h2{margin:0;font-size:1.25rem;color:#0f766e}
       #khung-tu-luan-sinh .tls-tag{background:#ccfbf1;color:#115e59;padding:4px 10px;border-radius:999px;font-size:.85rem;font-weight:600}
@@ -1930,26 +1913,40 @@
     document.getElementById("tls-btn-moi").onclick = render;
   }
 
-  function setupToggle() {
-    const btnMo = document.getElementById("btn-mo-tu-luan-sinh");
-    const btnDong = document.getElementById("btn-dong-tu-luan-sinh");
+  function showBioTab() {
     const khung = document.getElementById("khung-tu-luan-sinh");
+    if (!khung) return;
+    // Ẩn các section/panel nội dung khác nếu có id/data-tab khớp
+    document.querySelectorAll("[data-panel], .subject-panel, .tab-content").forEach(el => {
+      if (el.id !== "khung-tu-luan-sinh") el.style.display = "none";
+    });
+    khung.style.display = "block";
+    if (!document.getElementById("tls-btn-cham")) render();
+  }
 
-    if (btnMo && khung) {
-      btnMo.addEventListener("click", () => {
-        khung.style.display = "block";
-        khung.scrollIntoView({ behavior: "smooth", block: "start" });
-      });
+  function hideBioTab() {
+    const khung = document.getElementById("khung-tu-luan-sinh");
+    if (khung) khung.style.display = "none";
+  }
+
+  function setupNav() {
+    const bioBtn = document.getElementById("tab-tu-luan-sinh");
+    if (bioBtn) {
+      bioBtn.addEventListener("click", showBioTab);
     }
-    if (btnDong && khung) {
-      btnDong.addEventListener("click", () => {
-        khung.style.display = "none";
-      });
-    }
+    // Bấm bất kỳ nút điều hướng/môn khác (LS&ĐL, Công nghệ...) thì tự ẩn Tự luận sinh
+    document.addEventListener("click", (e) => {
+      const btn = e.target.closest("button, a, [role='tab']");
+      if (!btn || btn.id === "tab-tu-luan-sinh") return;
+      if (btn.closest("#khung-tu-luan-sinh")) return;
+      if (btn.dataset.tab || btn.closest("#top-subject-nav, nav, header")) {
+        hideBioTab();
+      }
+    });
   }
 
   function init() {
-    setupToggle();
+    setupNav();
     render();
   }
 
@@ -1960,6 +1957,6 @@
   }
 })();
 </script>
-<!-- KẾT THÚC: LỰA CHỌN & PHẦN TỰ LUẬN SINH (HOÀN CHỈNH) -->
+<!-- KẾT THÚC: THANH CHỌN TRÊN CÙNG + TỰ LUẬN SINH (HOÀN CHỈNH) -->
 </body>
 </html>
