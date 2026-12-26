@@ -1367,17 +1367,21 @@
   padding: 10px 16px; background: #ffffff; border-bottom: 1px solid #e2e8f0;
   font-family: system-ui, -apple-system, sans-serif;
 ">
-    <!-- ĐẶT NGAY ĐẦU <body> — NẰM Ở TRÊN CÙNG, KHÔNG GHIM DÍNH KHI CUỘN -->
+  <!-- ĐẶT NGAY ĐẦU <body> (TRÊN CÁC MỤC KHÁC) -->
 <header id="top-choice-bar" style="
-  position: relative; z-index: 1;
+  position: sticky; top: 0; z-index: 9999;
   display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
   padding: 10px 16px; background: #ffffff; border-bottom: 1px solid #cbd5e1;
   font-family: system-ui, -apple-system, sans-serif;
-    <button type="button" class="choice-tab is-active" data-choice="tu-luan-sinh" id="btn-choice-tls" style="padding:8px 14px;border:1px solid #0d9488;border-radius:8px;background:#0d9488;color:#ffffff;font-weight:700;cursor:pointer;">Tự luận sinh</button>
+">
+  <button type="button" class="choice-tab is-active" data-choice="tu-luan-sinh" id="btn-choice-tls" style="padding:8px 14px;border:1px solid #0d9488;border-radius:8px;background:#0d9488;color:#ffffff;font-weight:700;cursor:pointer;">Tự luận sinh</button>
 </header>
-<section id="khung-tu-luan-sinh" aria-label="Tự luận sinh" style="display: none;">
-  <div id="tu-luan-sinh-app"></div>
-</section>
+
+<main id="choice-stage">
+  <section id="khung-tu-luan-sinh" aria-label="Tự luận sinh">
+    <div id="tu-luan-sinh-app"></div>
+  </section>
+</main>
 
 <script>
 (function () {
@@ -1669,41 +1673,39 @@
     document.getElementById("tls-btn-moi").onclick = render;
   }
 
-  function showBioTab() {
+  function setActiveTab(choice) {
     const khung = document.getElementById("khung-tu-luan-sinh");
-    if (!khung) return;
-    // Ẩn các section/panel nội dung khác nếu có id/data-tab khớp
-    document.querySelectorAll("[data-panel], .subject-panel, .tab-content").forEach(el => {
-      if (el.id !== "khung-tu-luan-sinh") el.style.display = "none";
+    document.querySelectorAll("#top-choice-bar .choice-tab").forEach(btn => {
+      const active = btn.dataset.choice === choice;
+      btn.style.background = active ? "#0d9488" : "#f8fafc";
+      btn.style.color = active ? "#ffffff" : "#0f172a";
+      btn.style.borderColor = active ? "#0d9488" : "#cbd5e1";
     });
-    khung.style.display = "block";
-    if (!document.getElementById("tls-btn-cham")) render();
+    if (khung) khung.style.display = choice === "tu-luan-sinh" ? "block" : "none";
   }
 
-  function hideBioTab() {
-    const khung = document.getElementById("khung-tu-luan-sinh");
-    if (khung) khung.style.display = "none";
-  }
-
-  function setupNav() {
-    const bioBtn = document.getElementById("tab-tu-luan-sinh");
-    if (bioBtn) {
-      bioBtn.addEventListener("click", showBioTab);
+  function setupChoices() {
+    const bar = document.getElementById("top-choice-bar");
+    if (bar) {
+      bar.addEventListener("click", (e) => {
+        const btn = e.target.closest(".choice-tab");
+        if (!btn) return;
+        setActiveTab(btn.dataset.choice);
+      });
     }
-    // Bấm bất kỳ nút điều hướng/môn khác (LS&ĐL, Công nghệ...) thì tự ẩn Tự luận sinh
     document.addEventListener("click", (e) => {
       const btn = e.target.closest("button, a, [role='tab']");
-      if (!btn || btn.id === "tab-tu-luan-sinh") return;
-      if (btn.closest("#khung-tu-luan-sinh")) return;
-      if (btn.dataset.tab || btn.closest("#top-subject-nav, nav, header")) {
-        hideBioTab();
+      if (!btn || btn.closest("#top-choice-bar") || btn.closest("#khung-tu-luan-sinh")) return;
+      if (btn.dataset.tab || btn.closest("nav, header")) {
+        setActiveTab("other");
       }
     });
   }
 
   function init() {
-    setupNav();
+    setupChoices();
     render();
+    setActiveTab("tu-luan-sinh");
   }
 
   if (document.readyState === "loading") {
@@ -1713,6 +1715,5 @@
   }
 })();
 </script>
-<!-- KẾT THÚC: THANH CHỌN TRÊN CÙNG + TỰ LUẬN SINH (HOÀN CHỈNH) -->
 </body>
 </html>
