@@ -1367,13 +1367,14 @@
   padding: 10px 16px; background: #ffffff; border-bottom: 1px solid #e2e8f0;
   font-family: system-ui, -apple-system, sans-serif;
 ">
-  <!-- Nếu index.html của bạn ĐÃ CÓ sẵn các nút LS&ĐL, Công nghệ thì giữ nguyên của bạn và chỉ thêm nút Tự luận sinh bên dưới -->
-         <button type="button" onclick="selectSubject('tu-luan-sinh')" id="tab-tu-luan-sinh" class="subject-tab shrink-0 px-4 py-2 rounded-xl text-sm font-semibold transition flex items-center gap-2 border">
-                    <span>🌍</span>
-                    <span>Tự luận sinh</span>
-                    <span class="text-[11px] px-1.5 py-0.5 rounded-md bg-white/70 font-bold">60'</span>
-                </button>
-
+    <!-- ĐẶT NGAY ĐẦU <body> — NẰM Ở TRÊN CÙNG, KHÔNG GHIM DÍNH KHI CUỘN -->
+<header id="top-choice-bar" style="
+  position: relative; z-index: 1;
+  display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+  padding: 10px 16px; background: #ffffff; border-bottom: 1px solid #cbd5e1;
+  font-family: system-ui, -apple-system, sans-serif;
+    <button type="button" class="choice-tab is-active" data-choice="tu-luan-sinh" id="btn-choice-tls" style="padding:8px 14px;border:1px solid #0d9488;border-radius:8px;background:#0d9488;color:#ffffff;font-weight:700;cursor:pointer;">Tự luận sinh</button>
+</header>
 <section id="khung-tu-luan-sinh" aria-label="Tự luận sinh" style="display: none;">
   <div id="tu-luan-sinh-app"></div>
 </section>
