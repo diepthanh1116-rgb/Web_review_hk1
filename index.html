@@ -87,11 +87,6 @@
                     <span>Công nghệ</span>
                     <span class="text-[11px] px-1.5 py-0.5 rounded-md bg-white/70 font-bold">45'</span>
                 </button>
-                <button type="button" onclick="selectSubject('su-dia')" id="tab-su-dia" class="subject-tab shrink-0 px-4 py-2 rounded-xl text-sm font-semibold transition flex items-center gap-2 border">
-                    <span>🌍</span>
-                    <span>Lịch sử - Địa lí</span>
-                    <span class="text-[11px] px-1.5 py-0.5 rounded-md bg-white/70 font-bold">60'</span>
-                </button>
                 <button type="button" onclick="selectSubject('gdcd')" id="tab-gdcd" class="subject-tab shrink-0 px-4 py-2 rounded-xl text-sm font-semibold transition flex items-center gap-2 border">
                     <span>⚖️</span>
                     <span>Giáo dục công dân</span>
@@ -261,152 +256,6 @@
                             { label: 'Tỉa và dặm cây (đảm bảo mật độ hợp lí)', points: 0.25, synonyms: ['tia', 'dam cay', 'mat do', 'khoang cach', 'trong bu', 'cay chet'] }
                         ],
                         reference: '• Làm rào bảo vệ: Ngăn thú phá hại.\n• Phát quang & Làm cỏ: Giảm cạnh tranh ánh sáng, nước, dinh dưỡng.\n• Xới đất, vun gốc: Giữ cây vững, dễ thoát nước, tránh ngập úng.\n• Bón phân thúc: Bổ sung dinh dưỡng kịp thời.\n• Tỉa, dặm cây: Đảm bảo mật độ hợp lí.'
-                    }
-                ]
-            },
-
-            'su-dia': {
-                id: 'su-dia',
-                name: 'Lịch sử - Địa lí 7',
-                durationMinutes: 60,
-                emoji: '🌍',
-                color: 'amber',
-                subtitle: 'Lịch sử (5,0đ: 6 TN + 2 Đ/S [8 ý] + Điền từ [1,0đ] + TL [0,5đ]) & Địa lí (5,0đ: 6 TN + 4 ý Đ/S + TLN [1,0đ] + TL [1,5đ])',
-                structureSummary: [
-                    'Phân môn Lịch sử (5,0đ): 6 câu TN (1,5đ) + 2 câu Đ/S gồm 8 ý (2,0đ) + Điền từ có hộp 8 từ gợi ý (1,0đ) + Tự luận (0,5đ).',
-                    'Phân môn Địa lí (5,0đ): 6 câu TN (1,5đ) + 4 ý Đ/S (1,0đ) + Trả lời ngắn 2 câu (1,0đ) + Tự luận châu Âu (1,5đ).'
-                ],
-                mcqPointsTotal: 3.0,
-                mcq: [
-                    // Lịch sử (6 câu * 0.25 = 1.5đ)
-                    { tag: 'Lịch sử', q: 'Từ nửa sau thế kỉ X đến nửa đầu thế kỉ XVI, lịch sử Đông Nam Á nổi bật với đặc điểm:', options: ['Hình thành các vương quốc cổ.', 'Thời kì phát triển của chế độ phong kiến.', 'Bị thực dân phương Tây xâm chiếm.', 'Chế độ phong kiến bắt đầu suy thoái.'], answer: 1, whyRight: 'Đây là giai đoạn phát triển thịnh đạt của các quốc gia phong kiến Đông Nam Á.', whyWrong: 'Thực dân phương Tây xâm chiếm mạnh từ sau thế kỉ XVI.' },
-                    { tag: 'Lịch sử', q: 'Vương quốc Su-khô-thay là tiền thân của quốc gia nào hiện nay?', options: ['Ma-lai-xi-a.', 'Mi-an-ma.', 'In-đô-nê-xi-a.', 'Thái Lan.'], answer: 3, whyRight: 'Su-khô-thay là tiền thân của nhà nước Thái Lan ngày nay.', whyWrong: 'Cần phân biệt với Mô-giô-pa-hít (In-đô-nê-xi-a) hay Pa-gan (Mi-an-ma).' },
-                    { tag: 'Lịch sử', q: 'Năm 1353, Pha Ngừm thống nhất các bộ tộc Lào và đặt tên nước là:', options: ['Chân Lạp.', 'Pa-gan.', 'Champa.', 'Lan Xang.'], answer: 3, whyRight: 'Pha Ngừm lập nên vương quốc Lan Xang năm 1353.', whyWrong: 'Chân Lạp thuộc người Khơ-me.' },
-                    { tag: 'Lịch sử', q: 'Đinh Bộ Lĩnh có công lao lớn nào?', options: ['Đánh tan giặc Mông - Nguyên.', 'Khôi phục nền độc lập từ nhà Hán.', 'Dời đô về Thăng Long.', 'Dẹp yên 12 sứ quân, thống nhất đất nước.'], answer: 3, whyRight: 'Đinh Bộ Lĩnh dẹp loạn 12 sứ quân, thống nhất đất nước năm 968.', whyWrong: 'Dời đô về Thăng Long là Lý Công Uẩn (1010).' },
-                    { tag: 'Lịch sử', q: 'Năm 968, Đinh Bộ Lĩnh lên ngôi đặt tên nước là gì?', options: ['Đại Việt.', 'Đại Cồ Việt.', 'Đại Nam.', 'Đại Ngu.'], answer: 1, whyRight: 'Tên nước năm 968 là Đại Cồ Việt.', whyWrong: 'Tên Đại Việt được đổi sang năm 1054 thời nhà Lý.' },
-                    { tag: 'Lịch sử', q: 'Luật pháp thời Lý nghiêm cấm giết mổ trâu, bò nhằm mục đích:', options: ['Đề cao đạo Phật cấm sát sinh.', 'Trâu bò là động vật quý hiếm.', 'Bảo vệ sản xuất nông nghiệp.', 'Trâu bò là động vật linh thiêng.'], answer: 2, whyRight: 'Bảo vệ sức kéo chủ yếu cho sản xuất nông nghiệp lúa nước.', whyWrong: 'Đây là chính sách bảo vệ kinh tế nông nghiệp.' },
-                    // Địa lí (6 câu * 0.25 = 1.5đ)
-                    { tag: 'Địa lí', q: 'Liên minh châu Âu (EU) thành lập chính thức vào năm nào?', options: ['Năm 1992.', 'Năm 1993.', 'Năm 1994.', 'Năm 1995.'], answer: 1, whyRight: 'EU chính thức thành lập năm 1993.', whyWrong: 'Không nhầm sang năm 1992.' },
-                    { tag: 'Địa lí', q: 'Tính đến năm 2020, Liên minh châu Âu có bao nhiêu quốc gia thành viên?', options: ['25 thành viên.', '27 thành viên.', '28 thành viên.', '30 thành viên.'], answer: 1, whyRight: 'Sau khi Anh rời EU năm 2020, EU còn 27 thành viên.', whyWrong: 'Đừng nhầm với con số 28 trước đó.' },
-                    { tag: 'Địa lí', q: 'Đồng tiền chung của Liên minh châu Âu là:', options: ['Đồng Ơ-rô.', 'Đồng Đô-la.', 'Đồng bảng Anh.', 'Đồng Yên.'], answer: 0, whyRight: 'Đồng tiền chung của EU là đồng Ơ-rô (Euro).', whyWrong: 'Đô-la (Mỹ), bảng Anh (Anh), Yên (Nhật).' },
-                    { tag: 'Địa lí', q: 'Diện tích của châu Á khoảng:', options: ['10,5 triệu km².', '30,3 triệu km².', '42,0 triệu km².', '44,4 triệu km².'], answer: 3, whyRight: 'Châu Á rộng khoảng 44,4 triệu km² (lớn nhất thế giới).', whyWrong: 'Châu Âu khoảng 10,5 triệu km².' },
-                    { tag: 'Địa lí', q: 'Châu Á KHÔNG tiếp giáp với đại dương nào?', options: ['Bắc Băng Dương.', 'Thái Bình Dương.', 'Nam Đại Dương.', 'Ấn Độ Dương.'], answer: 2, whyRight: 'Châu Á giáp Bắc Băng Dương, Thái Bình Dương và Ấn Độ Dương; không giáp Nam Đại Dương.', whyWrong: 'Đối chiếu vị trí trên bản đồ châu Á.' },
-                    { tag: 'Địa lí', q: 'Vùng nào có dân cư thưa thớt ở châu Á?', options: ['Nam Á.', 'Đông Nam Á.', 'Trung Á.', 'Phía đông Đông Á.'], answer: 2, whyRight: 'Trung Á có khí hậu lục địa khô hạn, hoang mạc và núi cao nên dân cư thưa thớt.', whyWrong: 'Nam Á, Đông Nam Á và đông Đông Á là vùng đông dân.' }
-                ],
-                trueFalse: [
-                    {
-                        tag: 'Lịch sử — 1,0đ',
-                        pointsPerItem: 0.25,
-                        title: 'Câu 1 (Lịch sử — 1,0 điểm): Thời kì Ngô – Đinh – Tiền Lê:',
-                        items: [
-                            { text: 'Năm 938, chiến thắng Bạch Đằng của Ngô Quyền mở ra thời kì độc lập, tự chủ lâu dài.', answer: true, explain: 'Đúng. Chấm dứt thời kì Bắc thuộc.' },
-                            { text: 'Năm 968, Đinh Bộ Lĩnh đặt tên nước là Đại Việt và đóng đô ở Hoa Lư.', answer: false, explain: 'Sai. Tên nước năm 968 là Đại Cồ Việt.' },
-                            { text: 'Dưới thời Tiền Lê, quân đội gồm hai bộ phận là cấm quân và quân địa phương.', answer: true, explain: 'Đúng. Tổ chức quân đội gồm cấm quân và quân địa phương.' },
-                            { text: 'Thời Ngô – Đinh – Tiền Lê thực hiện chính sách thần phục nhà Tống.', answer: false, explain: 'Sai. Giữ vững tinh thần độc lập, tự chủ.' }
-                        ]
-                    },
-                    {
-                        tag: 'Lịch sử — 1,0đ',
-                        pointsPerItem: 0.25,
-                        title: 'Câu 2 (Lịch sử — 1,0 điểm): Nhà Lý và văn hóa thời Lý:',
-                        items: [
-                            { text: 'Nhà Lý thành lập đầu thế kỉ XI (năm 1009).', answer: true, explain: 'Đúng. Lý Công Uẩn lập nhà Lý năm 1009.' },
-                            { text: 'Năm 1070, nhà Lý xây dựng Văn Miếu và năm 1075 mở khoa thi đầu tiên.', answer: true, explain: 'Đúng. Chú trọng giáo dục và tuyển chọn nhân tài.' },
-                            { text: 'Dưới thời Lý, Phật giáo không ảnh hưởng đến đời sống xã hội.', answer: false, explain: 'Sai. Phật giáo phát triển mạnh và có ảnh hưởng lớn.' },
-                            { text: 'Năm 1010, vua Lý Thái Tổ dời kinh đô từ Hoa Lư ra Thăng Long.', answer: true, explain: 'Đúng. Ban Chiếu dời đô năm 1010.' }
-                        ]
-                    },
-                    {
-                        tag: 'Địa lí — 1,0đ',
-                        pointsPerItem: 0.25,
-                        title: 'Câu 3 (Địa lí — 1,0 điểm): Đới nóng & đới ôn hòa ở châu Á:',
-                        items: [
-                            { text: 'Đới nóng ở châu Á phân bố chủ yếu ở Nam Á, Đông Nam Á và một phần Tây Á.', answer: true, explain: 'Đúng.' },
-                            { text: 'Đới ôn hòa ở châu Á có nhiệt độ quanh năm trên 20°C, không có mùa đông lạnh.', answer: false, explain: 'Sai. Đới ôn hòa có mùa đông lạnh và phân hóa theo mùa.' },
-                            { text: 'Rừng lá rộng và rừng hỗn hợp là cảnh quan đặc trưng ở nhiều nơi thuộc đới ôn hòa.', answer: true, explain: 'Đúng.' },
-                            { text: 'Đới nóng có khí hậu lạnh giá quanh năm, thực vật chủ yếu là đài nguyên.', answer: false, explain: 'Sai. Đó là đặc điểm đới lạnh (Bắc Á).' }
-                        ]
-                    }
-                ],
-                shortAnswers: [
-                    {
-                        tag: 'Địa lí — 0,5đ',
-                        points: 0.5,
-                        q: 'Một vùng có diện tích 2.000 km² và dân số 1.200.000 người. Mật độ dân số là bao nhiêu người/km²? (Nhập số)',
-                        answer: '600',
-                        explain: 'Mật độ dân số = 1.200.000 : 2.000 = 600 người/km².'
-                    },
-                    {
-                        tag: 'Địa lí — 0,5đ',
-                        points: 0.5,
-                        q: 'Tổng thu nhập của địa phương là 360 tỉ đồng, dân số 6 triệu người. Thu nhập bình quân đầu người là bao nhiêu triệu đồng/người/năm? (Nhập số)',
-                        answer: '60',
-                        explain: 'Thu nhập bình quân = 360.000 triệu : 6 triệu = 60 triệu đồng/người/năm.'
-                    }
-                ],
-                fillInBlanksPool: [
-                    {
-                        tag: 'Lịch sử — Điền từ (1,0đ)',
-                        pointsPerBlank: 0.25,
-                        intro: 'Chọn từ trong hộp 8 từ gợi ý bên dưới (bấm vào từ để điền nhanh vào chỗ trống tiếp theo hoặc gõ trực tiếp) để hoàn thành 4 chỗ trống (mỗi chỗ 0,25 điểm):',
-                        wordBank: ['Lý Công Uẩn', 'Thăng Long', 'Đại Việt', 'độc lập, tự chủ', 'Đinh Bộ Lĩnh', 'Hoa Lư', 'Đại Cồ Việt', 'Lê Hoàn'],
-                        parts: [
-                            'Cuối thế kỉ X – đầu thế kỉ XI, nhà Tiền Lê suy yếu. Năm 1009, ',
-                            ' lên ngôi hoàng đế, lập ra nhà Lý, lấy niên hiệu Thuận Thiên. Năm 1010, vua ban Chiếu dời đô, dời kinh đô từ Hoa Lư ra ',
-                            ' (nay là Hà Nội). Nhà Lý đặt tên nước là ',
-                            ', từng bước hoàn thiện bộ máy nhà nước và củng cố nền ',
-                            ' của đất nước.'
-                        ],
-                        answers: [
-                            ['lý công uẩn', 'lý thái tổ', 'ly cong uan', 'ly thai to'],
-                            ['thăng long', 'thang long', 'đại la'],
-                            ['đại việt', 'dai viet'],
-                            ['độc lập', 'tự chủ', 'độc lập tự chủ', 'độc lập, tự chủ', 'thống nhất']
-                        ],
-                        displayAnswers: ['Lý Công Uẩn (Lý Thái Tổ)', 'Thăng Long', 'Đại Việt', 'độc lập, tự chủ']
-                    },
-                    {
-                        tag: 'Lịch sử — Điền từ (1,0đ)',
-                        pointsPerBlank: 0.25,
-                        intro: 'Chọn từ trong hộp 8 từ gợi ý bên dưới (bấm vào từ để điền nhanh vào chỗ trống tiếp theo hoặc gõ trực tiếp) để hoàn thành 4 chỗ trống (mỗi chỗ 0,25 điểm):',
-                        wordBank: ['Phật', 'Văn Miếu', 'Một Cột', 'phong phú', 'Nho', 'Cổ Loa', 'Thiên Mụ', 'đơn điệu'],
-                        parts: [
-                            'Văn hóa thời Lý phát triển đa dạng, mang đậm bản sắc dân tộc. Đạo ',
-                            ' giữ vị trí quan trọng trong đời sống tinh thần. Năm 1070, nhà Lý xây dựng ',
-                            '; năm 1075 mở khoa thi đầu tiên. Nhiều công trình kiến trúc – điêu khắc nổi tiếng được tạo dựng như chùa ',
-                            '. Các lễ hội, trò chơi dân gian và nghệ thuật biểu diễn phản ánh đời sống sinh hoạt ',
-                            ' của cư dân.'
-                        ],
-                        answers: [
-                            ['phật', 'phật giáo', 'phat'],
-                            ['văn miếu', 'van mieu'],
-                            ['một cột', 'mot cot', 'diên hựu', 'phật tích', 'dâu'],
-                            ['phong phú', 'phong phu', 'đặc sắc', 'đa dạng']
-                        ],
-                        displayAnswers: ['Phật (Phật giáo)', 'Văn Miếu', 'Một Cột', 'phong phú / đặc sắc']
-                    }
-                ],
-                essays: [
-                    {
-                        tag: 'Lịch sử (0,5đ)',
-                        points: 0.5,
-                        q: 'Từ truyền thống giữ gìn bản sắc văn hóa dân tộc thời Lý, em hãy nêu 1 việc làm thiết thực của học sinh để bảo tồn di sản văn hóa địa phương.',
-                        concepts: [
-                            { label: 'Hành động bảo vệ/giữ gìn di sản (không xả rác, không vẽ bậy, dọn vệ sinh...)', points: 0.25, synonyms: ['khong xa rac', 'khong ve bay', 'giu gin', 've sinh', 'don dep', 'bao ve', 'cham soc', 'khong khac'] },
-                            { label: 'Tìm hiểu, tuyên truyền hoặc giới thiệu di sản địa phương', points: 0.25, synonyms: ['tim hieu', 'tuyen truyen', 'gioi thieu', 'quang ba', 'tham quan', 'tu hao', 'giu ban sac'] }
-                        ],
-                        reference: '• Không xả rác/khắc vẽ lên di tích, giữ gìn vệ sinh, tìm hiểu và giới thiệu di sản địa phương.'
-                    },
-                    {
-                        tag: 'Địa lí (1,5đ)',
-                        points: 1.5,
-                        q: 'Đọc thông tin: "Nhiều quốc gia châu Âu hiện nay đẩy mạnh sử dụng năng lượng tái tạo, mở rộng khu bảo tồn và xử lí chất thải." Hãy nêu tác động tích cực của việc bảo vệ thiên nhiên ở châu Âu và đề xuất 2 biện pháp phù hợp với học sinh.',
-                        concepts: [
-                            { label: 'Tác động tích cực: giảm ô nhiễm, cải thiện môi trường sống', points: 0.5, synonyms: ['giam o nhiem', 'khong khi sach', 'cai thien moi truong', 'giam khi thai', 'bao ve moi truong', 'xanh sach'] },
-                            { label: 'Tác động tích cực: bảo vệ đa dạng sinh học, phát triển bền vững', points: 0.5, synonyms: ['da dang sinh hoc', 'he sinh thai', 'phat trien ben vung', 'ben vung', 'phuc hoi', 'tai tao', 'tai nguyen'] },
-                            { label: 'Biện pháp phù hợp với học sinh (tiết kiệm điện/nước, phân loại rác, trồng cây...)', points: 0.5, synonyms: ['tiet kiem dien', 'tiet kiem nuoc', 'phan loai rac', 'giam rac nhua', 'han che nhua', 'trong cay', 'tuyen truyen', 'bo rac dung noi'] }
-                        ],
-                        reference: '• Tác động tích cực (1,0đ): Giảm ô nhiễm, phục hồi hệ sinh thái, bảo vệ đa dạng sinh học, phát triển bền vững.\n• Biện pháp cho học sinh (0,5đ): Tiết kiệm điện/nước, phân loại rác/hạn chế nhựa, trồng cây, tuyên truyền.'
                     }
                 ]
             },
@@ -1043,74 +892,7 @@
                 html += `</div>`;
             }
 
-            // III. Trả lời ngắn (Địa lí)
-            if (activeExamData.shortAnswers.length > 0) {
-                html += `
-                    <div class="space-y-4">
-                        <div class="flex items-center justify-between border-b border-slate-200 pb-2">
-                            <h3 class="text-base sm:text-lg font-extrabold text-slate-900">III. Trả lời ngắn (Địa lí)</h3>
-                            <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-sky-50 text-sky-700">${activeExamData.shortAnswers.length} câu — 1,0 điểm</span>
-                        </div>
-                `;
-                activeExamData.shortAnswers.forEach((sa, idx) => {
-                    html += `
-                        <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
-                            <div class="flex items-start justify-between gap-2 mb-3">
-                                <p class="text-sm sm:text-base font-semibold text-slate-900">
-                                    <span class="text-sky-600 font-extrabold">Câu ${idx + 1}.</span> ${sa.q}
-                                </p>
-                                <span class="shrink-0 text-[11px] font-bold px-2 py-0.5 rounded-md bg-sky-50 text-sky-700">${sa.tag}</span>
-                            </div>
-                            <input type="text" id="sa-${idx}" placeholder="Nhập đáp án số..." class="w-full sm:w-56 px-4 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-indigo-500 text-sm font-semibold">
-                        </div>
-                    `;
-                });
-                html += `</div>`;
-            }
-
-            // IV. Điền từ vào chỗ trống (có hộp 8 từ gợi ý)
-            if (activeExamData.fillInBlanks) {
-                const fib = activeExamData.fillInBlanks;
-                const wordBankHtml = (fib.shuffledWordBank && fib.shuffledWordBank.length > 0)
-                    ? `
-                        <div class="mb-4 p-4 rounded-xl bg-amber-50/80 border border-amber-200">
-                            <p class="text-xs font-bold text-amber-900 uppercase tracking-wider mb-2.5">
-                                Hộp từ gợi ý (8 từ — bấm vào từ để điền nhanh vào chỗ trống tiếp theo):
-                            </p>
-                            <div class="flex flex-wrap gap-2">
-                                ${fib.shuffledWordBank.map(word => `
-                                    <button type="button" onclick="fillNextBlank('${word.replace(/'/g, "\\'")}')" class="px-3 py-1.5 rounded-lg bg-white border border-amber-300 hover:bg-amber-100 text-amber-950 text-sm font-semibold shadow-sm transition active:scale-95">
-                                        ${word}
-                                    </button>
-                                `).join('')}
-                            </div>
-                        </div>
-                    `
-                    : '';
-
-                let sentenceHtml = '';
-                fib.parts.forEach((part, idx) => {
-                    sentenceHtml += part;
-                    if (idx < fib.answers.length) {
-                        sentenceHtml += `<input type="text" id="fib-${idx}" placeholder="Chỗ trống (${idx + 1})" class="inline-block w-36 sm:w-44 mx-1 my-1 px-2.5 py-1 rounded-lg border border-indigo-300 bg-indigo-50/40 focus:outline-none focus:ring-2 focus:ring-indigo-500 text-sm font-semibold text-indigo-900">`;
-                    }
-                });
-
-                html += `
-                    <div class="space-y-4">
-                        <div class="flex items-center justify-between border-b border-slate-200 pb-2">
-                            <h3 class="text-base sm:text-lg font-extrabold text-slate-900">IV. Điền từ vào chỗ trống (Lịch sử)</h3>
-                            <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-amber-50 text-amber-700">${fib.tag}</span>
-                        </div>
-                        <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
-                            <p class="text-sm text-slate-600 mb-3 font-medium">${fib.intro}</p>
-                            ${wordBankHtml}
-                            <div class="text-sm sm:text-base leading-loose text-slate-800">${sentenceHtml}</div>
-                        </div>
-                    </div>
-                `;
-            }
-
+    
             // V. Tự luận
             if (activeExamData.essays.length > 0) {
                 html += `
@@ -1524,35 +1306,6 @@
                 html += `</div>`;
             }
 
-            // Phân tích Trả lời ngắn
-            if (saResults.length > 0) {
-                html += `<div class="space-y-3"><h3 class="text-lg font-extrabold text-slate-900 border-b border-slate-200 pb-2">Phân tích — Trả lời ngắn</h3>`;
-                saResults.forEach((sa, idx) => {
-                    html += `
-                        <div class="bg-white rounded-2xl p-4 border ${sa.isCorrect ? 'border-emerald-200' : 'border-rose-200'} shadow-sm text-xs sm:text-sm">
-                            <p class="font-bold text-slate-900 mb-1">Câu ${idx + 1}. ${sa.q}</p>
-                            <p>Bạn nhập: <strong class="${sa.isCorrect ? 'text-emerald-700' : 'text-rose-700'}">${sa.userVal || '(Bỏ trống)'}</strong> • Đáp án đúng: <strong class="text-emerald-700">${sa.answer}</strong></p>
-                            <p class="text-slate-600 mt-1">💡 ${sa.explain}</p>
-                        </div>
-                    `;
-                });
-                html += `</div>`;
-            }
-
-            // Phân tích Điền từ
-            if (fibResults) {
-                html += `<div class="space-y-3"><h3 class="text-lg font-extrabold text-slate-900 border-b border-slate-200 pb-2">Phân tích — Điền từ vào chỗ trống</h3>
-                    <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs sm:text-sm">
-                        ${fibResults.map(f => `
-                            <div class="p-3 rounded-xl border ${f.isCorrect ? 'bg-emerald-50 border-emerald-200' : 'bg-rose-50 border-rose-200'}">
-                                <p class="font-bold">Chỗ trống (${f.index}) — ${f.isCorrect ? '✓ Đúng' : '✕ Chưa đúng'}</p>
-                                <p>Bạn điền: <strong>${f.userVal || '(Bỏ trống)'}</strong></p>
-                                <p>Đáp án: <strong class="text-emerald-700">${f.displayAnswer}</strong></p>
-                            </div>
-                        `).join('')}
-                    </div>
-                </div>`;
-            }
 
             // Phân tích Tự luận
             if (essayResults.length > 0) {
@@ -1615,10 +1368,11 @@
   font-family: system-ui, -apple-system, sans-serif;
 ">
   <!-- Nếu index.html của bạn ĐÃ CÓ sẵn các nút LS&ĐL, Công nghệ thì giữ nguyên của bạn và chỉ thêm nút Tự luận sinh bên dưới -->
-  <button type="button" class="nav-tab-btn" data-tab="lsdl" style="padding:8px 14px;border:1px solid #cbd5e1;border-radius:8px;background:#f8fafc;color:#0f172a;font-weight:600;cursor:pointer;">LS&ĐL</button>
-  <button type="button" class="nav-tab-btn" data-tab="cong-nghe" style="padding:8px 14px;border:1px solid #cbd5e1;border-radius:8px;background:#f8fafc;color:#0f172a;font-weight:600;cursor:pointer;">Công nghệ</button>
-  <button type="button" class="nav-tab-btn" data-tab="tu-luan-sinh" id="tab-tu-luan-sinh" style="padding:8px 14px;border:1px solid #0d9488;border-radius:8px;background:#0d9488;color:#ffffff;font-weight:700;cursor:pointer;">Tự luận sinh</button>
-</nav>
+         <button type="button" onclick="selectSubject('tu-luan-sinh')" id="tab-tu-luan-sinh" class="subject-tab shrink-0 px-4 py-2 rounded-xl text-sm font-semibold transition flex items-center gap-2 border">
+                    <span>🌍</span>
+                    <span>Tự luận sinh</span>
+                    <span class="text-[11px] px-1.5 py-0.5 rounded-md bg-white/70 font-bold">60'</span>
+                </button>
 
 <section id="khung-tu-luan-sinh" aria-label="Tự luận sinh" style="display: none;">
   <div id="tu-luan-sinh-app"></div>
