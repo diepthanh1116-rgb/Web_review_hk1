@@ -569,15 +569,33 @@ function submitLsDlExam() {
         return { ...sa, raw, ok };
     });
 
-    let fibScore = 0;
-    const fibRes = ex.fib.answers.map((ansList, idx) => {
-        const raw = (document.getElementById(`lsdl-fib-${idx}`)?.value || '').trim();
-        const normVal = normalizeText(raw);
-        const ok = normVal !== '' && ansList.some(a => normVal === normalizeText(a));
-        if (ok) fibScore += 0.25;
-        return { raw, display: ex.fib.displayAnswers[idx], ok };
-    });
+ let fibScore = 0;
 
+const fibRes = ex.fib.answers.map((ansList, idx) => {
+    const input = document.getElementById(`lsdl-fib-${idx}`);
+    const raw = String(input?.value ?? '').trim();
+
+    const normalize = value =>
+        String(value)
+            .normalize('NFC')
+            .trim()
+            .toLowerCase()
+            .replace(/\s+/g, '');
+
+    const normVal = normalize(raw);
+
+    const ok = ansList.some(answer =>
+        normVal === normalize(answer)
+    );
+
+    if (ok) fibScore += 0.25;
+
+    return {
+        raw,
+        display: ex.fib.displayAnswers[idx],
+        ok
+    };
+});
     const appRaw = document.getElementById('lsdl-app-ls')?.value || '';
     const appNorm = normalizeText(appRaw);
     const appScore = appNorm.length >= 10 && ex.fib.appKeywords.some(k => appNorm.includes(k)) ? 0.5 : (appNorm.length >= 15 ? 0.25 : 0);
