@@ -15,7 +15,7 @@ const LSDL_HISTORY_MCQ = [
     { tag: 'LS • Lào', q: 'Năm 1353, Pha Ngừm thống nhất các bộ tộc Lào và đặt tên nước là gì?', options: ['Chân Lạp.', 'Pa-gan.', 'Cham-pa.', 'Lan Xang.'], answer: 3, explain: 'Lan Xang có nghĩa là "Triệu Voi" — vương quốc thống nhất đầu tiên của người Lào.' },
     { tag: 'LS • Lào', q: 'Chữ viết của Lào cùng dạng với chữ viết của nước nào?', options: ['Cam-pu-chia và Việt Nam.', 'Thái Lan và Mi-an-ma.', 'Cam-pu-chia và Mi-an-ma.', 'Ấn Độ và Trung Quốc.'], answer: 2, explain: 'Chữ viết Lào được sáng tạo dựa trên chữ viết Ấn Độ cổ, cùng dạng với chữ viết của Cam-pu-chia và Mi-an-ma.' },
     { tag: 'LS • Lào', q: 'Văn hóa Lào chịu ảnh hưởng sâu sắc của nền văn hóa nào?', options: ['Văn hóa Ấn Độ.', 'Văn hóa Thái.', 'Văn hóa Khơ-me.', 'Văn hóa Trung Quốc.'], answer: 0, explain: 'Văn hóa Lào chịu ảnh hưởng sâu sắc của văn hóa Ấn Độ (tôn giáo, chữ viết, kiến trúc).' },
-    { tag: 'LS • Lào', q: 'Điểm khác biệt nổi bật về chính sách đối ngoại của Lào so với Cam-pu-chia là:', options: ['thường giữ quan hệ hòa hiếu với các nước láng giềng.', 'thần phục vương quốc Xiêm.', 'đẩy mạnh bành trướng xâm lược bên ngoài.', 'không giao lưu với các nước khác.'], answer: 0, explain: 'Vương quốc Lan Xang luôn chú trọng giữ quan hệ hòa hiếu với các nước láng giềng.' },
+    { tag: 'LS • Lào', q: 'Điểm khác biệt nổi bật về chính sách đối ngoại của Lào so với Cam-pu-chia là:', options: ['thường giữ quan hệ hòa hiếu với các nước láng giềng.', 'thần phục vương quốc Xiêm.', 'đẩy mạnh bành trướng xâm lược bên ngoài.', 'không gây chiến tranh xâm lược các nước khác.'], answer: 0, explain: 'SGK: Lan Xang chú ý giữ quan hệ hòa hiếu với láng giềng, đồng thời cương quyết chống xâm lược.' },
     { tag: 'LS • Cam-pu-chia', q: 'Công trình kiến trúc tiêu biểu của người Cam-pu-chia thời phong kiến là:', options: ['Thạt Luổng.', 'Thánh địa Mỹ Sơn.', 'Đền Ăng-co Vát.', 'Đại bảo tháp San-chi.'], answer: 2, explain: 'Đền Ăng-co Vát là kiệt tác kiến trúc tiêu biểu của vương quốc Cam-pu-chia thời kì Ăng-co.' },
     { tag: 'LS • Cam-pu-chia', q: 'Các vị vua của vương quốc Cam-pu-chia không ngừng mở rộng quyền lực vào thời kì nào?', options: ['Thời kì vàng.', 'Thời kì Ăng-co.', 'Thời kì hoàng kim.', 'Thời kì Phnôm Pênh.'], answer: 1, explain: 'Thời kì Ăng-co (802–1432) là giai đoạn phát triển rực rỡ nhất của Cam-pu-chia.' },
     { tag: 'LS • Cam-pu-chia', q: 'Từ cuối thế kỉ XIII, Cam-pu-chia bắt đầu suy yếu do:', options: ['bị quân Mông – Nguyên nhiều lần tấn công.', 'liên tục bị người Thái tấn công và cướp phá.', 'thực dân Pháp xâm chiếm.', 'quân đội Miến Điện xâm chiếm.'], answer: 1, explain: 'Cuối thế kỉ XIII, vương quốc Cam-pu-chia suy yếu dần do sự tấn công liên tục của người Thái.' },
@@ -49,125 +49,9 @@ const LSDL_GEO_MCQ = [
     { tag: 'ĐL • Châu Á', q: 'Khu vực nào dưới đây KHÔNG có gió mùa hoạt động?', options: ['Đông Á.', 'Nam Á.', 'Đông Nam Á.', 'Bắc Á.'], answer: 3, explain: 'Bắc Á nằm ở vĩ độ cao, có khí hậu ôn đới lục địa lạnh giá, không có gió mùa hoạt động.' },
     { tag: 'ĐL • Châu Á', q: 'Đặc điểm của các kiểu khí hậu lục địa ở châu Á là:', options: ['mùa đông lạnh và ẩm, mùa hạ nóng và khô.', 'mùa đông lạnh và khô, mùa hạ nóng và khô.', 'mùa đông lạnh và khô, mùa hạ nóng và ẩm.', 'mùa đông lạnh và ẩm, mùa hạ nóng và ẩm.'], answer: 1, explain: 'Khí hậu lục địa châu Á mang tính chất khô hạn: mùa đông lạnh và khô, mùa hạ nóng và khô.' },
     { tag: 'ĐL • Châu Á', q: 'Ý nào sau đây KHÔNG đúng với đặc điểm dân cư châu Á?', options: ['Số dân đông nhất trong các châu lục.', 'Tỉ lệ gia tăng dân số có xu hướng giảm.', 'Châu Á có cơ cấu dân số già.', 'Cư dân châu Á thuộc nhiều chủng tộc.'], answer: 2, explain: 'Châu Á có cơ cấu dân số trẻ (đang có xu hướng già hóa), không phải cơ cấu dân số già.' },
-    { tag: 'ĐL • Châu Á', q: 'Ý nào KHÔNG phải tác động của đặc điểm dân số đến kinh tế - xã hội châu Á?', options: ['Thị trường tiêu thụ rộng lớn.', 'Cung cấp nguồn lao động dồi dào.', 'Tạo áp lực về giải quyết việc làm.', 'Chất lượng nguồn lao động tự nhiên được nâng cao.'], answer: 3, explain: 'Dân số đông tự thân không làm chất lượng lao động tự nâng cao mà cần đầu tư giáo dục, đào tạo.' },
+    { tag: 'ĐL • Châu Á', q: 'Ý nào KHÔNG phải tác động của đặc điểm dân số đến kinh tế - xã hội châu Á?', options: ['Thị trường tiêu thụ rộng lớn.', 'Cung cấp nguồn lao động dồi dào.', 'Tạo áp lực về giải quyết việc làm.', 'Chất lượng nguồn lao động được nâng cao.'], answer: 3, explain: 'Dân số đông tự thân không làm chất lượng lao động tự nâng cao mà cần đầu tư giáo dục, đào tạo.' },
     { tag: 'ĐL • Châu Á', q: 'Vùng có dân cư tập trung đông ở châu Á là:', options: ['Nam Á.', 'Bắc Á.', 'Trung Á.', 'Tây Á.'], answer: 0, explain: 'Nam Á, Đông Nam Á và phía đông của Đông Á là những vùng dân cư tập trung rất đông.' },
     { tag: 'ĐL • Châu Á', q: 'Vùng có dân cư thưa thớt ở châu Á là:', options: ['Nam Á.', 'Trung Á.', 'Đông Nam Á.', 'phía đông của Đông Á.'], answer: 1, explain: 'Trung Á, Bắc Á và Tây Á có điều kiện tự nhiên khắc nghiệt nên dân cư thưa thớt.' }
-];
-
-const LSDL_TF_LS = [
-    {
-        title: 'Về tình hình đất nước thời Ngô:',
-        items: [
-            { text: 'Ngô Quyền xưng vương, bỏ chức Tiết độ sứ và chọn Cổ Loa làm kinh đô.', answer: true, explain: 'Đúng. Năm 939, Ngô Quyền xưng vương, đóng đô ở Cổ Loa.' },
-            { text: 'Ngô Quyền xây dựng mô hình nhà nước theo thể chế cộng hòa quý tộc.', answer: false, explain: 'Sai. Ngô Quyền xây dựng thể chế quân chủ chuyên chế.' },
-            { text: 'Việc làm của Ngô Quyền thể hiện ý thức độc lập, tự chủ của dân tộc.', answer: true, explain: 'Đúng.' },
-            { text: 'Sau khi Ngô Quyền mất, đất nước lập tức bước vào thời kì thịnh trị kéo dài.', answer: false, explain: 'Sai. Sau khi Ngô Quyền mất, triều đình suy yếu và rơi vào loạn 12 sứ quân.' }
-        ]
-    },
-    {
-        title: 'Về tình hình đất nước thời Tiền Lê:',
-        items: [
-            { text: 'Cả nước được chia thành 12 đạo.', answer: false, explain: 'Sai. Thời Tiền Lê chia cả nước thành 10 đạo.' },
-            { text: 'Bộ máy chính quyền trung ương tổ chức theo mô hình quân chủ chuyên chế.', answer: true, explain: 'Đúng.' },
-            { text: 'Quân đội được xây dựng gồm hai bộ phận: cấm quân và quân địa phương.', answer: true, explain: 'Đúng.' },
-            { text: 'Thực hiện chính sách thần phục nhà Tống.', answer: false, explain: 'Sai. Nhà Tiền Lê giữ vững độc lập, đánh bại quân Tống năm 981 và giữ quan hệ bang giao bình đẳng.' }
-        ]
-    },
-    {
-        title: 'Về nước Đại Cồ Việt thời Đinh:',
-        items: [
-            { text: 'Năm 968, Đinh Bộ Lĩnh lên ngôi hoàng đế, đặt tên nước là Đại Cồ Việt.', answer: true, explain: 'Đúng.' },
-            { text: 'Kinh đô nhà Đinh được đóng tại Cổ Loa (Hà Nội).', answer: false, explain: 'Sai. Kinh đô nhà Đinh đặt tại Hoa Lư (Ninh Bình).' },
-            { text: 'Đinh Bộ Lĩnh có công dẹp yên loạn 12 sứ quân, thống nhất đất nước.', answer: true, explain: 'Đúng.' },
-            { text: 'Tên nước "Đại Cồ Việt" thể hiện tinh thần tự tôn dân tộc.', answer: true, explain: 'Đúng.' }
-        ]
-    },
-    {
-        title: 'Về cuộc kháng chiến chống Tống của nhà Tiền Lê:',
-        items: [
-            { text: 'Trận đánh lớn nhất trong cuộc kháng chiến chống Tống là trận Bạch Đằng.', answer: true, explain: 'Đúng.' },
-            { text: 'Lê Hoàn trực tiếp lãnh đạo quân dân đánh bại quân xâm lược nhà Tống.', answer: true, explain: 'Đúng.' },
-            { text: 'Sau chiến thắng, Lê Hoàn sai sứ trao trả tù binh để thể hiện thiện chí hòa bình.', answer: true, explain: 'Đúng.' },
-            { text: 'Hành động trao trả tù binh thể hiện sự nhu nhược trong ngoại giao.', answer: false, explain: 'Sai. Điều đó thể hiện tinh thần nhân đạo và thiện chí hòa bình.' }
-        ]
-    }
-];
-
-const LSDL_TF_GEO = [
-    {
-        title: 'Về đặc điểm đới thiên nhiên nóng ở châu Á:',
-        items: [
-            { text: 'Phân bố chủ yếu ở khu vực Đông Nam Á và Nam Á.', answer: true, explain: 'Đúng.' },
-            { text: 'Khí hậu nóng quanh năm, lượng mưa lớn ở khu vực chịu ảnh hưởng của gió mùa.', answer: true, explain: 'Đúng.' },
-            { text: 'Thảm thực vật điển hình là rừng lá kim (taiga).', answer: false, explain: 'Sai. Rừng lá kim (taiga) thuộc đới ôn hòa.' },
-            { text: 'Thiên nhiên tạo điều kiện thuận lợi cho phát triển nông nghiệp nhiệt đới.', answer: true, explain: 'Đúng.' }
-        ]
-    },
-    {
-        title: 'Về đặc điểm đới thiên nhiên ôn hòa ở châu Á:',
-        items: [
-            { text: 'Phân bố rộng lớn ở khu vực Bắc Á, Đông Á và Trung Á.', answer: true, explain: 'Đúng.' },
-            { text: 'Mùa đông thường lạnh, có tuyết rơi ở nhiều nơi.', answer: true, explain: 'Đúng.' },
-            { text: 'Rừng lá kim (taiga) chiếm diện tích lớn ở phía bắc.', answer: true, explain: 'Đúng.' },
-            { text: 'Hoàn toàn không có động vật sinh sống do khí hậu khắc nghiệt.', answer: false, explain: 'Sai. Đới ôn hòa vẫn có nhiều loài động vật thích nghi tốt.' }
-        ]
-    }
-];
-
-const LSDL_SHORT_ANSWERS = [
-    [
-        { q: 'Diện tích châu Á (44,4 triệu km²) gấp khoảng bao nhiêu lần diện tích châu Âu (10,5 triệu km²)? (làm tròn 1 chữ số thập phân)', answer: ['4.2', '4,2', '4.2 lần', '4,2 lần'], display: '4,2', explain: '44,4 : 10,5 ≈ 4,2 lần.' },
-        { q: 'Diện tích châu Á lớn hơn diện tích châu Âu bao nhiêu triệu km²?', answer: ['33.9', '33,9'], display: '33,9', explain: '44,4 − 10,5 = 33,9 triệu km².' },
-        { q: 'Một quốc gia có dân số 90 triệu người và diện tích 0,3 triệu km², mật độ dân số là bao nhiêu người/km²?', answer: ['300'], display: '300', explain: '90 000 000 : 300 000 = 300 người/km².' },
-        { q: 'Một quốc gia có GDP 400 tỉ USD và dân số 100 triệu người, thu nhập bình quân đầu người là bao nhiêu USD/người?', answer: ['4000', '4 000', '4.000'], display: '4000', explain: '400 000 000 000 : 100 000 000 = 4 000 USD/người.' }
-    ],
-    [
-        { q: 'Diện tích châu Á (44,4 triệu km²) gấp khoảng bao nhiêu lần diện tích châu Phi (30,3 triệu km²)? (làm tròn 1 chữ số thập phân)', answer: ['1.5', '1,5'], display: '1,5', explain: '44,4 : 30,3 ≈ 1,5 lần.' },
-        { q: 'Diện tích châu Á lớn hơn diện tích châu Phi bao nhiêu triệu km²?', answer: ['14.1', '14,1'], display: '14,1', explain: '44,4 − 30,3 = 14,1 triệu km².' },
-        { q: 'Một vùng có diện tích 200 000 km² và dân số 40 triệu người, mật độ dân số là bao nhiêu người/km²?', answer: ['200'], display: '200', explain: '40 000 000 : 200 000 = 200 người/km².' },
-        { q: 'Một quốc gia có GDP 600 tỉ USD và dân số 50 triệu người, thu nhập bình quân đầu người là bao nhiêu USD/người?', answer: ['12000', '12 000', '12.000'], display: '12000', explain: '600 000 000 000 : 50 000 000 = 12 000 USD/người.' }
-    ],
-    [
-        { q: 'Diện tích châu Á (44,4 triệu km²) lớn hơn châu Mỹ (42,0 triệu km²) bao nhiêu triệu km²?', answer: ['2.4', '2,4'], display: '2,4', explain: '44,4 − 42,0 = 2,4 triệu km².' },
-        { q: 'Diện tích châu Mỹ (42,0 triệu km²) gấp đúng bao nhiêu lần diện tích châu Âu (10,5 triệu km²)?', answer: ['4', '4.0', '4,0'], display: '4', explain: '42,0 : 10,5 = 4 lần.' },
-        { q: 'Một tỉnh có dân số 1,5 triệu người và diện tích 5 000 km², mật độ dân số là bao nhiêu người/km²?', answer: ['300'], display: '300', explain: '1 500 000 : 5 000 = 300 người/km².' },
-        { q: 'Một nước có GDP 900 tỉ USD và dân số 30 triệu người, thu nhập bình quân đầu người là bao nhiêu USD/người?', answer: ['30000', '30 000', '30.000'], display: '30000', explain: '900 000 000 000 : 30 000 000 = 30 000 USD/người.' }
-    ]
-];
-
-const LSDL_FIB_POOL = [
-    {
-        title: 'Sự thành lập nhà Lý và việc dời đô về Thăng Long',
-        wordBank: ['1009', '1010', 'Lý', 'Trần', 'Đại La', 'Hoa Lư', 'Thăng Long', 'Cổ Loa'],
-        textParts: [
-            'Sau khi vua Lê Ngọa Triều mất, triều đình suy yếu, các quan lại đã tôn Điện tiền chỉ huy sứ Lý Công Uẩn lên ngôi vua vào năm ',
-            ', lập ra nhà ',
-            '. Nhận thấy kinh đô cũ chật hẹp, không thuận lợi cho sự phát triển lâu dài, năm 1010 ông quyết định ban Chiếu dời đô từ Hoa Lư về thành ',
-            ' và đổi tên là ',
-            ', mở ra thời kì phát triển phồn thịnh của đất nước Đại Việt.'
-        ],
-        answers: [['1009'], ['ly'], ['dai la'], ['thang long']],
-        displayAnswers: ['1009', 'Lý', 'Đại La', 'Thăng Long'],
-        appQ: 'Từ việc vua Lý Công Uẩn ban Chiếu dời đô về Thăng Long (1010), em rút ra bài học gì về tầm nhìn và sự chuẩn bị cho tương lai trong học tập?',
-        appKeywords: ['tam nhin', 'chuan bi', 'phat trien', 'tuong lai', 'ke hoach', 'chu dong', 'kien tri', 'no luc'],
-        appModel: 'Gợi ý: Cần có tầm nhìn xa, biết lựa chọn môi trường và phương pháp học tập phù hợp, lập kế hoạch rõ ràng để phát triển bản thân bền vững.'
-    },
-    {
-        title: 'Văn hóa và giáo dục thời Lý',
-        wordBank: ['Lý Thánh Tông', 'Lý Thái Tổ', 'Văn Miếu', 'Quốc Tử Giám', 'Phật', 'Nho', 'Một Cột', 'Bút Tháp'],
-        textParts: [
-            'Dưới thời nhà Lý, giáo dục và văn hóa rất được coi trọng. Năm 1070, vua ',
-            ' cho xây dựng ',
-            ' ở kinh thành Thăng Long để thờ Khổng Tử và các bậc hiền triết. Đồng thời, ',
-            ' giáo rất phát triển và được xem là chỗ dựa tinh thần của nhân dân; nhiều ngôi chùa có kiến trúc độc đáo được xây dựng, tiêu biểu nhất là chùa ',
-            '.'
-        ],
-        answers: [['ly thanh tong'], ['van mieu'], ['phat'], ['mot cot']],
-        displayAnswers: ['Lý Thánh Tông', 'Văn Miếu', 'Phật', 'Một Cột'],
-        appQ: 'Từ việc nhà Lý xây dựng Văn Miếu (1070) để đề cao học tập và nhân tài, em rút ra bài học gì cho bản thân hôm nay?',
-        appKeywords: ['hoc tap', 'nhan tai', 'kien thuc', 'ren luyen', 'co gang', 'cham chi', 'hieu hoc', 'tu giac'],
-        appModel: 'Gợi ý: Bản thân cần phát huy truyền thống hiếu học, chăm chỉ rèn luyện kiến thức và đạo đức để trở thành người có ích cho đất nước.'
-    }
 ];
 
 const LSDL_GEO_ESSAY_POOL = [
@@ -194,29 +78,128 @@ function lsdlShuffleArray(arr) {
     return copy;
 }
 
-function buildLsDl20Exams() {
-    const list = [];
-    for (let i = 0; i < 20; i++) {
-        const lsPick = [];
-        for (let j = 0; j < 6; j++) lsPick.push(LSDL_HISTORY_MCQ[(i * 3 + j) % LSDL_HISTORY_MCQ.length]);
-        const geoPick = [];
-        for (let j = 0; j < 6; j++) geoPick.push(LSDL_GEO_MCQ[(i * 3 + j) % LSDL_GEO_MCQ.length]);
-        const tfLs1 = LSDL_TF_LS[i % LSDL_TF_LS.length];
-        const tfLs2 = LSDL_TF_LS[(i + 1) % LSDL_TF_LS.length];
-        const tfGeo = LSDL_TF_GEO[i % LSDL_TF_GEO.length];
-        const sa = LSDL_SHORT_ANSWERS[i % LSDL_SHORT_ANSWERS.length];
-        const fib = LSDL_FIB_POOL[i % LSDL_FIB_POOL.length];
-        const geoEssay = LSDL_GEO_ESSAY_POOL[i % LSDL_GEO_ESSAY_POOL.length];
-        list.push({
-            num: i + 1,
-            mcq: [...lsPick, ...geoPick],
-            trueFalse: [tfLs1, tfLs2, tfGeo],
-            shortAnswers: sa,
-            fib: { ...fib, shuffledBank: lsdlShuffleArray(fib.wordBank) },
-            geoEssay
-        });
+// ===== NGÂN HÀNG BỔ SUNG =====
+function lsdlTF(title, rows) {
+    return { title, items: rows.map(([text, answer, note]) => ({ text, answer, explain: (answer ? 'Đúng. ' : 'Sai. ') + (note || '') })) };
+}
+function lsdlEssay(source, q1, k1, m1, q2, k2, m2) {
+    return { source, q1, q1Keys: k1.split('|'), q1Model: m1, q2, q2Keys: k2.split('|'), q2Model: 'Gợi ý: ' + m2 };
+}
+LSDL_GEO_ESSAY_POOL.push(
+    lsdlEssay('Nhiều nước châu Âu phát triển điện gió, điện mặt trời, thủy điện, hỗ trợ chuyển sang năng lượng sạch và đóng dần nhà máy điện than. Khí nhà kính giảm, không khí nhiều thành phố được cải thiện.', 'Châu Âu làm gì để giảm phụ thuộc nhiên liệu hóa thạch? Kết quả?', 'dien gio|mat troi|thuy dien|nang luong sach|than|khi thai|khong khi', 'Phát triển năng lượng tái tạo, đóng nhà máy điện than; khí thải giảm, không khí tốt hơn.', 'Nêu 2 việc học sinh có thể làm để bảo vệ không khí.', 'xe dap|di bo|xe buyt|trong cay|tiet kiem|khong dot rac', 'Đi bộ, xe đạp, xe buýt; trồng cây; tiết kiệm điện.'),
+    lsdlEssay('Sông Đa-nuýp, Rai-nơ chảy qua nhiều nước. Các nước ven sông kí hiệp định quản lí nước thải, xây nhà máy xử lí và tuyên truyền tiết kiệm nước.', 'Các nước châu Âu hợp tác làm gì để bảo vệ nước ngọt?', 'hiep dinh|hop tac|nuoc thai|xu li|tuyen truyen|tiet kiem', 'Kí hiệp định, kiểm soát và xử lí nước thải, tuyên truyền tiết kiệm nước.', 'Nêu 2 giải pháp giữ nguồn nước sạch ở địa phương.', 'khong xa rac|xu li|tiet kiem|tuyen truyen|don ve sinh', 'Không xả rác xuống sông, xử lí nước thải, tiết kiệm nước.'),
+    lsdlEssay('Đa dạng sinh học châu Âu từng bị đe dọa do khai thác gỗ, mở rộng nông nghiệp và đô thị. Nay nhiều vườn quốc gia, khu bảo tồn cấm săn bắt và phá rừng trái phép.', 'Châu Âu đã làm gì để bảo vệ đa dạng sinh học?', 'vuon quoc gia|bao ton|du tru|cam san bat|cam|rung', 'Lập vườn quốc gia, khu bảo tồn; cấm săn bắt, phá rừng.', 'Nêu 2 giải pháp bảo vệ rừng, động vật hoang dã ở Việt Nam.', 'trong cay|trong rung|khong san bat|khong mua|tuyen truyen|bao ton', 'Trồng rừng, không mua bán động vật hoang dã.'),
+    lsdlEssay('Châu Âu khuyến khích dùng giao thông công cộng, xe đạp và xe điện để giảm khí nhà kính ở đô thị.', 'Nêu các biện pháp giao thông xanh ở châu Âu.', 'cong cong|xe dap|xe dien', 'Giao thông công cộng, xe đạp, xe điện.', 'Đề xuất 2 giải pháp giảm ô nhiễm không khí ở thành phố lớn.', 'trong cay|xe buyt|metro|xe dap|khong dot rac|loc bui', 'Trồng cây, mở rộng xe buýt và metro, cấm đốt rác.'),
+    lsdlEssay('Rừng ở châu Âu đang phục hồi nhờ trồng mới và quản lí khai thác bền vững, giúp hấp thụ CO2.', 'Vì sao rừng châu Âu được phục hồi? Lợi ích là gì?', 'trong|quan li|khai thac|ben vung|co2|hap thu', 'Nhờ trồng mới và khai thác bền vững; rừng hấp thụ CO2.', 'Nêu 2 việc em làm để bảo vệ cây xanh.', 'trong cay|cham soc|tuoi|khong be|tuyen truyen', 'Trồng và chăm sóc cây, không bẻ cành.'),
+    lsdlEssay('Châu Âu áp thuế các-bon với ngành phát thải lớn để khuyến khích công nghệ sạch.', 'Mục đích của thuế các-bon là gì?', 'giam|phat thai|khi thai|cong nghe sach|bien doi khi hau', 'Giảm phát thải, thúc đẩy công nghệ sạch.', 'Nêu 2 cách tiết kiệm năng lượng ở gia đình.', 'tat den|tat|tiet kiem dien|anh sang tu nhien|rut phich|dieu hoa', 'Tắt thiết bị khi không dùng, tận dụng ánh sáng tự nhiên.'),
+    lsdlEssay('Châu Âu khuyến khích tái chế và hạn chế nhựa dùng một lần để giảm ô nhiễm đại dương.', 'Nêu biện pháp giảm rác nhựa của châu Âu và mục đích.', 'tai che|han che|mot lan|dai duong|o nhiem', 'Tái chế, hạn chế nhựa một lần để giảm ô nhiễm đại dương.', 'Nêu 2 giải pháp hạn chế rác nhựa ở trường.', 'binh nuoc|phan loai|tai che|tui vai|khong dung|han che', 'Mang bình nước cá nhân, phân loại rác.'),
+    lsdlEssay('Nông nghiệp sinh thái ở châu Âu giúp giảm phân hóa học, thuốc trừ sâu và bảo vệ độ phì của đất.', 'Lợi ích của nông nghiệp sinh thái là gì?', 'phan|hoa hoc|thuoc tru sau|do phi|dat|moi truong', 'Giảm hóa chất, giữ độ phì của đất.', 'Đề xuất 2 giải pháp bảo vệ đất nông nghiệp.', 'huu co|luan canh|xoi mon|trong cay|han che', 'Bón phân hữu cơ, luân canh.'),
+    lsdlEssay('Biến đổi khí hậu gây nắng nóng cực đoan và hạn hán vào mùa hè ở châu Âu, ảnh hưởng lớn đến nông nghiệp.', 'Biến đổi khí hậu gây hệ quả gì ở châu Âu?', 'nang nong|han han|nong nghiep|mua he', 'Nắng nóng cực đoan, hạn hán, ảnh hưởng nông nghiệp.', 'Nêu 2 giải pháp ứng phó hạn hán, nắng nóng.', 'tiet kiem nuoc|tru nuoc|trong cay|giong chiu han|tuoi', 'Trữ và tiết kiệm nước, trồng cây, dùng giống chịu hạn.')
+);
+
+// ===== ĐÚNG/SAI: đúng phạm vi đề cương. {đúng|sai} =====
+const LSDL_TF_LS_GROUPS = [
+['Thời Ngô', 'Ngô Quyền xưng vương năm {939|968}', 'Kinh đô đặt ở {Cổ Loa|Hoa Lư}', 'Ngô Quyền {bỏ|giữ nguyên} chức Tiết độ sứ', 'Sau khi Ngô Quyền mất, đất nước {rối loạn|thịnh trị}', 'Ngô Quyền xây dựng chính quyền theo thể chế {quân chủ|cộng hòa}', 'Việc xưng vương thể hiện ý thức {độc lập, tự chủ|lệ thuộc phương Bắc}', 'Đứng đầu triều đình là {vua|Tiết độ sứ}', 'Ngô Quyền mất năm {944|981}'],
+['Thời Đinh', 'Đinh Bộ Lĩnh dẹp yên {12 sứ quân|quân Tống}', 'Tên nước là {Đại Cồ Việt|Đại Việt}', 'Kinh đô nhà Đinh là {Hoa Lư|Thăng Long}', 'Đinh Bộ Lĩnh lên ngôi hoàng đế năm {968|939}', 'Đinh Bộ Lĩnh gây dựng căn cứ ở {Hoa Lư|Lam Sơn}', 'Việc dẹp loạn đã {thống nhất|chia cắt} đất nước', 'Vua Đinh {đặt niên hiệu Thái Bình|chỉ xưng Tiết độ sứ}', 'Nhà Đinh {cho đúc tiền riêng|chỉ dùng tiền nhà Tống}'],
+['Tổ chức nhà nước thời Tiền Lê', 'Người lập ra nhà Tiền Lê là {Lê Hoàn|Đinh Toàn}', 'Cả nước được chia thành {10 đạo|12 đạo}', 'Quân đội gồm {cấm quân và quân địa phương|chỉ có cấm quân}', 'Chính quyền trung ương theo mô hình quân chủ {chuyên chế|lập hiến}', 'Kinh đô đặt ở {Hoa Lư|Cổ Loa}', 'Vua Lê Đại Hành {tổ chức|bãi bỏ} lễ cày tịch điền', 'Nhà nước {chú trọng|bỏ mặc} việc đào vét kênh mương', 'Nhiều nhà sư {được trọng dụng|bị cấm hoạt động}'],
+['Kháng chiến chống Tống năm 981', 'Người lãnh đạo kháng chiến là {Lê Hoàn|Ngô Quyền}', 'Quân xâm lược là quân {Tống|Nam Hán}', 'Trận đánh lớn nhất là trận {Bạch Đằng|Chi Lăng}', 'Cuộc kháng chiến kết thúc {thắng lợi|thất bại}', 'Sau chiến thắng, Lê Hoàn {trao trả tù binh|xử tử toàn bộ tù binh}', 'Lê Hoàn {đặt lại quan hệ bang giao|cắt đứt hẳn quan hệ} với nhà Tống', 'Việc trao trả tù binh thể hiện {thiện chí hòa bình|sự nhu nhược}', 'Thắng lợi {giữ vững|làm mất} nền độc lập dân tộc']
+];
+const LSDL_TF_GEO_GROUPS = [
+['Đới nóng', 'Đới nóng phân bố chủ yếu ở {Đông Nam Á và Nam Á|Bắc Á}', 'Cảnh quan tiêu biểu là rừng {nhiệt đới|lá kim}', 'Nhiệt độ {cao quanh năm|thấp quanh năm}', 'Sinh vật trong rừng nhiệt đới {phong phú|rất nghèo nàn}', 'Nơi có gió mùa thường mưa {theo mùa|rất ít quanh năm}', 'Đồng bằng châu thổ {thuận lợi|không thể dùng} để trồng lúa nước', 'Nhiều diện tích rừng đã bị {thu hẹp do khai thác|mở rộng gấp đôi}', 'Băng tuyết {hiếm gặp ở vùng đồng bằng|phủ quanh năm ở đồng bằng}', 'Nông nghiệp tiêu biểu là cây trồng {nhiệt đới|chịu băng giá}', 'Bảo vệ rừng giúp {giữ đa dạng sinh học|giảm số loài sinh vật}'],
+['Đới ôn hòa', 'Đới ôn hòa chiếm diện tích {rộng lớn|rất nhỏ hẹp}', 'Vùng Xi-bia phát triển mạnh rừng {lá kim|nhiệt đới ẩm}', 'Đất chính dưới rừng lá kim là đất {pốt dôn|phù sa}', 'Vùng Xi-bia có mùa đông {lạnh và khô|nóng và ẩm}', 'Sâu trong lục địa thường có {thảo nguyên, hoang mạc|rừng ngập mặn}', 'Thiên nhiên {có|không có} sự phân hóa bắc nam và đông tây', 'Hệ động vật ở rừng Xi-bia {tương đối phong phú|hoàn toàn không có}', 'Đông Á có rừng {lá rộng cận nhiệt|xích đạo ẩm là chủ yếu}', 'Nhiều rừng và thảo nguyên đã bị {chuyển thành đất nông nghiệp|bỏ hoang hoàn toàn từ xưa}', 'Đới ôn hòa nằm {phía nam đới lạnh|phía bắc đới lạnh}']
+];
+function lsdlMakeTF(group, idx, mask) {
+    const [title, ...facts] = group;
+    return { title: 'Về ' + title.toLowerCase() + ':', items: idx.map((k, j) => {
+        const answer = Boolean(mask >> j & 1);
+        const fill = right => facts[k].replace(/\{(.*?)\|(.*?)\}/, (_, a, b) => right ? a : b) + '.';
+        return { text: fill(answer), answer, explain: answer ? 'Đúng.' : 'Sai. Đúng là: ' + fill(true) };
+    }) };
+}
+
+// ===== ĐIỀN TỪ: chỉ 2 chủ đề trong đề cương. 'câu [đáp án]|từ nhiễu' =====
+const LSDL_FIB_TOPICS = [
+    { title: 'Sự thành lập nhà Lý', facts: ['Năm 1009, vua [Lê Long Đĩnh] mất, nhà Tiền Lê chấm dứt.|Lê Hoàn', 'Triều thần tôn [Lý Công Uẩn] lên làm vua.|Lý Thường Kiệt', 'Người sáng lập nhà Lý từng giữ chức [Điện tiền chỉ huy sứ].|Tiết độ sứ', 'Vị vua đầu tiên của nhà Lý đặt niên hiệu là [Thuận Thiên].|Thái Bình', 'Trước khi dời đô, nhà Lý đóng đô ở [Hoa Lư].|Cổ Loa', 'Năm [1010], nhà vua quyết định dời đô.|1054', 'Quyết định dời đô được nêu trong [Chiếu dời đô].|Hịch tướng sĩ', 'Kinh đô mới được chọn là thành [Đại La].|Phú Xuân', 'Kinh đô mới của nhà Lý mang tên [Thăng Long].|Đông Đô'],
+      apps: ['Việc dời đô cho thấy tầm nhìn gì của Lý Công Uẩn?', 'Vì sao Đại La thích hợp làm kinh đô?', 'Em học được gì về việc lập kế hoạch cho tương lai?', 'Vì sao nhà Lý ra đời được triều thần ủng hộ?', 'Thăng Long - Hà Nội có ý nghĩa gì với đất nước hôm nay?'], models: ['Tầm nhìn xa, muốn đất nước phát triển lâu dài.', 'Ở trung tâm, đất rộng, bằng phẳng, giao thông thuận lợi.', 'Đặt mục tiêu, chuẩn bị sớm, chủ động.', 'Triều Lê suy yếu, Lý Công Uẩn có tài đức, được tin cậy.', 'Là thủ đô, trung tâm chính trị, văn hóa của cả nước.'], keys: 'tam nhin|phat trien|trung tam|thuan loi|dong bang|tuong lai|ke hoach|thu do|on dinh|tai duc' },
+    { title: 'Văn hóa thời Lý', facts: ['Năm [1070], nhà Lý cho dựng Văn Miếu.|1009', 'Người cho xây dựng Văn Miếu là vua [Lý Thánh Tông].|Lý Thái Tổ', 'Khoa thi đầu tiên được mở năm [1075].|1042', 'Năm 1076, trường [Quốc Tử Giám] được lập.|Quốc sử quán', 'Tôn giáo được đông đảo nhân dân sùng mộ là [đạo Phật].|đạo Hồi', 'Văn học chữ [Hán] bước đầu phát triển.|Quốc ngữ', 'Công trình kiến trúc độc đáo là chùa [Một Cột].|Thiên Mụ', 'Sân khấu dân gian có hát [chèo].|cải lương', 'Nghệ thuật múa [rối nước] phát triển.|lân sư'],
+      apps: ['Việc dựng Văn Miếu thể hiện điều gì?', 'Em sẽ làm gì để phát huy truyền thống hiếu học?', 'Vì sao cần giữ gìn di tích thời Lý?', 'Mở khoa thi có ý nghĩa gì?', 'Em làm gì để bảo tồn nghệ thuật dân gian?'], models: ['Đề cao việc học và đạo Nho.', 'Chăm chỉ, tự giác học tập.', 'Đó là di sản, chứng tích lịch sử của dân tộc.', 'Tuyển chọn người tài giúp nước.', 'Tìm hiểu, tham gia và giới thiệu với bạn bè.'], keys: 'hoc|nhan tai|giao duc|bao ve|giu gin|tim hieu|van hoa|di san|cham chi|truyen thong' }
+];
+// 10 bộ chỉ số khác nhau cho mỗi chủ đề
+const LSDL_PATTERNS = [[0,1,2,3],[4,5,6,7],[0,2,4,6],[1,3,5,7],[0,1,5,8],[2,3,6,8],[1,4,6,8],[0,3,4,7],[2,5,7,8],[1,2,4,5]];
+const LSDL_LS_PATTERNS = [[0,1,2,3],[4,5,6,7],[0,2,4,6],[1,3,5,7],[0,1,4,5],[2,3,6,7],[0,3,5,6],[1,2,4,7],[0,1,6,7],[2,3,4,5]];
+function lsdlMakeFib(i) {
+    const t = LSDL_FIB_TOPICS[i % 2], n = Math.floor(i / 2);
+    const rows = LSDL_PATTERNS[n].map(k => t.facts[k].split('|'));
+    const ans = rows.map(r => r[0].match(/\[(.*?)\]/)[1]);
+    const textParts = rows.map(r => r[0]).join(' ').split(/\[.*?\]/);
+    const wordBank = [...ans, ...rows.map(r => r[1])];
+    return { title: t.title, textParts, wordBank, answers: ans.map(a => [a]), displayAnswers: ans,
+        appQ: t.apps[n % 5], appKeywords: t.keys.split('|'), appModel: 'Gợi ý: ' + t.models[n % 5] };
+}
+
+// ===== TỰ LUẬN ĐỊA: thêm 10 câu, tất cả về châu Âu =====
+LSDL_GEO_ESSAY_POOL.push(
+    lsdlEssay('Ở châu Âu, khí thải từ nhà máy và xe cộ làm không khí nhiều đô thị bị ô nhiễm.', 'Nêu nguyên nhân và hậu quả.', 'nha may|xe|khi thai|suc khoe|mua axit|bien doi khi hau', 'Do công nghiệp, giao thông; hại sức khỏe, gây mưa axit.', 'Nêu 2 giải pháp.', 'cong cong|xe dap|tai tao|cay|thue', 'Năng lượng sạch, giao thông công cộng.'),
+    lsdlEssay('Nhiều sông, hồ ở châu Âu từng bị ô nhiễm do nước thải công nghiệp, nông nghiệp và sinh hoạt.', 'Nêu nguyên nhân và hậu quả.', 'nuoc thai|cong nghiep|phan bon|sinh hoat|thuy san|nuoc sach', 'Do nước thải, phân bón; hại thủy sinh, thiếu nước sạch.', 'Nêu 2 biện pháp bảo vệ nguồn nước.', 'xu li|kiem soat|hiep dinh|tiet kiem|thue|phat', 'Xử lí nước thải, kiểm soát chặt.'),
+    lsdlEssay('Đất nông nghiệp ở một số nơi của châu Âu bị thoái hóa do dùng nhiều hóa chất và canh tác liên tục.', 'Vì sao đất bị thoái hóa?', 'hoa chat|phan bon|thuoc|lien tuc|xoi mon', 'Do lạm dụng hóa chất, canh tác liên tục.', 'Nêu 2 giải pháp.', 'huu co|luan canh|sinh thai|cay|han che', 'Bón hữu cơ, luân canh.'),
+    lsdlEssay('Các nước châu Âu quy định hạn mức đánh bắt cá để tránh cạn kiệt nguồn lợi biển.', 'Vì sao phải quy định hạn mức?', 'can kiet|phuc hoi|sinh san|qua muc|lau dai', 'Tránh đánh bắt quá mức, để cá kịp sinh sản.', 'Nêu 2 cách bảo vệ biển.', 'rac|nhua|nuoc thai|bao ton|cam|luoi', 'Giảm rác nhựa, lập khu bảo tồn biển.'),
+    lsdlEssay('Khí thải chứa lưu huỳnh và ni-tơ gây mưa axit, làm nhiều cánh rừng châu Âu bị hại.', 'Mưa axit gây tác hại gì?', 'rung|cay|dat|nuoc|cong trinh|ca', 'Hại rừng, đất, nguồn nước, công trình.', 'Nêu 2 cách hạn chế.', 'loc|than|tai tao|cong cong|khi thai', 'Lọc khí thải, giảm dùng than.'),
+    lsdlEssay('Châu Âu giảm dần than, dầu và tăng điện gió, điện mặt trời.', 'Vì sao cần chuyển đổi năng lượng?', 'can kiet|o nhiem|khi thai|bien doi khi hau|nhap khau', 'Giảm ô nhiễm, khí nhà kính, phụ thuộc nhiên liệu.', 'Nêu 2 cách tiết kiệm điện.', 'tat|den led|anh sang|rut|dieu hoa', 'Tắt thiết bị, dùng đèn LED.'),
+    lsdlEssay('Nhiều thành phố châu Âu phân loại rác tại nguồn và thu hồi chai lọ để tái chế.', 'Phân loại rác có lợi gì?', 'tai che|tiet kiem|o nhiem|tai nguyen|bai rac', 'Dễ tái chế, tiết kiệm tài nguyên, giảm ô nhiễm.', 'Nêu 2 việc em làm được.', 'phan loai|tui vai|binh nuoc|tai su dung|han che', 'Phân loại, dùng bình nước cá nhân.'),
+    lsdlEssay('Một số đô thị châu Âu mở rộng công viên, trồng cây và trồng cỏ trên mái nhà.', 'Cây xanh đô thị có vai trò gì?', 'khong khi|mat|bui|tieng on|nuoc mua|sinh vat', 'Lọc không khí, làm mát, giảm ồn.', 'Nêu 2 cách tăng mảng xanh ở trường.', 'trong|cham soc|vuon|chau|tuyen truyen', 'Trồng và chăm sóc cây, làm vườn trường.'),
+    lsdlEssay('Nam Âu thường gặp khô hạn vào mùa hè, trong khi nhu cầu nước cho tưới tiêu và du lịch lớn.', 'Vì sao Nam Âu dễ thiếu nước?', 'kho|han|tuoi|du lich|bien doi khi hau|mua he', 'Mùa hạ khô, nhu cầu nước lớn.', 'Nêu 2 giải pháp.', 'nho giot|tiet kiem|tai su dung|tru nuoc|loc', 'Tưới nhỏ giọt, tái sử dụng nước.'),
+    lsdlEssay('Châu Âu khai thác rừng kèm trồng lại để vừa có gỗ vừa giữ được rừng.', 'Thế nào là khai thác bền vững?', 'trong lai|phuc hoi|ke hoach|lau dai|tuong lai', 'Khai thác có kế hoạch đi đôi trồng lại.', 'Nêu 2 việc bảo vệ rừng.', 'tiet kiem giay|trong|khong dot|tuyen truyen|tai che', 'Tiết kiệm giấy, trồng cây.')
+);
+
+// Trả lời ngắn: chọn 1 trong 8
+function lsdlOptions(v) {
+    const out = [];
+    for (const m of [1, 0.5, 2, 10, 0.1, 1.5, 1.2, 0.8, 3, 4]) {
+        const x = String(Math.round(v * m * 10) / 10).replace('.', ',');
+        if (out.length < 8 && x !== '0' && !out.includes(x)) out.push(x);
     }
-    return list;
+    return lsdlShuffleArray(out);
+}
+function lsdlSelect(id, list, label) {
+    return `<select id="${id}" class="px-3 py-2 mx-1 rounded-lg border border-sky-400 bg-white text-sm font-semibold"><option value="">${label}</option>${list.map(w => `<option value="${w}">${w}</option>`).join('')}</select>`;
+}
+
+// Trả lời ngắn: mỗi đề một bộ số riêng
+function lsdlShort(i) {
+    const vn = n => String(n).replace('.', ',');
+    const areas = [['Á', 44.4], ['Mỹ', 42], ['Phi', 30.3], ['Âu', 10.5]];
+    const pairs = [[0, 1], [0, 2], [0, 3], [1, 2], [1, 3], [2, 3]].map(p => p.map(k => areas[k]));
+    const [a, b] = pairs[i % 6], [c, d] = pairs[(i + 1) % 6];
+    const item = (q, val, explain) => ({ q, answer: [String(val)], display: vn(val), explain, options: lsdlOptions(val) });
+    const ratio = Math.round(a[1] / b[1] * 10) / 10, diff = Math.round((c[1] - d[1]) * 10) / 10;
+    const density = 120 + 15 * i, pop = density * 20000 / 1e6;
+    const income = 3000 + 500 * i, people = 20 + 2 * i, gdp = (6 + i) * (10 + i);
+    return [
+        item(`Diện tích châu ${a[0]} (${vn(a[1])} triệu km²) gấp khoảng bao nhiêu lần châu ${b[0]} (${vn(b[1])} triệu km²)? (làm tròn 1 chữ số thập phân)`, ratio, `${vn(a[1])} : ${vn(b[1])} ≈ ${vn(ratio)}`),
+        item(`Diện tích châu ${c[0]} (${vn(c[1])} triệu km²) lớn hơn châu ${d[0]} (${vn(d[1])} triệu km²) bao nhiêu triệu km²?`, diff, `${vn(c[1])} − ${vn(d[1])} = ${vn(diff)}`),
+        item(`Một vùng có ${vn(pop)} triệu dân, diện tích 20 000 km². Mật độ dân số là bao nhiêu người/km²?`, density, `${vn(pop)} triệu : 20 000 = ${density}`),
+        item(`Một nước có GDP ${gdp} tỉ USD, dân số ${people} triệu người. GDP bình quân đầu người là bao nhiêu USD?`, income, `${gdp} tỉ : ${people} triệu = ${income}`)
+    ];
+}
+
+function buildLsDl20Exams() {
+    const masks = [5, 3, 9, 6, 7, 1, 13, 4, 10, 12];
+    const pick = (pool, start) => Array.from({ length: 6 }, (_, j) => pool[(start + j) % pool.length]);
+    return Array.from({ length: 20 }, (_, i) => {
+        // mỗi nhóm ý được dùng 10 lần, mỗi lần một bộ 4 ý khác nhau
+        const ls = (g, n) => lsdlMakeTF(LSDL_TF_LS_GROUPS[g], LSDL_LS_PATTERNS[n], masks[n]);
+        const q = Math.floor(i / 4), k = Math.floor(i / 2);
+        const geoIdx = [0, 3, 5, 6].map(x => (x + k) % 10);
+        const fib = lsdlMakeFib(i);
+        return {
+            num: i + 1,
+            mcq: [...pick(LSDL_HISTORY_MCQ, i * 6), ...pick(LSDL_GEO_MCQ, i * 6 + Math.floor(i / 10) * 3)],
+            trueFalse: [ls(i % 4, q), ls((i + 1) % 4, q + 5), lsdlMakeTF(LSDL_TF_GEO_GROUPS[i % 2], geoIdx, masks[k])],
+            shortAnswers: lsdlShort(i),
+            fib: { ...fib, shuffledBank: lsdlShuffleArray(fib.wordBank) },
+            geoEssay: LSDL_GEO_ESSAY_POOL[i]
+        };
+    });
 }
 
 const LSDL_EXAMS = buildLsDl20Exams();
@@ -361,16 +344,6 @@ function startLsDlExam(index) {
     window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
-function fillLsDlBlank(word) {
-    for (let i = 0; i < 4; i++) {
-        const inp = document.getElementById(`lsdl-fib-${i}`);
-        if (inp && !inp.value.trim()) {
-            inp.value = word;
-            inp.focus();
-            return;
-        }
-    }
-}
 
 function renderLsDlExam() {
     const ex = activeLsDlExam;
@@ -461,7 +434,7 @@ function renderLsDlExam() {
                     ${ex.shortAnswers.map((sa, idx) => `
                         <div class="space-y-1.5">
                             <label class="text-sm font-semibold text-slate-800 block"><strong>${String.fromCharCode(97 + idx)})</strong> ${sa.q}</label>
-                            <input type="text" id="lsdl-sa-${idx}" placeholder="Nhập kết quả (chỉ cần số)..." class="w-full sm:w-64 px-4 py-2 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-sky-500 text-sm">
+                            ${lsdlSelect(`lsdl-sa-${idx}`, sa.options, 'Chọn đáp án')}
                         </div>
                     `).join('')}
                 </div>
@@ -473,21 +446,16 @@ function renderLsDlExam() {
                     <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-violet-50 text-violet-700">1,5 điểm</span>
                 </div>
                 <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm space-y-4">
-                    <p class="text-sm font-bold text-slate-900">Câu 1 (1,0 điểm): Điền khuyết — <em>${ex.fib.title}</em> (nhấn vào từ trong hộp 8 từ để điền nhanh):</p>
-                    <div class="flex flex-wrap gap-2 p-3 rounded-xl bg-sky-50 border border-sky-100">
-                        ${ex.fib.shuffledBank.map(w => `
-                            <button type="button" onclick="fillLsDlBlank('${w}')" class="px-3 py-1.5 rounded-lg bg-white border border-sky-200 hover:bg-sky-600 hover:text-white text-xs sm:text-sm font-semibold transition shadow-sm">${w}</button>
-                        `).join('')}
-                    </div>
+                    <p class="text-sm font-bold text-slate-900">Câu 1 (1,0 điểm): Điền khuyết — <em>${ex.fib.title}</em> (mỗi chỗ trống chọn 1 trong 8 từ):</p>
                     <p class="text-sm sm:text-base text-slate-800 leading-8">
                         ${ex.fib.textParts[0]}
-                        <input id="lsdl-fib-0" type="text" placeholder="(1)" class="w-32 px-2 py-1 mx-1 rounded-lg border-b-2 border-sky-500 bg-slate-50 text-center font-semibold text-sm focus:outline-none">
+                        ${lsdlSelect('lsdl-fib-0', ex.fib.shuffledBank, '(1)')}
                         ${ex.fib.textParts[1]}
-                        <input id="lsdl-fib-1" type="text" placeholder="(2)" class="w-32 px-2 py-1 mx-1 rounded-lg border-b-2 border-sky-500 bg-slate-50 text-center font-semibold text-sm focus:outline-none">
+                        ${lsdlSelect('lsdl-fib-1', ex.fib.shuffledBank, '(2)')}
                         ${ex.fib.textParts[2]}
-                        <input id="lsdl-fib-2" type="text" placeholder="(3)" class="w-32 px-2 py-1 mx-1 rounded-lg border-b-2 border-sky-500 bg-slate-50 text-center font-semibold text-sm focus:outline-none">
+                        ${lsdlSelect('lsdl-fib-2', ex.fib.shuffledBank, '(3)')}
                         ${ex.fib.textParts[3]}
-                        <input id="lsdl-fib-3" type="text" placeholder="(4)" class="w-32 px-2 py-1 mx-1 rounded-lg border-b-2 border-sky-500 bg-slate-50 text-center font-semibold text-sm focus:outline-none">
+                        ${lsdlSelect('lsdl-fib-3', ex.fib.shuffledBank, '(4)')}
                         ${ex.fib.textParts[4]}
                     </p>
                     <div class="pt-3 border-t border-slate-100">
@@ -563,39 +531,22 @@ function submitLsDlExam() {
     let saScore = 0;
     const saRes = ex.shortAnswers.map((sa, idx) => {
         const raw = (document.getElementById(`lsdl-sa-${idx}`)?.value || '').trim();
-        const normVal = raw.toLowerCase().replace(/\s+/g, '').replace(',', '.');
-        const ok = normVal !== '' && sa.answer.some(a => normVal === a.toLowerCase().replace(/\s+/g, '').replace(',', '.') || normVal.includes(a.toLowerCase().replace(/\s+/g, '').replace(',', '.')));
+        // So khớp đúng giá trị số (bản cũ dùng includes nên gõ 3000 vẫn đúng khi đáp án là 300)
+        const num = raw.toLowerCase().replace(/km[²2]/g, '').replace(/[^0-9.,]/g, '').replace(/[.,](?=\d{3}(?!\d))/g, '').replace(',', '.');
+        const ok = num !== '' && Number(num) === Number(sa.answer[0].replace(/\s/g, '').replace(',', '.'));
         if (ok) saScore += 0.25;
         return { ...sa, raw, ok };
     });
 
- let fibScore = 0;
+    let fibScore = 0;
+    const fibRes = ex.fib.answers.map((ansList, idx) => {
+        const raw = (document.getElementById(`lsdl-fib-${idx}`)?.value || '').trim();
+        const normVal = normalizeText(raw);
+        const ok = normVal !== '' && ansList.some(a => normVal === normalizeText(a));
+        if (ok) fibScore += 0.25;
+        return { raw, display: ex.fib.displayAnswers[idx], ok };
+    });
 
-const fibRes = ex.fib.answers.map((ansList, idx) => {
-    const input = document.getElementById(`lsdl-fib-${idx}`);
-    const raw = String(input?.value ?? '').trim();
-
-    const normalize = value =>
-        String(value)
-            .normalize('NFC')
-            .trim()
-            .toLowerCase()
-            .replace(/\s+/g, '');
-
-    const normVal = normalize(raw);
-
-    const ok = ansList.some(answer =>
-        normVal === normalize(answer)
-    );
-
-    if (ok) fibScore += 0.25;
-
-    return {
-        raw,
-        display: ex.fib.displayAnswers[idx],
-        ok
-    };
-});
     const appRaw = document.getElementById('lsdl-app-ls')?.value || '';
     const appNorm = normalizeText(appRaw);
     const appScore = appNorm.length >= 10 && ex.fib.appKeywords.some(k => appNorm.includes(k)) ? 0.5 : (appNorm.length >= 15 ? 0.25 : 0);
@@ -678,7 +629,7 @@ const fibRes = ex.fib.answers.map((ansList, idx) => {
                     ${saRes.map((r, i) => `
                         <div class="p-2.5 rounded-xl border ${r.ok ? 'bg-emerald-50 border-emerald-200' : 'bg-rose-50 border-rose-200'} text-xs sm:text-sm">
                             <p class="font-semibold">${String.fromCharCode(97 + i)}) ${r.q}</p>
-                            <p>Bạn nhập: <strong>${r.raw || '(Trống)'}</strong> • Đáp án: <strong class="text-emerald-700">${r.display}</strong> • Cách tính: ${r.explain}</p>
+                            <p>Bạn chọn: <strong>${r.raw || '(Trống)'}</strong> • Đáp án: <strong class="text-emerald-700">${r.display}</strong> • Cách tính: ${r.explain}</p>
                         </div>
                     `).join('')}
                 </div>
